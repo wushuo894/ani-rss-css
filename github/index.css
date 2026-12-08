@@ -1,0 +1,820 @@
+/**
+ * 代码仓库 · GitHub
+ * 色板：GitHub Primer 官方 primitives（light / dark 两套原值，没有自己调）
+ * 字体：Primer 系统字栈，数字与日志走 ui-monospace
+ * 按钮：Primer 按钮规格 —— 6px 圆角、1px 边、底部 1px 投影，主按钮是那只绿色
+ * 标签：GitHub Label 药丸（同色描边 + 淡底）
+ * 背景：贡献热力图格子，向下渐隐
+ * 明暗跟随切换
+ *
+ * 注：--el-color-primary 被 ani-rss 用内联样式写在 <html> 上，只有 !important 能盖过
+ */
+
+/* ---------- 浅色（Primer light） ---------- */
+html:root:not(.dark) {
+    --el-color-primary: #0969DA !important;
+    --el-color-primary-light-3: #4493F8;
+    --el-color-primary-light-5: #74B0F5;
+    --el-color-primary-light-7: #A5CDFA;
+    --el-color-primary-light-8: #C6E0FD;
+    --el-color-primary-light-9: #DDF4FF;
+    --el-color-primary-dark-2: #0757BA;
+
+    --el-color-success: #1A7F37;
+    --el-color-warning: #9A6700;
+    --el-color-danger: #CF222E;
+    --el-color-error: #CF222E;
+    --el-color-info: #59636E;
+
+    --el-bg-color: #FFFFFF;
+    --el-bg-color-page: #FFFFFF;
+    --el-bg-color-overlay: #FFFFFF;
+    --el-card-bg-color: #FFFFFF;
+    --el-dialog-bg-color: #FFFFFF;
+    --el-mask-color: rgba(31, 35, 40, .3);
+
+    --el-text-color-primary: #1F2328;
+    --el-text-color-regular: #1F2328;
+    --el-text-color-secondary: #59636E;
+    --el-text-color-placeholder: #818B98;
+    --el-text-color-disabled: #A0A8B2;
+
+    --el-border-color-dark: #B7BEC7;
+    --el-border-color-darker: #A0A8B2;
+    --el-border-color: #D1D9E0;
+    --el-border-color-light: #D1D9E0;
+    --el-border-color-lighter: #E4E8EC;
+    --el-border-color-extra-light: #EEF1F4;
+
+    --el-fill-color-dark: #E6EAEF;
+    --el-fill-color: #EFF2F5;
+    --el-fill-color-light: #F6F8FA;
+    --el-fill-color-lighter: #F6F8FA;
+    --el-fill-color-extra-light: #FAFBFC;
+    --el-fill-color-blank: #FFFFFF;
+
+    /* 按钮：Primer btn */
+    --ani-btn-bg: #F6F8FA;
+    --ani-btn-border: #D1D9E0;
+    --ani-btn-fg: #1F2328;
+    --ani-btn-hover-bg: #EFF2F5;
+    --ani-btn-hover-border: #D1D9E0;
+    --ani-btn-active-bg: #E6EAEF;
+    --ani-btn-shadow: 0 1px 0 rgba(31, 35, 40, .04), inset 0 1px 0 rgba(255, 255, 255, .25);
+
+    --ani-primary-bg: #1F883D;      /* 那只绿色按钮 */
+    --ani-primary-hover: #1A7F37;
+    --ani-primary-border: rgba(31, 35, 40, .15);
+
+    --ani-focus-ring: rgba(9, 105, 218, .3);
+    --ani-inset: inset 0 1px 0 rgba(208, 215, 222, .2);
+
+    /* 贡献格子（GitHub 的空格子是 #EBEDF0，铺满整页会太吵，压浅一档） */
+    --ani-sq: #EEF0F3;
+    --ani-gap: #FFFFFF;
+}
+
+/* ---------- 深色（Primer dark） ---------- */
+html.dark:root {
+    --el-color-primary: #4493F8 !important;
+    --el-color-primary-light-3: #316DCA;
+    --el-color-primary-light-5: #265394;
+    --el-color-primary-light-7: #1B3A66;
+    --el-color-primary-light-8: #16304F;
+    --el-color-primary-light-9: #121D2F;
+    --el-color-primary-dark-2: #6CB0FA;
+
+    --el-color-success: #3FB950;
+    --el-color-warning: #D29922;
+    --el-color-danger: #F85149;
+    --el-color-error: #F85149;
+    --el-color-info: #9198A1;
+
+    --el-bg-color: #0D1117;
+    --el-bg-color-page: #0D1117;
+    --el-bg-color-overlay: #151B23;
+    --el-card-bg-color: #151B23;
+    --el-dialog-bg-color: #151B23;
+    --el-mask-color: rgba(1, 4, 9, .8);
+
+    --el-text-color-primary: #F0F6FC;
+    --el-text-color-regular: #F0F6FC;
+    --el-text-color-secondary: #9198A1;
+    --el-text-color-placeholder: #656C76;
+    --el-text-color-disabled: #4D5560;
+
+    --el-border-color-dark: #656C76;
+    --el-border-color-darker: #9198A1;
+    --el-border-color: #3D444D;
+    --el-border-color-light: #3D444D;
+    --el-border-color-lighter: #2A313C;
+    --el-border-color-extra-light: #21262D;
+
+    --el-fill-color-dark: #262C36;
+    --el-fill-color: #212830;
+    --el-fill-color-light: #151B23;
+    --el-fill-color-lighter: #151B23;
+    --el-fill-color-extra-light: #12181F;
+    --el-fill-color-blank: #0D1117;
+
+    --ani-btn-bg: #212830;
+    --ani-btn-border: #3D444D;
+    --ani-btn-fg: #F0F6FC;
+    --ani-btn-hover-bg: #262C36;
+    --ani-btn-hover-border: #656C76;
+    --ani-btn-active-bg: #2A313C;
+    --ani-btn-shadow: 0 0 transparent;
+
+    --ani-primary-bg: #238636;
+    --ani-primary-hover: #29903B;
+    --ani-primary-border: rgba(240, 246, 252, .1);
+
+    --ani-focus-ring: rgba(68, 147, 248, .4);
+    --ani-inset: 0 0 transparent;
+
+    --ani-sq: #161B22;
+    --ani-gap: #0D1117;
+}
+
+html:root, html.dark:root {
+    /* Primer 的圆角只有 4 / 6 / 2em 三档 */
+    --el-border-radius-small: 4px;
+    --el-border-radius-base: 6px;
+    --el-border-radius-round: 2em;
+
+    --el-box-shadow: 0 8px 24px rgba(31, 35, 40, .12);
+    --el-box-shadow-light: 0 3px 6px rgba(31, 35, 40, .1);
+    --el-box-shadow-lighter: 0 1px 0 rgba(31, 35, 40, .04);
+    --el-box-shadow-dark: 0 12px 28px rgba(31, 35, 40, .2);
+
+    --ani-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+}
+
+/* ================= 字体：Primer 系统字栈 ================= */
+html * {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans",
+    "PingFang SC", "Microsoft YaHei", Helvetica, Arial, sans-serif;
+}
+
+/* GitHub 上凡是「值」都是等宽：编号、体积、评分、日志、URL */
+html .el-tag,
+html .cover-score,
+html .cover-subgroup,
+html .el-input-number .el-input__inner,
+html .el-descriptions__content,
+html .logs-page,
+html code, html kbd, html pre, html samp {
+    font-family: var(--ani-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+html h1, html h2, html h3, html h4,
+html .el-dialog__title,
+html .el-collapse-item__header {
+    font-weight: 600;
+    letter-spacing: -.003em;
+}
+
+html .el-dialog__title {
+    font-size: 16px;
+}
+
+/* ================= 背景：贡献热力图 ================= */
+body {
+    background-color: var(--el-bg-color-page);
+    color: var(--el-text-color-primary);
+}
+
+/* 底色铺满格子色，再用页面色画出 3px 缝隙 —— 剩下的就是 10×10 的贡献方块 */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -50;
+    pointer-events: none;
+    background-color: var(--ani-sq);
+    background-image:
+        repeating-linear-gradient(90deg, var(--ani-gap) 0 3px, transparent 3px 13px),
+        repeating-linear-gradient(0deg, var(--ani-gap) 0 3px, transparent 3px 13px);
+    -webkit-mask-image: linear-gradient(180deg, #000 0, #000 28%, transparent 76%);
+    mask-image: linear-gradient(180deg, #000 0, #000 28%, transparent 76%);
+}
+
+/* ================= 按钮：Primer btn ================= */
+html .el-button,
+html .el-button.is-text,
+html .el-button.is-text.is-has-bg {
+    background-color: var(--ani-btn-bg);
+    border: 1px solid var(--ani-btn-border);
+    color: var(--ani-btn-fg);
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0;
+    box-shadow: var(--ani-btn-shadow);
+    transition: background-color 80ms cubic-bezier(.33, 1, .68, 1),
+    border-color 80ms cubic-bezier(.33, 1, .68, 1),
+    box-shadow 80ms cubic-bezier(.33, 1, .68, 1);
+}
+
+html .el-button:hover,
+html .el-button.is-text:hover,
+html .el-button.is-text.is-has-bg:hover {
+    background-color: var(--ani-btn-hover-bg);
+    border-color: var(--ani-btn-hover-border);
+    color: var(--ani-btn-fg);
+}
+
+html .el-button:active {
+    background-color: var(--ani-btn-active-bg);
+    box-shadow: inset 0 1px 0 rgba(31, 35, 40, .15);
+}
+
+html .el-button:focus-visible {
+    outline: 2px solid var(--el-color-primary);
+    outline-offset: -1px;
+    box-shadow: 0 0 0 3px var(--ani-focus-ring);
+}
+
+/* 主 / 成功：GitHub 的绿色实心按钮 */
+html .el-button--primary,
+html .el-button--primary.is-text:not(.is-disabled).is-has-bg,
+html .el-button--success,
+html .el-button--success.is-text:not(.is-disabled).is-has-bg {
+    background-color: var(--ani-primary-bg);
+    border-color: var(--ani-primary-border);
+    color: #FFFFFF;
+    box-shadow: 0 1px 0 rgba(31, 35, 40, .1), inset 0 1px 0 rgba(255, 255, 255, .03);
+}
+
+html .el-button--primary:hover,
+html .el-button--primary.is-text:not(.is-disabled).is-has-bg:hover,
+html .el-button--success:hover,
+html .el-button--success.is-text:not(.is-disabled).is-has-bg:hover {
+    background-color: var(--ani-primary-hover);
+    border-color: var(--ani-primary-border);
+    color: #FFFFFF;
+}
+
+/* 危险：平时只是红字，hover 才整块变红 —— GitHub btn-danger */
+html .el-button--danger,
+html .el-button--danger.is-text:not(.is-disabled).is-has-bg {
+    background-color: var(--ani-btn-bg);
+    border-color: var(--ani-btn-border);
+    color: var(--el-color-danger);
+}
+
+html .el-button--danger:hover,
+html .el-button--danger.is-text:not(.is-disabled).is-has-bg:hover {
+    background-color: var(--el-color-danger);
+    border-color: rgba(31, 35, 40, .15);
+    color: #FFFFFF;
+}
+
+html .el-button--warning,
+html .el-button--warning.is-text:not(.is-disabled).is-has-bg {
+    background-color: var(--ani-btn-bg);
+    border-color: var(--ani-btn-border);
+    color: var(--el-color-warning);
+}
+
+html .el-button--warning:hover,
+html .el-button--warning.is-text:not(.is-disabled).is-has-bg:hover {
+    background-color: var(--el-color-warning);
+    border-color: rgba(31, 35, 40, .15);
+    color: #FFFFFF;
+}
+
+html .el-button.is-circle {
+    border-radius: 50%;
+}
+
+/* 登录按钮：GitHub 登录框那颗绿色通栏按钮（通栏会让它自己占满第二行） */
+html #form .el-button {
+    width: 100%;
+    justify-content: center;
+    background-color: var(--ani-primary-bg);
+    border-color: var(--ani-primary-border);
+    color: #FFFFFF;
+}
+
+html #form .el-button:hover {
+    background-color: var(--ani-primary-hover);
+    color: #FFFFFF;
+}
+
+/* ================= 输入框：Primer form control ================= */
+html .el-input__wrapper,
+html .el-select__wrapper,
+html .el-textarea__inner {
+    background-color: var(--el-bg-color);
+    border-radius: 6px;
+    box-shadow: 0 0 0 1px var(--el-border-color) inset, var(--ani-inset);
+    transition: box-shadow .1s ease-out;
+}
+
+html .el-input__wrapper:hover,
+html .el-select__wrapper:hover {
+    box-shadow: 0 0 0 1px var(--el-border-color-dark) inset;
+}
+
+/* 聚焦：蓝边 + 3px 光环，GitHub 全站统一的这一下 */
+html .el-input__wrapper.is-focus,
+html .el-select__wrapper.is-focused,
+html .el-textarea__inner:focus {
+    box-shadow: 0 0 0 1px var(--el-color-primary) inset,
+    0 0 0 3px var(--ani-focus-ring);
+}
+
+/* ================= 卡片：Primer Box ================= */
+html .el-card,
+html .el-card.is-never-shadow {
+    background-color: var(--el-card-bg-color);
+    border: 1px solid var(--el-border-color);
+    border-radius: 6px;
+    box-shadow: none;
+    transition: border-color .1s ease-out;
+}
+
+html .el-card:hover {
+    border-color: var(--el-border-color-dark);
+}
+
+html .el-card__footer {
+    border-top: 1px solid var(--el-border-color);
+    background-color: var(--el-fill-color-light);
+}
+
+html .el-overlay-dialog .el-dialog {
+    border: 1px solid var(--el-border-color);
+    border-radius: 12px;
+    box-shadow: var(--el-box-shadow);
+}
+
+/* 弹窗标题行：只留一条分隔线，不铺底色。
+   原先给它铺了 --el-fill-color-light（#F6F8FA）想学 GitHub，学错了对象 ——
+   那个浅底是 Primer 的 Box header（仓库文件列表那种）在用，
+   Dialog 的 header 在 Primer 里是透明的，只有一条下边线。
+   放到 ani-rss 上错得更明显：「设置」「添加订阅」这些弹窗紧接着就是一排标签页，
+   标签栏自己带一条 2px 下划线，再叠上标题行的浅底和边线，
+   40px 之内三道横向分割，标题被框成一条突兀的灰带子。
+   底色去掉，分隔线留一条，交给标签栏自己那条去分区。 */
+html .el-dialog__header {
+    border-bottom: 1px solid var(--el-border-color);
+    margin-right: 0;
+    padding: 12px 16px;
+}
+
+/* 标题行后面直接跟标签栏时，连那条边线也不要 —— 标签栏的下划线就是分割线，
+   两条挨在一起是重复。:has() 认「body 的第一个孩子是 el-tabs」。 */
+html .el-dialog__header:has(+ .el-dialog__body > .el-tabs:first-child) {
+    border-bottom: none;
+    padding-bottom: 4px;
+}
+
+/* ================= 标签：GitHub Label 药丸 ================= */
+html .el-tag {
+    border-radius: 2em;
+    border: 1px solid;
+    border-color: color-mix(in srgb, currentColor 45%, transparent);
+    background-color: color-mix(in srgb, currentColor 12%, transparent);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    padding: 0 9px;
+}
+
+/* 徽标数字：GitHub 的 Counter */
+html .el-badge__content {
+    border-radius: 2em;
+    font-family: var(--ani-mono);
+    font-weight: 500;
+}
+
+/* ================= 链接、开关、其余 ================= */
+html .el-link {
+    color: var(--el-color-primary);
+    font-weight: 400;
+}
+
+html .el-link:hover {
+    text-decoration: underline;
+}
+
+html .el-link .el-link__inner {
+    border-bottom: none;
+}
+
+/* 开关：打开是绿的，不是蓝的 —— GitHub 的 ToggleSwitch */
+html .el-switch {
+    --el-switch-on-color: var(--ani-primary-bg);
+    --el-switch-off-color: var(--el-fill-color-dark);
+}
+
+html .el-switch__core {
+    border-radius: 6px;
+    border-color: var(--el-border-color);
+}
+
+html .el-switch__core .el-switch__action {
+    border-radius: 4px;
+}
+
+/* 折叠面板的头做成 Box header */
+html .el-collapse-item__header {
+    font-size: 14px;
+}
+
+/* 表格：GitHub 的文件列表 */
+html .el-table th.el-table__cell {
+    background-color: var(--el-fill-color-light);
+    font-weight: 600;
+}
+
+html .el-table tr:hover > td.el-table__cell {
+    background-color: var(--el-fill-color-light);
+}
+
+/* 提示条：GitHub Flash */
+html .el-alert {
+    border: 1px solid;
+    border-color: color-mix(in srgb, currentColor 40%, transparent);
+    border-radius: 6px;
+}
+
+/* 评分：项目里写死的品红换成 GitHub 蓝，等宽对齐 */
+.cover-score {
+    background-color: var(--el-color-primary) !important;
+    font-family: var(--ani-mono) !important;
+    font-weight: 600 !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+.cover-image {
+    border-radius: 6px !important;
+    border-color: var(--el-border-color) !important;
+}
+
+/* 星期分组标题：做成仓库文件列表的分组行 */
+html .list-week-title {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 6px 12px;
+    background-color: var(--el-fill-color-light);
+    border: 1px solid var(--el-border-color);
+    border-radius: 6px;
+    display: inline-block;
+}
+
+/* ================= 登录页：GitHub 登录框 ================= */
+#login-page #form {
+    background-color: var(--el-bg-color);
+    border: 1px solid var(--el-border-color);
+    border-radius: 6px;
+    padding: 16px 20px 20px;
+    box-shadow: var(--el-box-shadow-lighter);
+}
+
+#login-page .title-h2 {
+    font-size: 20px;
+    font-weight: 300;
+    letter-spacing: -.01em;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--el-border-color);
+    margin-bottom: 14px;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--el-border-color-dark);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--el-text-color-secondary);
+    background-clip: padding-box;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* 卡片右侧那排图标键（收藏 / 编辑 / 删除）：改成 Primer 的无框 icon button。
+   原先只收了内边距，形状还是完整的 btn —— 1px 边 + 浅底 + 底部投影，
+   三颗竖着摞在每张卡片右边，就是三个灰盒子，比它们旁边的封面和标题还抢眼。
+   GitHub 自己在列表行里放的图标操作（星标、更多、编辑）一律是无框的：
+   平时只有一个图标，hover 才浮出一层浅底。照那个来。
+   顺带把宽高钉成正方形 —— 这三颗只有图标没有文字，留着按钮的横向内边距
+   会变成扁胶囊，跟 GitHub 的方形 icon button 对不上。
+
+   选择器得把上面那几条按钮规则的类名原样带上再加一层。上游的按钮几乎都带
+   `is-text is-has-bg`，这份主题给它们上色的是 `html .el-button.is-text.is-has-bg`
+   （0-3-1），危险色那条更是 `html .el-button--danger.is-text:not(.is-disabled).is-has-bg`
+   （0-5-1）。只写 `html .cover-actions .el-button`（0-2-1）连底色都改不动 ——
+   尺寸会生效、颜色纹丝不动，是那种「改了一半」最难查的样子。 */
+html .cover-actions .el-button,
+html .cover-actions .el-button.is-text.is-has-bg,
+html .cover-actions .el-button--danger.is-text:not(.is-disabled).is-has-bg {
+    width: 28px;
+    min-width: 28px;
+    height: 28px;
+    padding: 0;
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    color: var(--el-text-color-secondary);
+}
+
+html .cover-actions .el-button.is-text.is-has-bg:hover,
+html .cover-actions .el-button--danger.is-text:not(.is-disabled).is-has-bg:hover {
+    background-color: var(--el-fill-color);
+    border-color: transparent;
+    box-shadow: none;
+}
+
+/* 删除键平时和其它两颗一样是中性灰，hover 才转成 Primer 的危险红 ——
+   GitHub 的删除也是这个节奏，不到 hover 不喊。 */
+html .cover-actions .el-button--danger.is-text:not(.is-disabled).is-has-bg:hover {
+    color: var(--el-color-danger);
+}
+
+/* ================= 气泡确认（el-popconfirm） =================
+ * 上游气泡宽度 160px 写死在行内 style（Vue 的 :width 绑定），减掉 12×2 内边距
+ * 只剩 136px。Primer 按钮 6px 圆角 + 1px 边 + 底部投影，两颗 small 加起来顶出外框。
+ *
+ * 先前是 !important 抢掉那个 160px 把气泡撑到 240px。能修好，但一个二次确认气泡
+ * 长得比它要确认的那句话还宽，而且是在跟上游的绑定硬顶。
+ * 改成收按钮：气泡宽度一个字不碰，把这两颗按气泡的尺度重做一档。 */
+/* 浮层和触发按钮之间那颗小菱形：底色是 EP 单独给的
+   （.el-popper.is-light > .el-popper__arrow::before 取 --el-popper-bg-color-light，
+   也就是 --el-bg-color-overlay），主题换了浮层底色它不跟着换。
+   这份主题的 --el-bg-color-overlay 和 --el-card-bg-color 恰好同值，所以现在看着是对的
+   —— 但那是巧合，改任何一个都会错开。接成同一个变量，让它变成必然。 */
+html .el-popper {
+    --ani-popper-bg: var(--el-bg-color-overlay);
+}
+
+html .el-popper__arrow::before {
+    background-color: var(--ani-popper-bg) !important;
+    border-color: var(--el-border-color) !important;
+}
+
+html .el-popover.el-popper:has(.el-popconfirm) {
+    --ani-popper-bg: var(--el-card-bg-color);
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid var(--el-border-color);
+    background-color: var(--ani-popper-bg);
+    box-shadow: var(--el-box-shadow-lighter);
+}
+
+/* 气泡里的按钮单独一档。Primer 的 btn-sm 是 28px 高、12px 内边距，
+   但这套按钮带 1px 边框（左右各占 1px），比别的主题天生宽 2px ——
+   实测内边距收到 8px 时单颗还有 65.3px，两颗 138.7px，仍旧超出 136px 一点点，
+   照样散行。真正压下来的是把 EP 那条 `.el-icon + span { margin-left: 6px }`
+   一起收到 4px：单颗 59.3px，两颗 126.7px，余 9.3px。
+   图标和两个字之间挤 2px，肉眼看不出来；散行是看得出来的。
+   底部那道 1px 投影（--ani-btn-shadow）在 28px 的小钮上会糊成一条脏边，去掉。 */
+html .el-popconfirm .el-button {
+    height: 28px;
+    min-height: 28px;
+    padding: 0 6px;
+    font-size: 12px;
+    box-shadow: none;
+}
+
+html .el-popconfirm .el-button .el-icon + span {
+    margin-left: 4px;
+}
+
+html .el-popconfirm__main {
+    color: var(--el-text-color-primary);
+    line-height: 20px;
+    letter-spacing: 0;
+    align-items: flex-start;
+}
+
+html .el-popconfirm__icon {
+    margin-right: 8px;
+    flex: none;
+}
+
+/* 两颗按钮各自套了一个 <div>，gap 加在外层对按钮之间不起作用 ——
+   display: contents 把那层壳摘掉，gap 才落在按钮上。 */
+html .el-popconfirm .action,
+html .el-popconfirm__action {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+html .el-popconfirm .action > div {
+    display: contents;
+}
+
+/* ================= 二次确认框（el-message-box） =================
+ * 删文件夹、移动文件走的是 ElMessageBox.confirm。按 GitHub 对话框风格补齐：
+ * 12px 圆角边框、顶部浅底分隔线。 */
+html .el-message-box {
+    border-radius: 12px;
+    border: 1px solid var(--el-border-color);
+    background-color: var(--el-card-bg-color);
+    padding: 16px;
+    box-shadow: var(--el-box-shadow);
+    max-width: min(420px, calc(100vw - 24px));
+}
+
+html .el-message-box__header {
+    padding: 0 0 12px;
+    border-bottom: 1px solid var(--el-border-color);
+    margin-right: 0;
+}
+
+html .el-message-box__title {
+    color: var(--el-text-color-primary);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -.003em;
+}
+
+html .el-message-box__content {
+    color: var(--el-text-color-secondary);
+    padding: 12px 0 0;
+}
+
+html .el-message-box__container {
+    align-items: flex-start;
+}
+
+html .el-message-box__btns {
+    padding-top: 16px;
+    gap: 8px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+html .el-message-box__headerbtn {
+    top: 12px;
+    right: 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: transparent;
+    color: var(--el-text-color-secondary);
+    transition: background-color 80ms cubic-bezier(.33, 1, .68, 1), color 80ms cubic-bezier(.33, 1, .68, 1);
+}
+
+html .el-message-box__headerbtn:hover {
+    background-color: var(--el-fill-color);
+    color: var(--el-text-color-primary);
+}
+
+/* ==================== 新版 WebUI 适配 ==================== */
+html {
+    --app-bg-color: transparent !important;
+    --app-surface: var(--el-bg-color) !important;
+    --app-surface-strong: var(--el-bg-color-overlay) !important;
+    --app-surface-hover: var(--el-fill-color-light) !important;
+    --app-nav-surface: var(--el-bg-color) !important;
+    --app-border: var(--el-border-color) !important;
+    --app-border-hover: var(--el-border-color-dark, var(--el-color-primary)) !important;
+    --app-shadow: var(--el-box-shadow-light, none) !important;
+}
+
+.app-shell,
+.app-main,
+.app-page-layout,
+.app-page-content {
+    background: transparent !important;
+}
+
+.app-nav {
+    background-color: var(--app-nav-surface) !important;
+    border-right-color: var(--app-border) !important;
+}
+
+.app-brand {
+    color: var(--el-text-color-primary) !important;
+    border-bottom-color: var(--app-border) !important;
+}
+
+.app-menu {
+    --el-menu-bg-color: transparent;
+    --el-menu-hover-bg-color: var(--el-fill-color-light);
+    --el-menu-text-color: var(--el-text-color-regular);
+    --el-menu-active-color: var(--el-color-primary);
+}
+
+.app-menu .el-menu-item {
+    border-radius: var(--el-border-radius-base) !important;
+    color: var(--el-text-color-regular) !important;
+}
+
+.app-menu .el-menu-item:not(.is-active):hover,
+.app-menu .el-menu-item:not(.is-active):focus {
+    background-color: var(--el-fill-color-light) !important;
+    color: var(--el-text-color-primary) !important;
+}
+
+.app-menu .el-menu-item.is-active {
+    background-color: var(--el-color-primary-light-9) !important;
+    color: var(--el-color-primary) !important;
+}
+
+.page-header {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.page-header-title {
+    color: var(--el-text-color-primary) !important;
+}
+
+.page-header-subtitle {
+    color: var(--el-text-color-secondary) !important;
+}
+
+.dashboard-section,
+.metric-item,
+.settings-glass-card,
+.settings-section,
+.segmented-tabs > .el-tabs__header .el-tabs__nav-wrap,
+.cover-below-meta {
+    background-color: var(--app-surface) !important;
+    border-color: var(--app-border) !important;
+    border-radius: var(--el-border-radius-base) !important;
+}
+
+.config-tabs .el-tabs__content {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.segmented-tabs > .el-tabs__header .el-tabs__item.is-active {
+    background-color: var(--el-color-primary-light-9) !important;
+    color: var(--el-color-primary) !important;
+}
+
+#login-page .login-logo-wrap {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+#login-page .login-title {
+    color: var(--el-text-color-primary);
+}
+
+.el-table .el-table-fixed-column--left,
+.el-table .el-table-fixed-column--right {
+    background-color: #ffffff !important;
+}
+
+.el-table--striped .el-table__body tr.el-table__row--striped td.el-table-fixed-column--left,
+.el-table--striped .el-table__body tr.el-table__row--striped td.el-table-fixed-column--right {
+    background-color: #f6f8fa !important;
+}
+
+.el-table thead th.el-table-fixed-column--left,
+.el-table thead th.el-table-fixed-column--right {
+    background-color: #f6f8fa !important;
+}
+
+.el-table__body tr.hover-row > td.el-table-fixed-column--left,
+.el-table__body tr.hover-row > td.el-table-fixed-column--right,
+.el-table__body tr:hover > td.el-table-fixed-column--left,
+.el-table__body tr:hover > td.el-table-fixed-column--right {
+    background-color: #f3f4f6 !important;
+}
+
+html.dark .el-table .el-table-fixed-column--left,
+html.dark .el-table .el-table-fixed-column--right {
+    background-color: #0d1117 !important;
+}
+
+html.dark .el-table--striped .el-table__body tr.el-table__row--striped td.el-table-fixed-column--left,
+html.dark .el-table--striped .el-table__body tr.el-table__row--striped td.el-table-fixed-column--right {
+    background-color: #161b22 !important;
+}
+
+html.dark .el-table thead th.el-table-fixed-column--left,
+html.dark .el-table thead th.el-table-fixed-column--right {
+    background-color: #161b22 !important;
+}
+
+html.dark .el-table__body tr.hover-row > td.el-table-fixed-column--left,
+html.dark .el-table__body tr.hover-row > td.el-table-fixed-column--right,
+html.dark .el-table__body tr:hover > td.el-table-fixed-column--left,
+html.dark .el-table__body tr:hover > td.el-table-fixed-column--right {
+    background-color: #1f242c !important;
+}

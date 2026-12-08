@@ -1,0 +1,553 @@
+/**
+ * ANI-RSS：随机二次元背景 + 透明玻璃 UI（纯 CSS）—— 修复版
+ *
+ * 用法：复制到【设置 -> 基础设置 -> 页面设置 -> 自定义 -> CSS】
+ * 说明：纯 CSS 无法“点按钮换一张”，刷新页面即换图
+ *
+ * ============ 相对原版改了什么 ============
+ * 修复1  竖屏用的还是横图 —— 自适应等于没生效，改成 /acg/pe/
+ * 修复2  卡片透明度双层叠加 —— .el-card 和 .el-card__body 都刷了底色，
+ *        0.45 叠 0.45 实际约 0.70，卡片比弹窗还实。改成只留外层一层
+ * 修复3  v-loading 的白幕 —— --el-mask-color 没覆盖，默认 90% 白，
+ *        刷新订阅/加载列表时整块盖成白板（项目里 v-loading 用了十几处）
+ * 修复4  开关/复选框在壁纸上看不见 —— 项目把 --el-border-color 调得极淡，
+ *        叠上花壁纸后 el-switch 关闭态和未勾选的框基本没了（设置页全是这俩）
+ * 修复5  el-tag / el-alert / el-message 是实心色块 —— 卡片上一排标签、
+ *        设置页一堆提示条，跟玻璃 UI 割裂。改成保留色相的半透明
+ * 修复6  ElMessage 被统一刷成同一个底色 —— 成功/失败/警告分不出来了，
+ *        原版那句 background !important 把类型色盖没了
+ * 修复7  登录页没做 —— 输入框裸浮在壁纸上，补一块玻璃面板
+ * 修复8  补 el-input-tag、表格 hover 行、滚动条、折叠面板的毛玻璃
+ * 修复9  文字对比度 —— 面板只有 0.35~0.45 透明度时默认灰不够看，压深/提亮一档
+ */
+
+:root {
+  /* ====== 透明度调节（最常用）====== */
+  /* 卡片/输入框等“玻璃面板”透明度：越小越透明（建议 0.30 ~ 0.70） */
+  --ani-rss-surface-alpha: 0.45;
+  /* 弹窗/浮层更“实”的透明度（建议 0.55 ~ 0.85） */
+  --ani-rss-surface-strong-alpha: 0.65;
+  /* 表格表头/弱背景透明度（建议 0.25 ~ 0.55） */
+  --ani-rss-surface-weak-alpha: 0.35;
+  /* 背景遮罩透明度：越大越压背景（建议 0.04 ~ 0.20） */
+  --ani-rss-bg-overlay-alpha: 0.08;
+
+  /* ============ 背景图接口（可自行替换） ============ */
+  /* 修复1：LoliAPI 分横竖屏两个端点，原来两行都用 /acg/ 等于竖屏也吃横图 */
+  --ani-rss-bg-image-landscape: url("https://www.loliapi.com/acg/pc/");
+  --ani-rss-bg-image-portrait: url("https://www.loliapi.com/acg/pe/");
+  /* 备用图源（LoliAPI 挂了就换这两行）：
+     横屏 url("https://t.alcy.cc/pc")   竖屏 url("https://t.alcy.cc/mp") */
+
+  /* 背景模糊与缩放（默认不模糊；需要模糊可把 0px 改大，例如 2px） */
+  --ani-rss-bg-blur: 0px;
+  --ani-rss-bg-scale: 1.02;
+
+  /* 背景遮罩：提高文字可读性 */
+  --ani-rss-bg-overlay: rgba(255, 255, 255, var(--ani-rss-bg-overlay-alpha));
+
+  /* ============ 玻璃表面（浅色模式） ============ */
+  --ani-rss-surface: rgba(255, 255, 255, var(--ani-rss-surface-alpha));
+  --ani-rss-surface-strong: rgba(255, 255, 255, var(--ani-rss-surface-strong-alpha));
+  --ani-rss-surface-weak: rgba(255, 255, 255, var(--ani-rss-surface-weak-alpha));
+  --ani-rss-surface-popover: rgba(255, 255, 255, var(--ani-rss-surface-strong-alpha));
+  /* 玻璃“磨砂”强度：不想模糊就设为 0px */
+  --ani-rss-backdrop-blur: 10px;
+
+  /* 修复4：玻璃需要一条亮边才有边界，另给控件留一个“看得见的灰” */
+  --ani-rss-edge: rgba(255, 255, 255, 0.6);
+  --ani-rss-control: rgba(120, 130, 145, 0.55);
+
+  /* ============ Element Plus 变量覆盖（浅色模式） ============ */
+  --el-bg-color: var(--ani-rss-surface);
+  --el-bg-color-overlay: var(--ani-rss-surface-strong);
+  --el-fill-color-blank: var(--ani-rss-surface);
+
+  /* hover / 浅填充也更“玻璃” */
+  --el-fill-color-light: rgba(255, 255, 255, 0.35);
+  --el-fill-color-lighter: rgba(255, 255, 255, 0.25);
+  --el-fill-color-extra-light: rgba(255, 255, 255, 0.18);
+
+  /* 修复3：v-loading / 全屏 loading 的遮罩，默认是 90% 白，会盖成白板 */
+  --el-mask-color: rgba(255, 255, 255, 0.35);
+  --el-mask-color-extra-light: rgba(255, 255, 255, 0.2);
+
+  /* 修复4：边框亮边 */
+  --el-border-color: var(--ani-rss-edge);
+  --el-border-color-light: rgba(255, 255, 255, 0.48);
+  --el-border-color-lighter: rgba(255, 255, 255, 0.38);
+  --el-border-color-extra-light: rgba(255, 255, 255, 0.28);
+
+  /* 修复9：面板半透明时默认灰不够看 */
+  --el-text-color-primary: #16181C;
+  --el-text-color-regular: #3A3E45;
+}
+
+html.dark {
+  /* 深色模式：遮罩更暗一些 */
+  --ani-rss-bg-overlay: rgba(0, 0, 0, calc(var(--ani-rss-bg-overlay-alpha) + 0.16));
+
+  /* 深色模式面板透明度（可单独调） */
+  --ani-rss-surface: rgba(29, 30, 31, calc(var(--ani-rss-surface-alpha) + 0.10));
+  --ani-rss-surface-strong: rgba(29, 30, 31, calc(var(--ani-rss-surface-strong-alpha) + 0.10));
+  --ani-rss-surface-weak: rgba(29, 30, 31, calc(var(--ani-rss-surface-weak-alpha) + 0.10));
+  --ani-rss-surface-popover: rgba(29, 30, 31, calc(var(--ani-rss-surface-strong-alpha) + 0.10));
+
+  --ani-rss-edge: rgba(255, 255, 255, 0.18);
+  --ani-rss-control: rgba(150, 158, 172, 0.5);
+
+  --el-bg-color: var(--ani-rss-surface);
+  --el-bg-color-overlay: var(--ani-rss-surface-strong);
+  --el-fill-color-blank: var(--ani-rss-surface);
+
+  --el-fill-color-light: rgba(29, 30, 31, 0.35);
+  --el-fill-color-lighter: rgba(29, 30, 31, 0.25);
+  --el-fill-color-extra-light: rgba(29, 30, 31, 0.18);
+
+  --el-mask-color: rgba(0, 0, 0, 0.45);
+  --el-mask-color-extra-light: rgba(0, 0, 0, 0.25);
+
+  --el-border-color: var(--ani-rss-edge);
+  --el-border-color-light: rgba(255, 255, 255, 0.14);
+  --el-border-color-lighter: rgba(255, 255, 255, 0.1);
+  --el-border-color-extra-light: rgba(255, 255, 255, 0.07);
+
+  --el-text-color-primary: #F2F4F8;
+  --el-text-color-regular: #C8CDD6;
+}
+
+/* ================= 背景层 ================= */
+body {
+  background: transparent !important;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: center / cover no-repeat;
+  background-image: var(--ani-rss-bg-image-landscape);
+  /* 背景模糊开关：默认 0px（不模糊），要模糊就在 :root 里调大 */
+  filter: blur(var(--ani-rss-bg-blur));
+  transform: scale(var(--ani-rss-bg-scale));
+}
+
+@media (orientation: portrait) {
+  body::before {
+    background-image: var(--ani-rss-bg-image-portrait);
+  }
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--ani-rss-bg-overlay);
+}
+
+/* ================= 玻璃组件（常用控件） ================= */
+/* 修复2：只有 .el-card 本体刷底色，内层一律透明，避免 0.45 叠 0.45 */
+.el-card {
+  --el-card-bg-color: var(--ani-rss-surface) !important;
+  background: var(--el-card-bg-color) !important;
+  background-color: var(--el-card-bg-color) !important;
+  border-color: var(--ani-rss-edge) !important;
+}
+
+.el-card__body,
+.el-card__header,
+.el-card__footer {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+.el-button.is-text:not(.is-disabled).is-has-bg {
+  background: var(--ani-rss-surface) !important;
+  background-color: var(--ani-rss-surface) !important;
+}
+
+/* 修复8：el-input-tag 有自己的外壳，不吃 .el-input__wrapper */
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner,
+.el-input-tag {
+  background: var(--ani-rss-surface) !important;
+  background-color: var(--ani-rss-surface) !important;
+}
+
+.el-dialog {
+  --el-dialog-bg-color: var(--ani-rss-surface-strong);
+  background: var(--ani-rss-surface-strong) !important;
+  background-color: var(--ani-rss-surface-strong) !important;
+}
+
+.el-table {
+  --el-table-header-bg-color: var(--ani-rss-surface-weak);
+  --el-table-tr-bg-color: transparent;
+  --el-table-bg-color: transparent;
+  /* 修复8：hover 行原本是实心浅灰，会在玻璃上闪一条白杠 */
+  --el-table-row-hover-bg-color: var(--ani-rss-surface-weak);
+  --el-table-border-color: var(--ani-rss-edge);
+}
+
+/* fixed 列（管理表钉住的「选择框」+「标题」，备用订阅、下载预览各钉一列）是
+   position: sticky —— 横滚时别的单元格要从它底下穿过去，所以这几格不能透明，
+   否则后面的标题和 URL 直接叠在标题列上糊成一团。
+   上面那几个 --el-table-*-bg-color 设成 transparent 是为了让壁纸透上来，
+   而 EP 给 fixed 列写的正是 `background: inherit`，于是一起透明了。
+   权重要压过 EP 那条 0-2-2，所以带上 .el-table 这一层（0-3-1）。
+
+   这几款的面板色本身是半透明的（.55~.9），直接拿来当底挡不住 —— 实测 glass 的
+   .62 叠两层也才 .86，滚过去的标题还是透得出来。所以底下垫一层各主题自己的
+   --el-bg-color-page（页面底色，是不透明的），再把面板色当渐变盖上去：
+   整格实心，颜色仍是这款主题的调子，周围的弹窗照旧是玻璃的。
+   !important 是必须的：EP 的斑马纹那条是 (0,4,2)，比这里的 (0,3,1) 高，
+   不压住的话奇数行的钉住格又会被刷回半透明的 --el-fill-color-lighter。
+   代价是这两列不再跟着斑马纹和悬停变色 —— 冻结列做成一整条纯色在表格 UI 里很常见，
+   要找回条纹和悬停就得再补两条更高权重的规则，为这点观感不值当。 */
+html .el-table .el-table-fixed-column--left.el-table__cell,
+html .el-table .el-table-fixed-column--right.el-table__cell {
+    background-color: var(--el-bg-color-page) !important;
+    background-image: linear-gradient(var(--el-dialog-bg-color), var(--el-dialog-bg-color)) !important;
+}
+
+
+/* ================= 气泡确认（el-popconfirm） =================
+ * EP 的 160px 宽度保持，按钮规则单独缩小。玻璃主题按钮完全是 EP 默认样式，
+ * 在气泡里需要压小尺寸。 */
+html .el-popover.el-popper:has(.el-popconfirm) {
+  padding: 12px;
+  background: var(--ani-rss-surface-strong) !important;
+  backdrop-filter: blur(var(--ani-rss-backdrop-blur));
+  -webkit-backdrop-filter: blur(var(--ani-rss-backdrop-blur));
+}
+
+/* 气泡里的按钮收小：高度 28px，padding 左右 8px，字号 12px。
+   两颗按钮 + 8px 间距 ≈ 120px。 */
+html .el-popconfirm .el-button {
+  height: 28px !important;
+  padding: 0 8px !important;
+  font-size: 12px !important;
+  min-width: auto !important;
+}
+
+html .el-popconfirm__main {
+  color: var(--el-text-color-primary);
+  line-height: 20px;
+  align-items: flex-start;
+}
+
+html .el-popconfirm__icon {
+  margin-right: 8px;
+  flex: none;
+}
+
+/* 按钮行 flex + gap，display: contents 摘掉各按钮外层的 <div> 壳 */
+html .el-popconfirm .action,
+html .el-popconfirm__action {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+html .el-popconfirm .action > div {
+  display: contents;
+}
+
+/* 菱形沿浮层半透明底色变化。玻璃主题浮层无边框，菱形也无边框。 */
+html .el-popper {
+  --ani-glass-popper-bg: var(--ani-rss-surface-strong);
+}
+
+html .el-popover.el-popper:has(.el-popconfirm) {
+  --ani-glass-popper-bg: var(--ani-rss-surface-strong);
+}
+
+html .el-popper__arrow::before {
+  background-color: var(--ani-glass-popper-bg) !important;
+  border: none !important;
+}
+
+.el-popover {
+  --el-bg-color-overlay: var(--ani-rss-surface-popover);
+  background: var(--ani-rss-surface-popover) !important;
+  background-color: var(--ani-rss-surface-popover) !important;
+}
+
+/* 下拉/气泡等 popper 统一玻璃化 */
+.el-popper.is-light,
+.el-popper.is-dark,
+.el-dropdown__popper,
+.el-select__popper,
+.el-tooltip__popper {
+  backdrop-filter: blur(var(--ani-rss-backdrop-blur));
+  -webkit-backdrop-filter: blur(var(--ani-rss-backdrop-blur));
+}
+
+.el-popper.is-light {
+  background: var(--ani-rss-surface-strong) !important;
+}
+
+/* ================= 二次确认框（el-message-box） =================
+ * 删整个文件夹、移动文件走 ElMessageBox.confirm。message-box 和 dialog 是两套
+ * 类名，dialog 那边的毛玻璃规则对它不生效。这里按玻璃主题的风格补齐：
+ * surface-strong 透明度、毛玻璃、亮边框、阴影。 */
+html .el-message-box {
+  background: var(--ani-rss-surface-strong) !important;
+  backdrop-filter: blur(calc(var(--ani-rss-backdrop-blur) + 2px));
+  -webkit-backdrop-filter: blur(calc(var(--ani-rss-backdrop-blur) + 2px));
+  border: 1px solid var(--ani-rss-edge) !important;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 10px 30px -20px rgba(0, 0, 0, .3);
+  max-width: min(420px, calc(100vw - 24px));
+}
+
+html .el-message-box__header {
+  padding: 0 0 12px;
+  border: none;
+}
+
+html .el-message-box__title {
+  color: var(--el-text-color-primary);
+  font-weight: 500;
+}
+
+html .el-message-box__content {
+  color: var(--el-text-color-regular);
+  padding: 0;
+}
+
+html .el-message-box__container {
+  align-items: flex-start;
+}
+
+html .el-message-box__btns {
+  padding-top: 20px;
+  gap: 8px;
+}
+
+html .el-message-box__headerbtn {
+  top: 14px;
+  right: 14px;
+  border-radius: 50%;
+  transition: background-color .2s ease;
+}
+
+html .el-message-box__headerbtn:hover {
+  background-color: var(--ani-rss-control);
+}
+
+/* ================= 顶部提示条（el-message） ================= */
+
+/* 修复6：不再强刷同一个底色，改成保留类型色（成功绿/失败红）的半透明，
+   见下方 color-mix 块；这里只留毛玻璃和边框 */
+.el-message {
+  backdrop-filter: blur(var(--ani-rss-backdrop-blur));
+  -webkit-backdrop-filter: blur(var(--ani-rss-backdrop-blur));
+  border-color: var(--ani-rss-edge) !important;
+}
+
+/* ================= 修复3：loading 遮罩 ================= */
+.el-loading-mask {
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+/* ================= 修复4：壁纸上看得见的控件 ================= */
+/* 开关关闭态：项目把 --el-border-color 调得极淡，叠壁纸就没了 */
+.el-switch {
+  --el-switch-off-color: var(--ani-rss-control);
+}
+
+/* 未勾选的复选框 / 单选框 */
+.el-checkbox__inner,
+.el-radio__inner {
+  background-color: var(--ani-rss-surface) !important;
+  border-color: var(--ani-rss-control) !important;
+}
+
+.el-checkbox__input.is-checked .el-checkbox__inner,
+.el-radio__input.is-checked .el-radio__inner {
+  background-color: var(--el-color-primary) !important;
+  border-color: var(--el-color-primary) !important;
+}
+
+/* 数字输入框左右两个按钮（项目自己刷了 --el-bg-color，这里补边框） */
+.el-input-number > span[role="button"] {
+  border-color: var(--ani-rss-edge) !important;
+}
+
+/* ================= 修复5：标签 / 提示条不再是实心色块 ================= */
+/* color-mix 不支持的老浏览器自动跳过，退回 Element Plus 原样，不会坏 */
+@supports (background: color-mix(in srgb, red 10%, transparent)) {
+  /* 卡片上那一排标签：保留类型色相，透出壁纸 */
+  .el-tag {
+    background-color: color-mix(in srgb, currentColor 18%, var(--ani-rss-surface-weak)) !important;
+    border-color: color-mix(in srgb, currentColor 35%, transparent) !important;
+  }
+
+  /* 设置页里的提示条 */
+  .el-alert.is-light {
+    background-color: color-mix(in srgb, currentColor 14%, var(--ani-rss-surface)) !important;
+  }
+
+  /* 修复6：ElMessage 按类型着色 —— 成功/警告/错误各是各的颜色 */
+  .el-message {
+    background-color: color-mix(in srgb, var(--el-message-text-color) 16%, var(--ani-rss-surface-strong)) !important;
+  }
+}
+
+/* ================= 修复7：登录页 ================= */
+#login-page #form {
+  padding: 28px 24px;
+  border-radius: 16px;
+  background: var(--ani-rss-surface-strong);
+  border: 1px solid var(--ani-rss-edge);
+  box-shadow: 0 18px 42px -26px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(calc(var(--ani-rss-backdrop-blur) + 4px));
+  -webkit-backdrop-filter: blur(calc(var(--ani-rss-backdrop-blur) + 4px));
+}
+
+#login-page .title-h2 {
+  letter-spacing: 0.14em;
+}
+
+/* ================= 修复8：滚动条 ================= */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ani-rss-control);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 有 backdrop-filter 的浏览器更“玻璃”；不支持也能正常显示（只是少了模糊） */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .el-card,
+  .el-button.is-text:not(.is-disabled).is-has-bg,
+  .el-input__wrapper,
+  .el-select__wrapper,
+  .el-textarea__inner,
+  .el-input-tag,
+  .el-dialog,
+  .el-popover,
+  /* 修复8：设置页主体是折叠面板，之前没做毛玻璃 */
+  .el-collapse-item__content {
+    backdrop-filter: blur(var(--ani-rss-backdrop-blur));
+    -webkit-backdrop-filter: blur(var(--ani-rss-backdrop-blur));
+  }
+}
+
+/* ==================== 新版 WebUI 适配 ==================== */
+html {
+    --app-bg-color: transparent !important;
+    --app-surface: var(--el-bg-color) !important;
+    --app-surface-strong: var(--el-bg-color-overlay) !important;
+    --app-surface-hover: var(--el-fill-color-light) !important;
+    --app-nav-surface: var(--el-bg-color) !important;
+    --app-border: var(--el-border-color) !important;
+    --app-border-hover: var(--el-border-color-dark, var(--el-color-primary)) !important;
+    --app-shadow: var(--el-box-shadow-light, none) !important;
+}
+
+.app-shell,
+.app-main,
+.app-page-layout,
+.app-page-content {
+    background: transparent !important;
+}
+
+.app-nav {
+    background-color: var(--app-nav-surface) !important;
+    border-right-color: var(--app-border) !important;
+    backdrop-filter: blur(var(--ani-panel-blur, var(--ani-rss-backdrop-blur, 14px)));
+    -webkit-backdrop-filter: blur(var(--ani-panel-blur, var(--ani-rss-backdrop-blur, 14px)));
+}
+
+.app-brand {
+    color: var(--el-text-color-primary) !important;
+    border-bottom-color: var(--app-border) !important;
+}
+
+.app-menu {
+    --el-menu-bg-color: transparent;
+    --el-menu-hover-bg-color: var(--el-fill-color-light);
+    --el-menu-text-color: var(--el-text-color-regular);
+    --el-menu-active-color: var(--el-color-primary);
+}
+
+.app-menu .el-menu-item {
+    border-radius: var(--el-border-radius-base) !important;
+    color: var(--el-text-color-regular) !important;
+}
+
+.app-menu .el-menu-item:not(.is-active):hover,
+.app-menu .el-menu-item:not(.is-active):focus {
+    background-color: var(--el-fill-color-light) !important;
+    color: var(--el-text-color-primary) !important;
+}
+
+.app-menu .el-menu-item.is-active {
+    background-color: var(--el-color-primary-light-9) !important;
+    color: var(--el-color-primary) !important;
+}
+
+.page-header {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.page-header-title {
+    color: var(--el-text-color-primary) !important;
+}
+
+.page-header-subtitle {
+    color: var(--el-text-color-secondary) !important;
+}
+
+.dashboard-section,
+.metric-item,
+.settings-glass-card,
+.settings-section,
+.segmented-tabs > .el-tabs__header .el-tabs__nav-wrap,
+.cover-below-meta {
+    background-color: var(--app-surface) !important;
+    border-color: var(--app-border) !important;
+    border-radius: var(--el-border-radius-base) !important;
+    backdrop-filter: blur(var(--ani-panel-blur, var(--ani-rss-backdrop-blur, 14px)));
+    -webkit-backdrop-filter: blur(var(--ani-panel-blur, var(--ani-rss-backdrop-blur, 14px)));
+}
+
+.config-tabs .el-tabs__content {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.segmented-tabs > .el-tabs__header .el-tabs__item.is-active {
+    background-color: var(--el-color-primary-light-9) !important;
+    color: var(--el-color-primary) !important;
+}
+
+#login-page .login-logo-wrap {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+#login-page .login-title {
+    color: var(--el-text-color-primary);
+}

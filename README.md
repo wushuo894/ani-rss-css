@@ -82,6 +82,64 @@ senren-banka/
 miuix/
   index.css
   index.js
+
+paper/
+  index.css
+
+neon/
+  index.css
+
+sakura/
+  index.css
+
+glass/
+  index.css
+
+liquid-glass/
+  index.css
+
+terminal/
+  index.css
+
+github/
+  index.css
+
+calendar/
+  index.css
+
+material/
+  index.css
+  index.js
+
+autobangumi/
+  index.css
+  index.js
+  assets/
+
+acg-wallpaper/
+  index.css
+
+acg-starry/
+  index.css
+
+acg-peach/
+  index.css
+
+acg-cyber/
+  index.css
+
+acg-glass/
+  index.css
+
+bing-mist/
+  index.css
+
+bing-night/
+  index.css
+
+genshin-login/
+  index.css
+  index.js
 ```
 
 ## 主题列表
@@ -101,6 +159,24 @@ miuix/
 | Sakura no Toki 2   | `sakura-no-toki-2/README.md`   | 樱之刻多壁纸主题，7 个角色变体共用根目录样式，桌面与移动端壁纸均提供 AVIF 和 WebP。                                                                        |
 | Senren Banka       | `senren-banka/index.css`       | 千恋＊万花风格主题，使用官网芳乃壁纸和 Logo，桌面/竖屏自适应，搭配朱红、金与青蓝和风配色。                                                                 |
 | Miuix (HyperOS)    | `miuix/index.css`              | 小米 HyperOS / Miuix 设计风格主题，配色取自 Miuix 官方 ColorScheme，分层表面 + 大圆角 + 弹簧动画，自适应明暗。可选 `miuix/index.js` 提供平滑圆角与水波纹。 |
+| 纸感极简           | `paper/index.css`              | 宋体标题，方角线框，稿纸横纹，自适应浅色与深色模式。                                                                                                       |
+| 午夜霓虹           | `neon/index.css`               | 窄体全大写，切角扫光，透视网格（深色模式）。                                                                                                               |
+| 樱花物语           | `sakura/index.css`             | 圆体，药丸按钮，飘落花瓣，自适应浅色与深色模式。                                                                                                           |
+| 云海玻璃           | `glass/index.css`              | 细体大字距，毛玻璃，流动极光，自适应浅色与深色模式。                                                                                                       |
+| 液态玻璃           | `liquid-glass/index.css`       | 复刻 Apple Liquid Glass 折射高光边与胶囊控件，自适应明暗。                                                                                                 |
+| 绿光终端           | `terminal/index.css`           | 等宽全大写，`[方括号]` 按钮，CRT 扫描线（深色模式）。                                                                                                      |
+| 代码仓库           | `github/index.css`             | GitHub Primer 字栈与 1px 细边框风格，自适应浅色与深色模式。                                                                                                |
+| 挂历               | `calendar/index.css`           | 楷体 + DIN 数字，月历方格排版，自适应浅色与深色模式。                                                                                                      |
+| 质感设计 M3        | `material/index.css`           | Material Design 3 风格，全圆角胶囊与涟漪动效，自适应明暗。可选 `material/index.js` 提供指针坐标真涟漪与动态取色。                                          |
+| AutoBangumi        | `autobangumi/index.css`        | 复刻 AutoBangumi Soft Ink 设计语言，Inter 字栈与填充式控件，自适应明暗。可选 `autobangumi/index.js` 切换布局。                                               |
+| 二次元 · 随机壁纸  | `acg-wallpaper/index.css`      | 随机二次元横竖屏壁纸，玻璃药丸与 hover 光晕，自适应明暗。                                                                                                  |
+| 二次元 · 星空夜    | `acg-starry/index.css`         | 随机二次元壁纸搭配细线框与星芒外发光（深色模式）。                                                                                                         |
+| 二次元 · 蜜桃樱    | `acg-peach/index.css`          | 随机二次元壁纸搭配圆体与蜜桃渐变（浅色模式）。                                                                                                             |
+| 二次元 · 电子霓虹  | `acg-cyber/index.css`          | 随机二次元壁纸搭配双层描边与霓虹配色（深色模式）。                                                                                                         |
+| 二次元 · 玻璃      | `acg-glass/index.css`          | 随机二次元壁纸搭配可调透明度毛玻璃表面，自适应明暗。                                                                                                       |
+| 必应 4K · 晨雾     | `bing-mist/index.css`          | 必应 4K 随机壁纸，衬线标题与摄影画册排法（浅色模式）。                                                                                                     |
+| 必应 4K · 夜航     | `bing-night/index.css`         | 必应 4K 随机壁纸，DIN 冷峻字体与实心暗块（深色模式）。                                                                                                     |
+| 原神启动 · 登录页  | `genshin-login/index.css`      | 仅作用于登录页的启动器弹窗样式，可与其他主题叠加使用。可选 `genshin-login/index.js` 开启三维天空背景。                                                     |
 
 ## 常用导入
 
@@ -191,4 +267,7 @@ Miuix (HyperOS)：
 - 中文 CSS 文件名已迁移为英文目录入口，例如旧的 `我的世界.css` 现在对应 `minecraft/index.css`。
 - `miuix` 主题还附带可选增强脚本 `miuix/index.js`（平滑圆角、按钮水波纹、品牌名归一），需手动粘贴到 ANI-RSS 的「自定义
   JS」输入框；不粘贴也能正常使用该主题。
+- `material`、`autobangumi`、`genshin-login` 同样附带可选增强脚本 `index.js`，不粘贴 JS 也可单独使用对应 `index.css`。
+- `autobangumi/assets/` 内包含 OFL 开源协议的 Inter 字体文件与协议文本。
+- `acg-*` 与 `bing-*` 系列使用第三方随机壁纸接口，均保留纯色/渐变兜底。
 - 主题更新后如果页面没有变化，尝试强制刷新浏览器缓存。

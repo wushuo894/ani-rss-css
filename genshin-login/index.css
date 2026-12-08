@@ -1,0 +1,415 @@
+/**
+ * 原神启动 · 登录窗口 · Genshin Login
+ *
+ * 把 ani-rss 的登录表单改成《原神》启动器那个登录弹窗：白色圆角卡片、右上角一个
+ * 「×」、金色（#DEBC60）点缀、深灰通栏的「点击登录」。
+ *
+ * 配 js/genshin-login.js 一起用最好，那份 JS 在卡片后面跑三维天空。
+ * 单用这份 CSS 也成立：下面有一层按真实渲染取色的渐变兜底，装了 JS 就被盖住。
+ *
+ * ── 只管登录页 ────────────────────────────────────────────────────────────
+ * 全部规则都锁在 #login-page 里，列表页一行不碰。所以它能和 themes/ 里任何一款
+ * 主题叠着用 —— 那些主题管列表页，这份管登录页。也因此它不跟随明暗切换：
+ * 启动器那个弹窗本来就只有白色一种。
+ *
+ * ── 和 v0.1 的差别 ────────────────────────────────────────────────────────
+ * 早先那版靠一个 ::before 假卡片加一堆绝对像素位移（left:385px、top:-256px…）
+ * 把 200px 的表单顶到位，换个屏幕尺寸就散架，而且只在横屏生效。这版直接把 #form
+ * 做成卡片本身，走正常流式布局，竖屏和窄屏自己会缩。
+ *
+ * 另外 v0.1 外链了米哈游的企业 logo 和 TapTap 的图标（pic1.imgdb.cn）。那台图床
+ * 带防盗链、不挂 UA 直接返回 0 字节，迟早烂掉。这版要的是同一个效果、不要那条外链：
+ * 字标用文字排（--gs-logo-text），底下「其他方式登录」那排图标用内联 SVG 画，
+ * 整份 CSS 不请求任何外部资源。想换成真图看「换 logo」那一段，两行的事。
+ */
+
+/* ==================== 可调 ==================== */
+#login-page {
+    --gs-gold: #DEBC60;          /* 金色点缀：焦点边框、勾选框、按钮文字 */
+    --gs-btn: #393B40;           /* 登录按钮底色 */
+    --gs-btn-hover: #4D4F53;
+    --gs-card-w: 670px;          /* 卡片宽度，窄屏自动缩 */
+    --gs-field-w: 548px;         /* 输入框与按钮的宽度 */
+    --gs-radius: 16px;
+    --gs-font: "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei",
+               "Source Han Sans SC", "Noto Sans CJK SC", sans-serif;
+
+    /* 顶上的字标。默认拿文字排出来，见下面「换 logo」 */
+    --gs-logo-text: "miHoYo";
+    --gs-logo-img: none;
+    --gs-logo-font: "Century Gothic", "Futura", "Poppins", "Avenir Next",
+                    "Segoe UI", "Trebuchet MS", sans-serif;
+}
+
+/* ==================== 兜底天空 ====================
+ * 取色自 js/genshin-login.js 实际渲染出的那一帧（顶部深蓝 → 地平线泛白）。
+ * z-index 比 JS 的 canvas(-50) 更低，装了 JS 就被真的天空盖住，
+ * canvas 淡入那 1.2 秒里正好当过渡。
+ *
+ * 挂在 #login-page 自己身上而不是 body:has(#login-page)：预览页是把登录页
+ * display:none 留在 DOM 里的，:has() 只看在不在、不看显不显示，写成 body:has()
+ * 会连列表页一起铺蓝。挂自己身上，父级一 display:none 伪元素就跟着不渲染。
+ */
+#login-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -60;
+    background: linear-gradient(180deg,
+        #06356F 0%, #2D6BB4 12%, #3A7CC4 22%, #318FD9 34%,
+        #4AAAE7 44%, #69C4FD 54%, #9CD2F6 74%, #BFDDF3 100%);
+}
+
+/* ==================== 卡片 ==================== */
+#login-page #form {
+    /* 上游把 #form 限到 200px，这里必须掀掉 */
+    width: var(--gs-card-w) !important;
+    max-width: 92vw !important;
+    box-sizing: border-box;
+    position: relative;
+    padding: 52px calc((var(--gs-card-w) - var(--gs-field-w)) / 2) 56px;
+    background: #FFFFFF;
+    border-radius: var(--gs-radius);
+    box-shadow: 0 18px 60px -12px rgba(4, 32, 70, .38);
+    font-family: var(--gs-font);
+
+    /* 启动器那个弹窗是纯白的，不跟随明暗切换 */
+    --el-text-color-primary: #222222;
+    --el-text-color-regular: #4A4D52;
+    --el-text-color-placeholder: #B4B7BC;
+    --el-fill-color-blank: #FFFFFF;
+    --el-input-bg-color: #FFFFFF;
+    --el-input-text-color: #222222;
+    --el-input-border-color: #E3E5E8;
+    --el-input-hover-border-color: var(--gs-gold);
+    --el-input-focus-border-color: var(--gs-gold);
+}
+
+@media (max-width: 720px) {
+    #login-page #form {
+        padding: 40px 24px 44px;
+    }
+}
+
+/* 右上角那个「×」。纯装饰，ani-rss 的登录页没有可关的东西，所以不给它手型 */
+#login-page #form::after {
+    content: "×";
+    position: absolute;
+    top: 18px;
+    right: 26px;
+    font-size: 34px;
+    line-height: 1;
+    color: #C0C3C6;
+    pointer-events: none;
+}
+
+/* ==================== logo ====================
+ * 启动器那个弹窗顶上只有米哈游的字标，所以这里把 ani-rss 自己的图标和
+ * 「ANI-RSS」那行标题一起顶掉。字标是文字排的（几何无衬线 + 收紧的字距），
+ * 不外链任何图。
+ */
+#login-page #form > div:first-child,
+#login-page .login-logo-wrap {
+    height: 48px;
+    margin-bottom: 38px;   /* 原来标题占的那段间距，归它 */
+    font-size: 0;                    /* 吃掉原图标周围的空白节点 */
+    text-align: center;
+    background: var(--gs-logo-img) center / auto 44px no-repeat;
+}
+
+/* 原来的 <img> / <svg> 图标 */
+#login-page #form > div:first-child > *,
+#login-page .login-logo-wrap > * {
+    display: none;
+}
+
+#login-page #form > div:first-child::before,
+#login-page .login-logo-wrap::before {
+    content: var(--gs-logo-text);
+    font-family: var(--gs-logo-font);
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 48px;
+    letter-spacing: -.005em;
+    color: #26282C;
+}
+
+/* ── 换 logo ──
+ * 想换成真的图片（米哈游官方那张、或者你自己的），改这两行就行：
+ *
+ * #login-page {
+ *     --gs-logo-img: url("https://例子/logo.png");
+ *     --gs-logo-text: "";
+ * }
+ */
+
+/* 启动器那个弹窗字标底下直接就是输入框，没有应用名 */
+#login-page .title-h2,
+#login-page .login-title {
+    display: none;
+}
+
+/* ==================== 输入框 ==================== */
+#login-page .el-form-item {
+    margin-bottom: 20px;
+}
+
+#login-page .el-form-item__content {
+    width: 100%;
+}
+
+#login-page .el-input {
+    width: 100%;
+}
+
+#login-page .el-input__wrapper {
+    height: 52px;
+    padding: 0 14px;
+    border-radius: 10px;
+    background-color: #FFFFFF;
+    box-shadow: 0 0 0 1px #E3E5E8 inset;
+    transition: box-shadow .18s ease;
+}
+
+#login-page .el-input__wrapper:hover {
+    box-shadow: 0 0 0 1px var(--gs-gold) inset;
+}
+
+#login-page .el-input__wrapper.is-focus,
+#login-page .el-input__wrapper:focus-within {
+    box-shadow: 0 0 0 1px var(--gs-gold) inset,
+                0 0 0 4px rgba(222, 188, 96, .16);
+}
+
+#login-page .el-input__inner {
+    height: 100%;
+    font-size: 16px;
+    color: #222222;
+}
+
+#login-page .el-input__inner::placeholder {
+    color: #B4B7BC;
+}
+
+#login-page .el-input__prefix,
+#login-page .el-input__suffix {
+    color: #9DA1A7;
+}
+
+#login-page .el-input__prefix .el-icon,
+#login-page .el-input__suffix .el-icon {
+    font-size: 17px;
+}
+
+#login-page .el-input__prefix {
+    margin-right: 4px;
+}
+
+#login-page .el-input__suffix .el-input__icon:hover {
+    color: var(--gs-gold);
+}
+
+/* 谷歌密码管理器会给自动填充的输入框刷一层白底，盖掉圆角 */
+#login-page input:-webkit-autofill {
+    -webkit-text-fill-color: #222222;
+    -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset;
+    transition: background-color 50000s ease-in-out 0s;
+}
+
+/* ==================== 记住密码 / 忘记密码 / 登录 ====================
+ * 上游这一行只有「记住密码」和「登录」两个元素。启动器那版是：
+ *
+ *   [☑ 记住密码]                          [忘记密码]
+ *   [            点击登录                        ]
+ *
+ * 所以让这行换行，再用 order 把顺序摆开，按钮独占第二行。
+ */
+#login-page .action {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    row-gap: 0;
+    margin-top: 4px;
+}
+
+#login-page .action .el-checkbox {
+    order: 1;
+    height: auto;
+    margin: 0;
+    font-weight: 500;
+    --el-checkbox-text-color: #74777D;
+    --el-checkbox-checked-text-color: #74777D;
+    --el-checkbox-checked-bg-color: var(--gs-gold);
+    --el-checkbox-checked-input-border-color: var(--gs-gold);
+    --el-checkbox-input-border-color-hover: var(--gs-gold);
+}
+
+/* 这个圈默认是 1px 的 --el-border-color(#DCDFE6)，压在白卡片上基本看不见。
+ * 卡片是写死的白底，所以这里也把边框写死，别再跟 EP 的明暗变量走。 */
+#login-page .action .el-checkbox__inner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #5C6066;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+}
+
+#login-page .action .el-checkbox:hover .el-checkbox__inner {
+    border-color: var(--gs-gold);
+}
+
+/* 圈从 14px 撑到了 18px，勾也跟着放大一点。
+ * 位置不用管：EP 那个勾是 top/left 50% + translate 居中的，跟着圈走。
+ * transform 更不能碰 —— 未勾选时靠 scaleY(0) 收起来的就是它。 */
+#login-page .action .el-checkbox__inner::after {
+    width: 4px;
+    height: 8px;
+    border-width: 0 2px 2px 0;
+}
+
+#login-page .action .el-checkbox__input.is-checked .el-checkbox__inner {
+    background-color: var(--gs-gold);
+    border-color: var(--gs-gold);
+}
+
+/* ── 忘记密码 ──
+ * 登录表单里本来没有这个节点。装了 js/genshin-login.js 的话，它会往这行补一个
+ * 真的 <a class="gs-forgot">，指向 ani-rss 文档里改密码那一页；只装 CSS 的话
+ * 就退回下面这个伪元素 —— 样子在，但点不了，CSS 造不出链接。
+ */
+#login-page .action .gs-forgot,
+#login-page .action::after {
+    order: 2;
+    font-size: 14px;
+    letter-spacing: .04em;
+    color: var(--gs-gold);
+}
+
+#login-page .action::after {
+    content: "忘记密码";
+    pointer-events: none;
+}
+
+/* 真链接在场时，把上面那个装饰的收起来，免得一行两个 */
+#login-page .action:has(.gs-forgot)::after {
+    display: none;
+}
+
+#login-page .action .gs-forgot {
+    text-decoration: none;
+}
+
+#login-page .action .gs-forgot:hover {
+    text-decoration: underline;
+}
+
+#login-page .action .el-button {
+    order: 3;
+    flex: 0 0 100%;
+    height: 66px;
+    margin: 30px 0 0;
+    border: none;
+    border-radius: 12px;
+    background-color: var(--gs-btn);
+    color: var(--gs-gold);
+    transition: background-color .18s ease;
+}
+
+#login-page .action .el-button:hover,
+#login-page .action .el-button:focus {
+    background-color: var(--gs-btn-hover);
+    color: var(--gs-gold);
+}
+
+#login-page .action .el-button:active {
+    background-color: var(--gs-btn);
+}
+
+/* 把 EP 自带的「⟶ 登录」换成「点击登录」 */
+#login-page .action .el-button .el-icon {
+    display: none;
+}
+
+#login-page .action .el-button > span {
+    font-size: 0;
+}
+
+#login-page .action .el-button::before {
+    content: "点击登录";
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: .28em;
+    text-indent: .28em;   /* 补掉字距在末尾多出来的那一格 */
+}
+
+/* ==================== 其他方式登录 ====================
+ * 启动器登录窗按钮下面还有一条「其他方式登录」分割线和一排圆形图标，缺了这截
+ * 卡片下半身是空的，不像那个弹窗。DOM 里没有对应节点，所以借两个伪元素：
+ *
+ *   .action::before   → 分割线那一行（order:4，排到按钮后面去）
+ *   .el-form::after   → 图标那一排（在 .action 之后，正常流里）
+ *
+ * 都是纯装饰 —— ani-rss 只有用户名密码一种登录方式，所以不给手型、不吃点击。
+ */
+#login-page .action::before {
+    content: "其他方式登录";
+    order: 4;
+    flex: 0 0 100%;
+    margin-top: 30px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1;
+    color: #A6A9AE;
+    pointer-events: none;
+    /* 文字两侧各一条到头的细线 */
+    background:
+        linear-gradient(#E6E8EB, #E6E8EB) left center / calc(50% - 52px) 1px no-repeat,
+        linear-gradient(#E6E8EB, #E6E8EB) right center / calc(50% - 52px) 1px no-repeat;
+}
+
+/* 扫码 / 消息 / 账号三个圈。内联 SVG，不请求外部图 */
+#login-page .el-form::after {
+    content: "";
+    display: block;
+    height: 40px;
+    margin-top: 18px;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 152 40' fill='none' stroke='%238A8E94' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg stroke='%23D5D8DC'%3E%3Ccircle cx='20' cy='20' r='19'/%3E%3Ccircle cx='76' cy='20' r='19'/%3E%3Ccircle cx='132' cy='20' r='19'/%3E%3C/g%3E%3Crect x='12' y='12' width='6' height='6' rx='1'/%3E%3Crect x='12' y='22' width='6' height='6' rx='1'/%3E%3Crect x='22' y='12' width='6' height='6' rx='1'/%3E%3Cpath d='M22 23h3M26 23v3M22 27h6'/%3E%3Cpath d='M68 12h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6l-5 4v-4h-3a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z'/%3E%3Ccircle cx='132' cy='17' r='4'/%3E%3Cpath d='M126 30a6 6 0 0 1 12 0'/%3E%3C/svg%3E") center / auto 40px no-repeat;
+}
+
+/* ==================== 页脚 ====================
+ * v0.1 把它整个透明掉了。这里留着 —— 那两条是 ani-rss 的文档和仓库链接。
+ *
+ * 底下是会动的：相机一直往前推，屏幕最下方一会儿是深蓝的路面、一会儿是发白的
+ * 云和石阶，定死任何一个颜色都会有读不出来的时候。所以走白字 + 深色描边，
+ * 这是压在照片上的通用解法，深底浅底都还成立。
+ */
+#login-view .footer .el-link,
+#login-page ~ #link .el-link,
+#login-page ~ .footer .el-link {
+    color: #FFFFFF;
+    font-weight: 500;
+    font-family: var(--gs-font);
+    /* 一圈实描边 + 一层外扩阴影：白字压在深路面和亮云上都还剥得开 */
+    text-shadow:
+        0 1px 0 rgba(4, 22, 48, .85), 0 -1px 0 rgba(4, 22, 48, .85),
+        1px 0 0 rgba(4, 22, 48, .85), -1px 0 0 rgba(4, 22, 48, .85),
+        0 2px 10px rgba(4, 22, 48, .6);
+}
+
+#login-view .footer .el-link:hover,
+#login-page ~ #link .el-link:hover,
+#login-page ~ .footer .el-link:hover {
+    color: var(--gs-gold);
+}
+
+/* ==================== 别让选中蓝框破坏画面 ==================== */
+#login-page .title-h2,
+#login-page .el-checkbox,
+#login-page .el-button,
+#login-page #form > div:first-child,
+#login-page .login-logo-wrap {
+    user-select: none;
+}
