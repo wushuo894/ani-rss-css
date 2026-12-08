@@ -1,0 +1,143 @@
+{
+  "tags": [
+    "动漫",
+    "游戏",
+    "Galgame",
+    "极简",
+    "透明",
+    "MyGo",
+    "樱之刻"
+  ],
+  "items": [
+    {
+      "name": "MyGo",
+      "description": "为什么要演奏春日影！",
+      "url": "https://ani-rss-css.wushuo.top/mygo/index.css",
+      "tags": [
+        "MyGo",
+        "动漫"
+      ]
+    },
+    {
+      "name": "孤独摇滚！",
+      "description": "孤独摇滚风格主题，官方 PC 壁纸与移动端主视觉图，搭配粉/黄/蓝乐队配色。",
+      "url": "https://ani-rss-css.wushuo.top/bocchi-the-rock/index.css",
+      "tags": [
+        "动漫"
+      ]
+    },
+    {
+      "name": "随机透明背景",
+      "description": "随机二次元背景图透明主题，横屏/竖屏自适应随机图片，保留柔和渐变兜底。",
+      "url": "https://ani-rss-css.wushuo.top/random-transparent/index.css",
+      "tags": [
+        "动漫",
+        "透明"
+      ]
+    },
+    {
+      "name": "Minecraft",
+      "description": "我的世界风格主题，搭配方块风背景与苦力怕元素。",
+      "url": "https://ani-rss-css.wushuo.top/minecraft/index.css",
+      "tags": [
+        "游戏"
+      ]
+    },
+    {
+      "name": "Cyberpunk 2077",
+      "description": "赛博朋克 2077 风格主题，配合扫描线、霓虹视觉与高对比控件。",
+      "url": "https://ani-rss-css.wushuo.top/cyberpunk2077/index.css",
+      "tags": [
+        "游戏"
+      ]
+    },
+    {
+      "name": "千恋＊万花",
+      "description": "千恋＊万花芳乃主题，桌面/竖屏自适应，搭配朱红、金与青蓝和风配色。",
+      "url": "https://ani-rss-css.wushuo.top/senren-banka/index.css",
+      "tags": [
+        "Galgame"
+      ]
+    },
+    {
+      "name": "樱之刻",
+      "description": "樱之刻樱花主视觉主题，两张背景图定时柔和切换。",
+      "url": "https://ani-rss-css.wushuo.top/sakura-no-toki/index.css",
+      "tags": [
+        "Galgame",
+        "樱之刻"
+      ]
+    },
+    {
+      "name": "樱之刻 · 夏目蓝",
+      "description": "樱之刻多壁纸主题（夏目蓝），桌面与移动端壁纸自适应。",
+      "url": "https://ani-rss-css.wushuo.top/sakura-no-toki-2/ai/index.css",
+      "tags": [
+        "Galgame",
+        "樱之刻"
+      ]
+    },
+    {
+      "name": "樱之刻 · 本间心铃",
+      "description": "樱之刻多壁纸主题（本间心铃），桌面与移动端壁纸自适应。",
+      "url": "https://ani-rss-css.wushuo.top/sakura-no-toki-2/honma/index.css",
+      "tags": [
+        "Galgame",
+        "樱之刻"
+      ]
+    },
+    {
+      "name": "樱之刻 · 鸟谷真琴",
+      "description": "樱之刻多壁纸主题（鸟谷真琴），桌面与移动端壁纸自适应。",
+      "url": "https://ani-rss-css.wushuo.top/sakura-no-toki-2/makoto/index.css",
+      "tags": [
+        "Galgame",
+        "樱之刻"
+      ]
+    },
+    {
+      "name": "樱之刻 · 御樱禀",
+      "description": "樱之刻多壁纸主题（御樱禀），桌面与移动端壁纸自适应。",
+      "url": "https://ani-rss-css.wushuo.top/sakura-no-toki-2/rin/index.css",
+      "tags": [
+        "Galgame",
+        "樱之刻"
+      ]
+    },
+    {
+      "name": "樱之刻 · 冰川里奈",
+      "description": "樱之刻多壁纸主题（冰川里奈），桌面与移动端壁纸自适应。",
+      "url": "https://ani-rss-css.wushuo.top/sakura-no-toki-2/rina/index.css",
+      "tags": [
+        "Galgame",
+        "樱之刻"
+      ]
+    },
+    {
+      "name": "樱之刻 · 夏目雫",
+      "description": "樱之刻多壁纸主题（夏目雫），桌面与移动端壁纸自适应。",
+      "url": "https://ani-rss-css.wushuo.top/sakura-no-toki-2/shizuku/index.css",
+      "tags": [
+        "Galgame",
+        "樱之刻"
+      ]
+    },
+    {
+      "name": "樱之刻 · 川内野优美",
+      "description": "樱之刻多壁纸主题（川内野优美），桌面与移动端壁纸自适应。",
+      "url": "https://ani-rss-css.wushuo.top/sakura-no-toki-2/yuumi/index.css",
+      "tags": [
+        "Galgame",
+        "樱之刻"
+      ]
+    },
+    {
+      "name": "Miuix (HyperOS)",
+      "description": "小米 HyperOS / Miuix 设计风格主题，分层表面、大圆角与弹簧动画，自适应明暗（可选配合 miuix/index.js 增强）。",
+      "url": "https://ani-rss-css.wushuo.top/miuix/index.css",
+      "tags": [
+        "极简"
+      ]
+    }
+  ]
+}
