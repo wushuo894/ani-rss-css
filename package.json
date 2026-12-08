@@ -4,10 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "build": "vite build"
+    "build": "vite build && cp themes.json dist"
   },
   "devDependencies": {
-    "vite": "^8.2.2",
+    "vite": "^8.4.1",
     "vite-plugin-compression": "^0.5.1"
   }
 }
