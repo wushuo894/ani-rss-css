@@ -60,6 +60,34 @@ k-on/
   index.css
   assets/
 
+panty-and-stocking/
+  index.css
+  assets/
+
+bunny-girl-senpai/
+  index.css
+  assets/
+
+mayonaka-heart-tune/
+  index.css
+  assets/
+
+rick-and-morty/
+  index.css
+  assets/
+
+quintessential-quintuplets/
+  index.css
+  assets/
+
+2-5-dimensional-seduction/
+  index.css
+  assets/
+
+makeine/
+  index.css
+  assets/
+
 sakura-no-toki/
   index.css
   assets/
@@ -155,6 +183,13 @@ genshin-login/
 | 学生会也有洞！     | `seitokai-ni-mo-ana-wa-aru/index.css` | 学生会也有洞！校园波普风主题，搭配朱红、晴空蓝与青柠绿元气配色，自适应浅色与深色模式。                                                                |
 | 尼古喵喵           | `nigumiaomiao/index.css`       | 尼古喵喵街头暗巷猫娘主题，涂鸦琥珀黄 Logo 搭配薄荷青与晴空蓝配色，自适应浅色与深色模式。                                                                  |
 | 轻音少女 (K-ON!)   | `k-on/index.css`               | 放学后茶会暖木部室主题，搭配吉太红、奶油金与校服蓝配色，自适应浅色与深色模式。                                                                              |
+| 吊带袜天使         | `panty-and-stocking/index.css` | 吊带袜天使美式波普潮酷主题，搭配霓虹粉紫、天使红与闪电黄配色，自适应浅色与深色模式。                                                                        |
+| 青春猪头少年       | `bunny-girl-senpai/index.css`  | 湘南七里滨车站与樱岛麻衣主题，搭配澄澈海蓝、暖米校服与暮紫点缀，自适应浅色与深色模式。                                                                      |
+| 午夜的倾心旋律     | `mayonaka-heart-tune/index.css` | 广播部暮光与粉蓝新月主题，搭配浪漫粉紫与星夜蓝配色，自适应浅色与深色模式。                                                                                 |
+| 瑞克和莫蒂         | `rick-and-morty/index.css`     | 传送门青蓝与荧光酸绿主题，融合蒸汽波迷幻霓虹视觉，自适应浅色与深色模式。                                                                                    |
+| 五等分的新娘       | `quintessential-quintuplets/index.css` | 五姐妹与漫天花瓣主题，搭配柔粉主色与五色应援点缀，自适应浅色与深色模式。                                                                            |
+| 2.5次元的诱惑      | `2-5-dimensional-seduction/index.css` | 虹光羽毛与甜美天蓝粉红主题，清透梦幻，自适应浅色与深色模式。                                                                                         |
+| 败犬女主太多了！   | `makeine/index.css`            | 盛夏晴空积雨云与天台合影主题，搭配汽水蓝、橘橙与柠檬黄配色，自适应浅色与深色模式。                                                                          |
 | Sakura no Toki     | `sakura-no-toki/index.css`     | 樱之刻风格主题，使用官网樱花主视觉图和 Logo，两张背景图会定时柔和切换。                                                                                    |
 | Sakura no Toki 2   | `sakura-no-toki-2/README.md`   | 樱之刻多壁纸主题，7 个角色变体共用根目录样式，桌面与移动端壁纸均提供 AVIF 和 WebP。                                                                        |
 | Senren Banka       | `senren-banka/index.css`       | 千恋＊万花风格主题，使用官网芳乃壁纸和 Logo，桌面/竖屏自适应，搭配朱红、金与青蓝和风配色。                                                                 |

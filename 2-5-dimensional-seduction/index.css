@@ -1,0 +1,586 @@
+/**
+ * 2.5次元的诱惑主题 (2.5 Dimensional Seduction)
+ * 虹光羽毛与甜美天蓝粉红配色，自适应浅色与深色模式
+ */
+:root {
+    --ririsa-bg-image: image-set(
+            url("./assets/background.avif") type("image/avif"),
+            url("./assets/background.webp") type("image/webp")
+    );
+    --ririsa-logo: image-set(
+            url("./assets/logo.webp") type("image/webp")
+    );
+    --ririsa-primary: #ec6ca3;
+    --ririsa-primary-hover: #d6528c;
+    --ririsa-primary-soft: #f79bc3;
+    --ririsa-accent-2: #18b2eb;
+    --ririsa-accent-3: #f5b041;
+    --ririsa-success: #55b884;
+    --ririsa-danger: #e04c68;
+    --ririsa-ink: #282436;
+    --ririsa-muted: rgba(40, 36, 54, 0.68);
+    --ririsa-bg-color: #f4f7fc;
+    --ririsa-bg-fallback: linear-gradient(135deg, #eef9ff 0%, #fff4f9 52%, #fff8eb 100%);
+    --ririsa-surface: rgba(255, 252, 254, 0.85);
+    --ririsa-surface-strong: rgba(255, 253, 255, 0.96);
+    --ririsa-surface-soft: rgba(255, 252, 254, 0.68);
+    --ririsa-control: rgba(255, 253, 255, 0.85);
+    --ririsa-control-hover: rgba(255, 244, 250, 0.96);
+    --ririsa-table-fixed-bg: #fffcfe;
+    --ririsa-table-fixed-stripe-bg: #f8f3f8;
+    --ririsa-table-fixed-header-bg: #f2ebf5;
+    --ririsa-table-fixed-hover-bg: #fceaf4;
+    --ririsa-border: rgba(236, 108, 163, 0.22);
+    --ririsa-border-strong: rgba(236, 108, 163, 0.48);
+    --ririsa-shadow: 0 14px 36px rgba(26, 24, 34, 0.14);
+    --ririsa-title-shadow: 0 1px 2px rgba(255, 255, 255, 0.86), 0 8px 22px rgba(26, 24, 34, 0.12);
+    --ririsa-logo-shadow: drop-shadow(0 2px 6px rgba(24, 178, 235, 0.22));
+}
+
+html.dark {
+    --ririsa-primary: #f584b5;
+    --ririsa-primary-hover: #ff9bc6;
+    --ririsa-primary-soft: #ffb3d4;
+    --ririsa-bg-color: #151422;
+    --ririsa-bg-fallback: linear-gradient(135deg, #151729 0%, #261a30 52%, #172334 100%);
+    --ririsa-surface: rgba(22, 21, 36, 0.85);
+    --ririsa-surface-strong: rgba(27, 26, 44, 0.96);
+    --ririsa-surface-soft: rgba(32, 30, 52, 0.72);
+    --ririsa-control: rgba(38, 36, 62, 0.84);
+    --ririsa-control-hover: rgba(50, 48, 80, 0.95);
+    --ririsa-table-fixed-bg: #19182a;
+    --ririsa-table-fixed-stripe-bg: #201e35;
+    --ririsa-table-fixed-header-bg: #272542;
+    --ririsa-table-fixed-hover-bg: #333054;
+    --ririsa-border: rgba(245, 132, 181, 0.24);
+    --ririsa-border-strong: rgba(245, 132, 181, 0.52);
+    --ririsa-ink: #faf5fc;
+    --ririsa-muted: rgba(238, 232, 248, 0.72);
+    --ririsa-shadow: 0 16px 42px rgba(0, 0, 0, 0.4);
+    --ririsa-title-shadow: 0 1px 2px rgba(0, 0, 0, 0.72), 0 10px 26px rgba(0, 0, 0, 0.32);
+    --ririsa-logo-shadow: drop-shadow(0 0 10px rgba(245, 132, 181, 0.42)) drop-shadow(0 2px 10px rgba(24, 178, 235, 0.34));
+}
+
+html {
+    --app-bg-color: transparent !important;
+    --app-surface: var(--ririsa-surface) !important;
+    --app-surface-strong: var(--ririsa-surface-strong) !important;
+    --app-surface-hover: var(--ririsa-control-hover) !important;
+    --app-nav-surface: var(--ririsa-surface) !important;
+    --app-border: var(--ririsa-border) !important;
+    --app-border-hover: var(--ririsa-border-strong) !important;
+    --app-shadow: var(--ririsa-shadow) !important;
+    --el-color-primary: var(--ririsa-primary) !important;
+    --el-color-primary-light-3: var(--ririsa-primary-soft);
+    --el-color-primary-light-9: rgba(236, 108, 163, 0.14);
+    --el-color-primary-dark-2: var(--ririsa-primary-hover);
+    --el-text-color-primary: var(--ririsa-ink);
+    --el-text-color-regular: var(--ririsa-ink);
+    --el-text-color-secondary: var(--ririsa-muted);
+    --el-text-color-placeholder: var(--ririsa-muted);
+    --el-bg-color: var(--ririsa-surface) !important;
+    --el-bg-color-overlay: var(--ririsa-surface-strong) !important;
+    --el-fill-color-blank: transparent !important;
+    --el-fill-color-light: var(--ririsa-surface-soft) !important;
+    --el-fill-color-lighter: rgba(255, 255, 255, 0.38) !important;
+    --el-border-color: var(--ririsa-border) !important;
+    --el-border-color-light: rgba(236, 108, 163, 0.15) !important;
+    --el-border-color-extra-light: rgba(236, 108, 163, 0.1) !important;
+    color: var(--ririsa-ink);
+}
+
+html.dark {
+    --app-bg-color: transparent !important;
+    --el-text-color-primary: var(--ririsa-ink);
+    --el-text-color-regular: var(--ririsa-ink);
+    --el-text-color-secondary: var(--ririsa-muted);
+    --el-text-color-placeholder: var(--ririsa-muted);
+    --el-fill-color-light: var(--ririsa-control) !important;
+    --el-fill-color-lighter: var(--ririsa-surface-soft) !important;
+    --el-border-color: var(--ririsa-border) !important;
+    --el-border-color-light: rgba(245, 132, 181, 0.16) !important;
+    --el-border-color-extra-light: rgba(245, 132, 181, 0.1) !important;
+}
+
+html,
+body,
+#app,
+.app-shell,
+.app-main,
+.app-page-layout,
+.app-page-content {
+    background: transparent !important;
+}
+
+body {
+    min-height: 100%;
+    isolation: isolate;
+    background-color: var(--ririsa-bg-color) !important;
+    color: var(--ririsa-ink);
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+body::before {
+    z-index: -2;
+    background-image: linear-gradient(90deg, rgba(255, 252, 255, 0.76) 0%, rgba(255, 252, 255, 0.46) 34%, rgba(255, 252, 255, 0.18) 66%, rgba(255, 252, 255, 0.28) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.1) 48%, rgba(28, 24, 36, 0.16) 100%),
+    var(--ririsa-bg-image),
+    var(--ririsa-bg-fallback);
+    background-position: center 20%;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+html.dark body::before {
+    background-image: linear-gradient(90deg, rgba(16, 16, 26, 0.76) 0%, rgba(16, 16, 26, 0.52) 36%, rgba(16, 16, 26, 0.26) 68%, rgba(16, 16, 26, 0.44) 100%),
+    linear-gradient(180deg, rgba(16, 16, 26, 0.46) 0%, rgba(16, 16, 26, 0.2) 48%, rgba(16, 16, 26, 0.56) 100%),
+    var(--ririsa-bg-image),
+    var(--ririsa-bg-fallback);
+}
+
+body::after {
+    z-index: -1;
+    opacity: 0.2;
+    background-image: radial-gradient(560px circle at 14% 12%, rgba(236, 108, 163, 0.16), transparent 60%),
+    radial-gradient(540px circle at 86% 86%, color-mix(in srgb, var(--ririsa-accent-2) 16%, transparent), transparent 60%);
+}
+
+@media (max-width: 700px), (orientation: portrait) {
+    body::before {
+        background-position: 52% 20%;
+    }
+}
+
+* {
+    scrollbar-color: var(--ririsa-primary-soft) rgba(255, 255, 255, 0.36);
+}
+
+::selection {
+    color: #fff;
+    background: rgba(236, 108, 163, 0.65);
+}
+
+.app-nav {
+    overflow: hidden;
+    border-radius: 0 !important;
+    border-right-color: var(--ririsa-border) !important;
+    background-image: linear-gradient(180deg, rgba(236, 108, 163, 0.08), transparent 36%, color-mix(in srgb, var(--ririsa-accent-2) 7%, transparent)) !important;
+}
+
+.app-brand {
+    display: flex;
+    min-height: 82px;
+    align-items: center;
+    justify-content: center;
+    color: var(--ririsa-ink) !important;
+    border-bottom: 1px solid var(--ririsa-border) !important;
+    font-weight: 800 !important;
+    letter-spacing: 0;
+}
+
+.app-brand::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 132px;
+    height: 58px;
+    background-image: var(--ririsa-logo);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    filter: var(--ririsa-logo-shadow);
+}
+
+.app-logo,
+.app-brand span {
+    display: none !important;
+}
+
+.app-menu {
+    --el-menu-bg-color: transparent;
+    --el-menu-hover-bg-color: transparent;
+    --el-menu-text-color: var(--ririsa-muted);
+    --el-menu-active-color: var(--ririsa-ink);
+}
+
+.app-menu .el-menu-item,
+.el-menu-item {
+    border: 1px solid transparent !important;
+    border-radius: 8px !important;
+    color: var(--ririsa-muted) !important;
+    background-color: transparent !important;
+    letter-spacing: 0;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.app-menu .el-menu-item:not(.is-active):hover,
+.app-menu .el-menu-item:not(.is-active):focus {
+    color: var(--ririsa-ink) !important;
+    border-color: var(--ririsa-border) !important;
+    background: linear-gradient(90deg, rgba(236, 108, 163, 0.14), color-mix(in srgb, var(--ririsa-accent-2) 10%, transparent)) !important;
+}
+
+.app-menu .el-menu-item:not(.is-active):hover .el-icon,
+.app-menu .el-menu-item:not(.is-active):focus .el-icon {
+    color: var(--ririsa-primary) !important;
+}
+
+.app-menu .el-menu-item.is-active,
+.el-menu-item.is-active {
+    color: var(--ririsa-ink) !important;
+    border-color: var(--ririsa-border-strong) !important;
+    background: linear-gradient(90deg, rgba(236, 108, 163, 0.22), color-mix(in srgb, var(--ririsa-accent-2) 14%, transparent)) !important;
+}
+
+.app-menu .el-menu-item.is-active .el-icon,
+.app-menu .el-menu-item.is-active span {
+    color: var(--ririsa-ink) !important;
+}
+
+.page-header {
+    position: relative;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.page-header-heading::after {
+    content: "";
+    display: block;
+    width: 58px;
+    height: 3px;
+    margin-top: 7px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--ririsa-primary) 0 30px, var(--ririsa-accent-2) 30px 46px, var(--ririsa-accent-3) 46px 58px);
+}
+
+.page-header-title,
+.list-week-title,
+h2,
+h3 {
+    color: var(--ririsa-ink) !important;
+    letter-spacing: 0;
+    text-shadow: var(--ririsa-title-shadow) !important;
+}
+
+.page-header-subtitle,
+.text-secondary {
+    color: var(--ririsa-muted) !important;
+}
+
+.page-header .el-button {
+    box-shadow: none !important;
+}
+
+.page-header .el-button:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(.el-button--info) {
+    background-color: var(--ririsa-control) !important;
+    border-color: var(--ririsa-border) !important;
+    color: var(--ririsa-ink) !important;
+}
+
+.page-header .el-button:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(.el-button--info):hover {
+    background-color: var(--ririsa-control-hover) !important;
+    border-color: var(--ririsa-border-strong) !important;
+    color: var(--ririsa-primary) !important;
+}
+
+.el-card {
+    --el-card-bg-color: var(--ririsa-surface);
+    border: 1px solid var(--ririsa-border) !important;
+    border-radius: 12px !important;
+    background-color: var(--ririsa-surface) !important;
+    box-shadow: var(--ririsa-shadow) !important;
+}
+
+.el-card__header,
+.el-card__footer {
+    border-color: var(--ririsa-border) !important;
+    background: linear-gradient(90deg, rgba(236, 108, 163, 0.1), color-mix(in srgb, var(--ririsa-accent-2) 6%, transparent) 48%, transparent);
+}
+
+.dashboard-section,
+.metric-item,
+.settings-glass-card,
+.settings-section,
+.segmented-tabs > .el-tabs__header .el-tabs__nav-wrap {
+    border-color: var(--ririsa-border) !important;
+    background-color: var(--ririsa-surface) !important;
+    box-shadow: var(--ririsa-shadow);
+}
+
+.config-tabs .el-tabs__content {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.cover-below-meta {
+    padding: 3px 8px !important;
+    border-radius: 8px;
+    border: 1px solid var(--ririsa-border);
+    background-color: var(--ririsa-surface);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.el-button {
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+.el-button:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(.el-button--info) {
+    --el-button-bg-color: var(--ririsa-control);
+    --el-button-border-color: var(--ririsa-border);
+    --el-button-text-color: var(--ririsa-ink);
+    --el-button-hover-bg-color: var(--ririsa-control-hover);
+    --el-button-hover-border-color: var(--ririsa-border-strong);
+    --el-button-hover-text-color: var(--ririsa-primary);
+    background-color: var(--ririsa-control) !important;
+    border-color: var(--ririsa-border) !important;
+    color: var(--ririsa-ink) !important;
+}
+
+.el-button:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(.el-button--info):hover {
+    background-color: var(--ririsa-control-hover) !important;
+    border-color: var(--ririsa-border-strong) !important;
+    color: var(--ririsa-primary) !important;
+}
+
+.el-button.el-button--primary:not(.is-disabled).is-has-bg {
+    background-color: var(--ririsa-primary) !important;
+    border-color: var(--ririsa-primary) !important;
+    color: #fff !important;
+}
+
+.el-button.el-button--primary:not(.is-disabled).is-has-bg:hover {
+    background-color: var(--ririsa-primary-hover) !important;
+    border-color: var(--ririsa-primary-hover) !important;
+    color: #fff !important;
+}
+
+.el-button.el-button--success:not(.is-disabled).is-has-bg {
+    background-color: var(--ririsa-success) !important;
+    border-color: var(--ririsa-success) !important;
+    color: #fff !important;
+}
+
+.el-button.el-button--danger:not(.is-disabled).is-has-bg {
+    background-color: var(--ririsa-danger) !important;
+    border-color: var(--ririsa-danger) !important;
+    color: #fff !important;
+}
+
+.el-button.is-text:not(.is-disabled).is-has-bg,
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner,
+.el-input-number > span[role="button"] {
+    background-color: var(--ririsa-control) !important;
+}
+
+.el-button.is-text:not(.is-disabled).is-has-bg,
+.el-button.is-text:not(.is-disabled):not(.is-has-bg) {
+    color: var(--ririsa-ink) !important;
+}
+
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner {
+    border-radius: 8px !important;
+    box-shadow: 0 0 0 1px var(--ririsa-border) inset !important;
+    color: var(--ririsa-ink) !important;
+}
+
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused,
+.el-textarea__inner:focus {
+    box-shadow: 0 0 0 1px var(--ririsa-primary) inset, 0 0 0 3px rgba(236, 108, 163, 0.16) !important;
+}
+
+.el-input__inner,
+.el-textarea__inner,
+.el-select__selected-item {
+    color: var(--ririsa-ink) !important;
+}
+
+.el-tabs__item {
+    color: var(--ririsa-muted) !important;
+    font-weight: 600;
+}
+
+.el-tabs__item:hover,
+.el-tabs__item.is-active {
+    color: var(--ririsa-primary) !important;
+}
+
+.segmented-tabs > .el-tabs__header .el-tabs__item.is-active {
+    border-radius: 7px !important;
+    color: var(--ririsa-ink) !important;
+    background: linear-gradient(90deg, rgba(236, 108, 163, 0.2), color-mix(in srgb, var(--ririsa-accent-2) 14%, transparent)) !important;
+    box-shadow: inset 0 0 0 1px var(--ririsa-border-strong) !important;
+}
+
+.el-switch.is-checked .el-switch__core {
+    border-color: var(--ririsa-primary) !important;
+    background-color: var(--ririsa-primary) !important;
+}
+
+.el-checkbox__input.is-checked .el-checkbox__inner,
+.el-radio__input.is-checked .el-radio__inner {
+    border-color: var(--ririsa-primary) !important;
+    background-color: var(--ririsa-primary) !important;
+}
+
+.el-checkbox__input.is-checked + .el-checkbox__label,
+.el-radio__input.is-checked + .el-radio__label {
+    color: var(--ririsa-primary) !important;
+}
+
+.el-tag {
+    border-radius: 6px !important;
+}
+
+.el-table {
+    --el-table-bg-color: transparent;
+    --el-table-tr-bg-color: transparent;
+    --el-table-header-bg-color: var(--ririsa-surface-soft);
+    --el-table-row-hover-bg-color: rgba(236, 108, 163, 0.08);
+    --el-table-border-color: var(--ririsa-border);
+    background-color: transparent !important;
+    color: var(--ririsa-ink) !important;
+}
+
+.el-table th.el-table__cell {
+    background-color: var(--ririsa-surface-soft) !important;
+    color: var(--ririsa-ink) !important;
+}
+
+.el-table td.el-table__cell {
+    background-color: transparent !important;
+}
+
+.el-table .el-table-fixed-column--left,
+.el-table .el-table-fixed-column--right {
+    background-color: var(--ririsa-table-fixed-bg) !important;
+}
+
+.el-table--striped .el-table__body tr.el-table__row--striped td.el-table-fixed-column--left,
+.el-table--striped .el-table__body tr.el-table__row--striped td.el-table-fixed-column--right {
+    background-color: var(--ririsa-table-fixed-stripe-bg) !important;
+}
+
+.el-table thead th.el-table-fixed-column--left,
+.el-table thead th.el-table-fixed-column--right {
+    background-color: var(--ririsa-table-fixed-header-bg) !important;
+}
+
+.el-table__body tr.hover-row > td.el-table-fixed-column--left,
+.el-table__body tr.hover-row > td.el-table-fixed-column--right,
+.el-table__body tr:hover > td.el-table-fixed-column--left,
+.el-table__body tr:hover > td.el-table-fixed-column--right {
+    background-color: var(--ririsa-table-fixed-hover-bg) !important;
+}
+
+.el-dialog,
+.el-message-box,
+.el-popover.el-popper,
+.el-dropdown__popper,
+.el-select__popper,
+.el-picker__popper {
+    border: 1px solid var(--ririsa-border) !important;
+    border-radius: 12px !important;
+    background-color: var(--ririsa-surface-strong) !important;
+    box-shadow: var(--ririsa-shadow) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.el-dialog {
+    --el-dialog-bg-color: var(--ririsa-surface-strong);
+}
+
+.el-dialog__title,
+.el-message-box__title {
+    color: var(--ririsa-ink) !important;
+    letter-spacing: 0;
+}
+
+.el-dropdown-menu,
+.el-select-dropdown {
+    background-color: transparent !important;
+}
+
+.el-dropdown-menu__item,
+.el-select-dropdown__item {
+    color: var(--ririsa-muted) !important;
+}
+
+.el-dropdown-menu__item:hover,
+.el-select-dropdown__item.hover,
+.el-select-dropdown__item:hover {
+    color: var(--ririsa-primary) !important;
+    background-color: rgba(236, 108, 163, 0.12) !important;
+}
+
+#login-page img,
+#login-page img[src*="icon.svg"],
+#login-page .app-logo {
+    display: none !important;
+}
+
+#login-page .login-logo-wrap {
+    width: auto;
+    height: auto;
+    padding: 0;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+#login-page #form {
+    width: min(340px, 88vw);
+    max-width: 340px;
+}
+
+#login-page .login-logo-wrap::before,
+#login-page #form > div:first-child::before {
+    content: "";
+    display: inline-block;
+    width: 212px;
+    height: 94px;
+    background-image: var(--ririsa-logo);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    filter: var(--ririsa-logo-shadow);
+}
+
+#login-page .login-title,
+#login-page h2 {
+    display: none !important;
+}
+
+@media (max-width: 800px) {
+    .app-nav {
+        border-right: 0 !important;
+        border-bottom: 1px solid var(--ririsa-border) !important;
+    }
+
+    .app-brand {
+        min-height: 52px;
+        border-bottom: 0 !important;
+    }
+
+    .app-brand::before {
+        width: 100px;
+        height: 44px;
+    }
+}
