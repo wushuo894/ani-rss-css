@@ -170,6 +170,157 @@
       "tags": [
         "极简"
       ]
+    },
+    {
+      "name": "纸感极简",
+      "description": "宋体标题，方角线框，稿纸横纹，自适应浅色与深色模式。",
+      "url": "https://ani-rss-css.wushuo.top/paper/index.css",
+      "tags": [
+        "极简"
+      ]
+    },
+    {
+      "name": "午夜霓虹",
+      "description": "窄体全大写，切角扫光，透视网格（深色模式）。",
+      "url": "https://ani-rss-css.wushuo.top/neon/index.css",
+      "tags": [
+        "极简"
+      ]
+    },
+    {
+      "name": "樱花物语",
+      "description": "圆体，药丸按钮，飘落花瓣，自适应浅色与深色模式。",
+      "url": "https://ani-rss-css.wushuo.top/sakura/index.css",
+      "tags": [
+        "动漫"
+      ]
+    },
+    {
+      "name": "云海玻璃",
+      "description": "细体大字距，毛玻璃，流动极光，自适应浅色与深色模式。",
+      "url": "https://ani-rss-css.wushuo.top/glass/index.css",
+      "tags": [
+        "极简",
+        "透明"
+      ]
+    },
+    {
+      "name": "液态玻璃",
+      "description": "复刻 Apple Liquid Glass 折射高光边与胶囊控件，自适应明暗。",
+      "url": "https://ani-rss-css.wushuo.top/liquid-glass/index.css",
+      "tags": [
+        "极简",
+        "透明"
+      ]
+    },
+    {
+      "name": "绿光终端",
+      "description": "等宽全大写，[方括号] 按钮，CRT 扫描线（深色模式）。",
+      "url": "https://ani-rss-css.wushuo.top/terminal/index.css",
+      "tags": [
+        "极简"
+      ]
+    },
+    {
+      "name": "代码仓库",
+      "description": "GitHub Primer 字栈与 1px 细边框风格，自适应浅色与深色模式。",
+      "url": "https://ani-rss-css.wushuo.top/github/index.css",
+      "tags": [
+        "极简"
+      ]
+    },
+    {
+      "name": "挂历",
+      "description": "楷体 + DIN 数字，月历方格排版，自适应浅色与深色模式。",
+      "url": "https://ani-rss-css.wushuo.top/calendar/index.css",
+      "tags": [
+        "极简"
+      ]
+    },
+    {
+      "name": "质感设计 M3",
+      "description": "Material Design 3 风格，全圆角胶囊与涟漪动效（可选配合 material/index.js 动态取色与真涟漪）。",
+      "url": "https://ani-rss-css.wushuo.top/material/index.css",
+      "tags": [
+        "极简"
+      ]
+    },
+    {
+      "name": "AutoBangumi",
+      "description": "复刻 AutoBangumi Soft Ink 设计语言，Inter 字栈与填充式控件，自适应明暗。",
+      "url": "https://ani-rss-css.wushuo.top/autobangumi/index.css",
+      "tags": [
+        "动漫"
+      ]
+    },
+    {
+      "name": "二次元 · 随机壁纸",
+      "description": "随机二次元横竖屏壁纸，玻璃药丸与 hover 光晕，自适应明暗。",
+      "url": "https://ani-rss-css.wushuo.top/acg-wallpaper/index.css",
+      "tags": [
+        "动漫",
+        "透明"
+      ]
+    },
+    {
+      "name": "二次元 · 星空夜",
+      "description": "随机二次元壁纸搭配细线框与星芒外发光（深色模式）。",
+      "url": "https://ani-rss-css.wushuo.top/acg-starry/index.css",
+      "tags": [
+        "动漫",
+        "透明"
+      ]
+    },
+    {
+      "name": "二次元 · 蜜桃樱",
+      "description": "随机二次元壁纸搭配圆体与蜜桃渐变（浅色模式）。",
+      "url": "https://ani-rss-css.wushuo.top/acg-peach/index.css",
+      "tags": [
+        "动漫",
+        "透明"
+      ]
+    },
+    {
+      "name": "二次元 · 电子霓虹",
+      "description": "随机二次元壁纸搭配双层描边与霓虹配色（深色模式）。",
+      "url": "https://ani-rss-css.wushuo.top/acg-cyber/index.css",
+      "tags": [
+        "动漫",
+        "透明"
+      ]
+    },
+    {
+      "name": "二次元 · 玻璃",
+      "description": "随机二次元壁纸搭配可调透明度毛玻璃表面，自适应明暗。",
+      "url": "https://ani-rss-css.wushuo.top/acg-glass/index.css",
+      "tags": [
+        "动漫",
+        "透明"
+      ]
+    },
+    {
+      "name": "必应 4K · 晨雾",
+      "description": "必应 4K 随机壁纸，衬线标题与摄影画册排法（浅色模式）。",
+      "url": "https://ani-rss-css.wushuo.top/bing-mist/index.css",
+      "tags": [
+        "透明"
+      ]
+    },
+    {
+      "name": "必应 4K · 夜航",
+      "description": "必应 4K 随机壁纸，DIN 冷峻字体与实心暗块（深色模式）。",
+      "url": "https://ani-rss-css.wushuo.top/bing-night/index.css",
+      "tags": [
+        "透明"
+      ]
+    },
+    {
+      "name": "原神启动 · 登录页",
+      "description": "仅作用于登录页的启动器弹窗样式，可与其他主题叠加使用（可选配合 genshin-login/index.js 三维天空）。",
+      "url": "https://ani-rss-css.wushuo.top/genshin-login/index.css",
+      "tags": [
+        "游戏"
+      ]
     }
   ]
 }

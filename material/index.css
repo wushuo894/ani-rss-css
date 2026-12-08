@@ -1,0 +1,1767 @@
+/**
+ * 质感设计 · Material 3
+ * 色板：Material 3 baseline 官方 token（light / dark 两套原值，没有自己调）
+ * 字体：Roboto 系统字栈，数值走 Roboto Mono
+ * 按钮：M3 全圆角胶囊，filled / tonal / outlined 三档，按下有涟漪
+ * 输入：M3 filled text field —— 顶部圆角、底部一道线，聚焦变 2px 主色
+ * 形状：M3 shape scale 4 / 8 / 12 / 28（16 那档 M3 是给 FAB 的，这里没有 FAB）
+ * 背景：两团色调渐晕缓慢漂移（Material You 从壁纸取色的那个意思）
+ * 明暗跟随切换
+ *
+ * 这份文件单独装就是完整主题。再装一份 js/material-motion.js 会打开
+ * html.md-motion 下那一层：按指针坐标的真涟漪、顶栏滚动升起、卡片错峰入场、
+ * 从主题色现算整套 M3 配色。不装 JS 时那些规则一条也不生效。
+ *
+ * 注：--el-color-primary 被 ani-rss 用内联样式写在 <html> 上，只有 !important 能盖过
+ */
+
+/* ---------- 浅色（M3 baseline light） ---------- */
+html:root:not(.dark) {
+    --md-primary: #6750A4;
+    --md-on-primary: #FFFFFF;
+    --md-primary-container: #EADDFF;
+    --md-on-primary-container: #21005D;
+
+    --md-secondary: #625B71;
+    --md-on-secondary: #FFFFFF;
+    --md-secondary-container: #E8DEF8;
+    --md-on-secondary-container: #1D192B;
+
+    --md-tertiary: #7D5260;
+    --md-on-tertiary: #FFFFFF;
+    --md-tertiary-container: #FFD8E4;
+    --md-on-tertiary-container: #31111D;
+
+    --md-error: #B3261E;
+    --md-on-error: #FFFFFF;
+    --md-error-container: #F9DEDC;
+    --md-on-error-container: #410E0B;
+
+    /* M3 没有 success / warning 这两条语义色，按同一套色调法自己配的 */
+    --md-success: #146C2E;
+    --md-on-success: #FFFFFF;
+    --md-success-container: #A6F0B9;
+    --md-warning: #825500;
+    --md-on-warning: #FFFFFF;
+    --md-warning-container: #FFDDB3;
+
+    --md-surface: #FEF7FF;
+    --md-on-surface: #1D1B20;
+    --md-surface-variant: #E7E0EC;
+    --md-on-surface-variant: #49454F;
+
+    --md-surface-container-lowest: #FFFFFF;
+    --md-surface-container-low: #F7F2FA;
+    --md-surface-container: #F3EDF7;
+    --md-surface-container-high: #ECE6F0;
+    --md-surface-container-highest: #E6E0E9;
+
+    --md-outline: #79747E;
+    --md-outline-variant: #CAC4D0;
+
+    --md-inverse-surface: #322F35;
+    --md-inverse-on-surface: #F5EFF7;
+    --md-inverse-primary: #D0BCFF;
+
+    /* 阴影在浅色底上要浅，M3 的 key/ambient 两层 */
+    --md-shadow-key: rgba(0, 0, 0, .30);
+    --md-shadow-ambient: rgba(0, 0, 0, .15);
+}
+
+/* ---------- 深色（M3 baseline dark） ---------- */
+html.dark:root {
+    --md-primary: #D0BCFF;
+    --md-on-primary: #381E72;
+    --md-primary-container: #4F378B;
+    --md-on-primary-container: #EADDFF;
+
+    --md-secondary: #CCC2DC;
+    --md-on-secondary: #332D41;
+    --md-secondary-container: #4A4458;
+    --md-on-secondary-container: #E8DEF8;
+
+    --md-tertiary: #EFB8C8;
+    --md-on-tertiary: #492532;
+    --md-tertiary-container: #633B48;
+    --md-on-tertiary-container: #FFD8E4;
+
+    --md-error: #F2B8B5;
+    --md-on-error: #601410;
+    --md-error-container: #8C1D18;
+    --md-on-error-container: #F9DEDC;
+
+    --md-success: #8BD99C;
+    --md-on-success: #00391A;
+    --md-success-container: #00522A;
+    --md-warning: #FFB955;
+    --md-on-warning: #452B00;
+    --md-warning-container: #633F00;
+
+    --md-surface: #141218;
+    --md-on-surface: #E6E0E9;
+    --md-surface-variant: #49454F;
+    --md-on-surface-variant: #CAC4D0;
+
+    --md-surface-container-lowest: #0F0D13;
+    --md-surface-container-low: #1D1B20;
+    --md-surface-container: #211F26;
+    --md-surface-container-high: #2B2930;
+    --md-surface-container-highest: #36343B;
+
+    --md-outline: #938F99;
+    --md-outline-variant: #49454F;
+
+    --md-inverse-surface: #E6E0E9;
+    --md-inverse-on-surface: #322F35;
+    --md-inverse-primary: #6750A4;
+
+    /* 深色底上阴影几乎看不见，M3 靠 surface-container 分层，阴影只留一点边缘 */
+    --md-shadow-key: rgba(0, 0, 0, .60);
+    --md-shadow-ambient: rgba(0, 0, 0, .40);
+}
+
+/* ---------- 两套共用：形状、高度、动效、把 M3 接到 --el-* 上 ---------- */
+html:root, html.dark:root {
+    /* M3 shape scale。整档是 none 0 / xs 4 / s 8 / m 12 / l 16 / xl 28 / full，
+       这里只留用得上的四档：l（16px）在 M3 里是 FAB 和大卡片的圆角，
+       ani-rss 没有 FAB，卡片按规范走 m（12px），所以 l 没有消费者，不占一行。 */
+    --md-shape-xs: 4px;
+    --md-shape-s: 8px;
+    --md-shape-m: 12px;
+    --md-shape-xl: 28px;
+    --md-shape-full: 9999px;
+
+    /* M3 elevation：key shadow + ambient shadow 两层叠 */
+    --md-elev-1: 0 1px 2px 0 var(--md-shadow-key), 0 1px 3px 1px var(--md-shadow-ambient);
+    --md-elev-2: 0 1px 2px 0 var(--md-shadow-key), 0 2px 6px 2px var(--md-shadow-ambient);
+    --md-elev-3: 0 1px 3px 0 var(--md-shadow-key), 0 4px 8px 3px var(--md-shadow-ambient);
+    --md-elev-4: 0 2px 3px 0 var(--md-shadow-key), 0 6px 10px 4px var(--md-shadow-ambient);
+
+    /* M3 motion：decelerate 那条是 emphasized 的减速段，入场动画全用它。
+       三档时长不是随手取的整数，是 M3 duration scale 上的原值 ——
+       short 对 short4、med 对 medium2、long 对 long2。名字留短的，
+       是因为这份主题只用得上三档，写成 --md-dur-short4 反而要人去查第几档。 */
+    --md-ease-standard: cubic-bezier(.2, 0, 0, 1);
+    --md-ease-decel: cubic-bezier(.05, .7, .1, 1);
+    --md-dur-short: 200ms;   /* M3 short4 */
+    --md-dur-med: 300ms;     /* M3 medium2 */
+    --md-dur-long: 500ms;    /* M3 long2 */
+
+    /* M3 state layer：hover 8%、focus/press 12%，全站统一。
+       写成百分号是因为它既要喂给 color-mix()（那里只收 <percentage>），
+       又要当 opacity 用（opacity 从 Level 4 起也收百分号）。
+
+       focus / press 原先写的是 10%，是记岔了 —— M3 的 state layer opacity 只有
+       三档：hover .08、focus .12、pressed .12（dragged .16 这套 UI 用不上）。
+       10% 比该有的淡两成，涟漪（下面那条 opacity: var(--md-state-press)）和
+       输入框聚焦底色都受影响。对着 mdui 打包出来的 --mdui-state-layer-* 核过。 */
+    --md-state-hover: 8%;
+    --md-state-focus: 12%;
+    --md-state-press: 12%;
+
+    --md-font: Roboto, "Roboto Flex", "Noto Sans", -apple-system, BlinkMacSystemFont,
+    "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "HarmonyOS Sans SC",
+    "Microsoft YaHei", Helvetica, Arial, sans-serif;
+    --md-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+
+    /* 勾选框那个勾：直接用 Google Material Symbols 的 check 图标原路径（Apache-2.0），
+       就是 MD 自己那个勾，不是我照着描的。
+       它是填充路径不是描边，所以外接框是精确的：x 3.85~20.15、y 5.975~18。
+       viewBox 就按这个框裁紧 —— 裁紧之后配 background-size 缩放，画出来多大、
+       落在哪，都只由外面那个盒子说了算，不用再算笔画端头和圆角往外溢多少。
+       内联在这里，整份 CSS 不请求任何外部资源。 */
+    --md-check: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='3.85 5.975 16.3 12.025'%3E%3Cpath d='M9.55 18 3.85 12.3l1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4 9.55 18Z' fill='%23fff'/%3E%3C/svg%3E");
+
+    /* ---- 主色阶：EP 的 light-N 按「往 surface 里兑」算，深浅两套自动成立 ---- */
+    --el-color-primary: var(--md-primary) !important;
+    --el-color-primary-light-3: color-mix(in srgb, var(--md-primary) 70%, var(--md-surface));
+    --el-color-primary-light-5: color-mix(in srgb, var(--md-primary) 50%, var(--md-surface));
+    --el-color-primary-light-7: color-mix(in srgb, var(--md-primary) 30%, var(--md-surface));
+    --el-color-primary-light-8: color-mix(in srgb, var(--md-primary) 20%, var(--md-surface));
+    --el-color-primary-light-9: color-mix(in srgb, var(--md-primary) 12%, var(--md-surface));
+    --el-color-primary-dark-2: color-mix(in srgb, var(--md-primary) 85%, var(--md-on-surface));
+
+    --el-color-success: var(--md-success);
+    --el-color-warning: var(--md-warning);
+    --el-color-danger: var(--md-error);
+    --el-color-error: var(--md-error);
+    --el-color-info: var(--md-on-surface-variant);
+
+    --el-bg-color: var(--md-surface-container-low);
+    --el-bg-color-page: var(--md-surface);
+    --el-bg-color-overlay: var(--md-surface-container-high);
+    --el-card-bg-color: var(--md-surface-container-low);
+    --el-dialog-bg-color: var(--md-surface-container-high);
+    --el-mask-color: rgba(0, 0, 0, .32);
+
+    --el-text-color-primary: var(--md-on-surface);
+    --el-text-color-regular: var(--md-on-surface);
+    --el-text-color-secondary: var(--md-on-surface-variant);
+    --el-text-color-placeholder: color-mix(in srgb, var(--md-on-surface-variant) 74%, transparent);
+    --el-text-color-disabled: color-mix(in srgb, var(--md-on-surface) 38%, transparent);
+
+    --el-border-color-dark: var(--md-outline);
+    --el-border-color-darker: var(--md-outline);
+    --el-border-color: var(--md-outline-variant);
+    --el-border-color-light: var(--md-outline-variant);
+    --el-border-color-lighter: color-mix(in srgb, var(--md-outline-variant) 60%, transparent);
+    --el-border-color-extra-light: color-mix(in srgb, var(--md-outline-variant) 35%, transparent);
+
+    --el-fill-color-dark: var(--md-surface-container-highest);
+    --el-fill-color: var(--md-surface-container-high);
+    --el-fill-color-light: var(--md-surface-container);
+    --el-fill-color-lighter: var(--md-surface-container-low);
+    --el-fill-color-extra-light: var(--md-surface-container-lowest);
+    --el-fill-color-blank: var(--md-surface-container-lowest);
+
+    --el-border-radius-small: var(--md-shape-s);
+    --el-border-radius-base: var(--md-shape-m);
+    --el-border-radius-round: var(--md-shape-full);
+
+    --el-box-shadow: var(--md-elev-3);
+    --el-box-shadow-light: var(--md-elev-1);
+    --el-box-shadow-lighter: var(--md-elev-1);
+    --el-box-shadow-dark: var(--md-elev-4);
+}
+
+/* ================= 字体：M3 type scale ================= */
+html * {
+    font-family: var(--md-font);
+}
+
+/* label-large：按钮、标签页、chip 的字号规格 */
+html .el-button,
+html .el-tabs__item,
+html .el-tag,
+html .el-checkbox__label,
+html .el-radio__label {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: .1px;
+}
+
+/* title-large / headline-small：弹窗标题、折叠面板标题 */
+html .el-dialog__title {
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+html .el-collapse-item__header,
+html h1, html h2, html h3, html h4 {
+    font-weight: 500;
+    letter-spacing: .15px;
+}
+
+/* 凡是「值」都走等宽并对齐数位 */
+html .cover-score,
+html .el-input-number .el-input__inner,
+html .el-progress__text,
+html .logs-page,
+html code, html kbd, html pre, html samp {
+    font-family: var(--md-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ================= 背景：两团色调渐晕 ================= */
+body {
+    background-color: var(--md-surface);
+    color: var(--md-on-surface);
+}
+
+/* Material You 是从壁纸里取一个种子色再铺满全局，这里用主色和第三色各铺一团 */
+body::before {
+    content: "";
+    position: fixed;
+    inset: -20%;
+    z-index: -50;
+    pointer-events: none;
+    background:
+        radial-gradient(42% 38% at 18% 12%,
+            color-mix(in srgb, var(--md-primary) 22%, transparent) 0, transparent 70%),
+        radial-gradient(48% 44% at 88% 82%,
+            color-mix(in srgb, var(--md-tertiary) 18%, transparent) 0, transparent 72%);
+    animation: md-wash 48s var(--md-ease-standard) infinite alternate;
+    will-change: transform;
+}
+
+@keyframes md-wash {
+    from {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+        transform: translate3d(3%, -2%, 0) scale(1.08);
+    }
+}
+
+/* ================= 按钮：M3 common buttons ================= */
+/*
+ * ani-rss 的按钮几乎都带 is-text is-has-bg，而 Element Plus 给这个组合写的是
+ *   .el-button.is-text:not(.is-disabled).is-has-bg   →  0-4-0
+ * 比 `html .el-button--primary` 这种变体选择器（0-2-1）高一大截。挨个变体去堆选择器
+ * 打赢它要写五六遍，所以改成：变体只管把颜色塞进两个自定义属性，真正上色的只有下面
+ * 那一条高权重规则。自定义属性走继承不比权重，一次打赢，全部变体跟着成立。
+ */
+html .el-button {
+    --btn-bg: var(--md-secondary-container);
+    --btn-fg: var(--md-on-secondary-container);
+    --btn-h: 40px;          /* M3 common button 的标准高度 */
+    --btn-px: 24px;
+}
+
+/* filled button：主操作，M3 里就这一颗实心的 */
+html .el-button--primary {
+    --btn-bg: var(--md-primary);
+    --btn-fg: var(--md-on-primary);
+}
+
+html .el-button--success {
+    --btn-bg: var(--md-success-container);
+    --btn-fg: var(--md-success);
+}
+
+html .el-button--warning {
+    --btn-bg: var(--md-warning-container);
+    --btn-fg: var(--md-warning);
+}
+
+/* 危险：M3 的 error container，淡红底深红字。
+   这里之前一律给 transparent，是把「图标删除键」的样子当成了 danger 的全部。
+   实际上 Element Plus 的 `bg` 属性（is-has-bg）就是「这颗文字按钮要一个容器」的意思，
+   上游三处都这么用：关于页的「退出」「关闭」、气泡确认的「确定」、
+   删文件夹那个 MessageBox 的「执意继续删除」（confirmButtonClass 直接写死了
+   `is-text is-has-bg el-button--danger`）。它们旁边站着的「重启」「更新」是 warning /
+   success，都有底色 —— 唯独红的那两颗光秃秃，一排按钮里就它们像没做完。
+   真正该透明的是「text 但没 bg」那一档，下面 334 行那条已经管了；
+   卡片右侧那排图标删除键由 1192 行的 .cover-actions 覆盖（同权重、写在后面），
+   所以这条改成有底色之后，那排照旧是透明圆钮。 */
+html .el-button--danger {
+    --btn-bg: var(--md-error-container);
+    --btn-fg: var(--md-error);
+}
+
+html .el-button.is-disabled {
+    --btn-bg: color-mix(in srgb, var(--md-on-surface) 12%, transparent);
+    --btn-fg: color-mix(in srgb, var(--md-on-surface) 38%, transparent);
+}
+
+/* `text` 但没有 `bg` = M3 的 text button：没有容器，只有字/图标。
+   上游确实有这么写的（播放列表那颗大圆播放键 text type="primary"、剧集组的选择键 text），
+   之前一律按 tonal 填成实心，圆钮变成一坨色块。
+   底色留空之后 hover 的 color-mix 正好退化成 8% 主色的状态层，不用另写。 */
+html .el-button.is-text:not(.is-has-bg):not(.is-disabled) {
+    --btn-bg: transparent;
+    --btn-fg: var(--md-primary);
+    --btn-px: 12px;
+}
+
+html .el-button.is-text:not(.is-has-bg):not(.is-disabled).el-button--danger {
+    --btn-fg: var(--md-error);
+}
+
+/* 默认档 = tonal button：全圆角，无边框无阴影 */
+html .el-button,
+html .el-button.is-text,
+html .el-button.is-text:not(.is-disabled).is-has-bg {
+    position: relative;
+    overflow: hidden;
+    border: none;
+    border-radius: var(--md-shape-full);
+    background-color: var(--btn-bg);
+    color: var(--btn-fg);
+    box-shadow: none;
+    height: var(--btn-h);
+    width: var(--btn-w, auto);
+    padding: 0 var(--btn-px);
+    transition: background-color var(--md-dur-short) var(--md-ease-standard),
+    box-shadow var(--md-dur-short) var(--md-ease-standard);
+}
+
+/* state layer：M3 的 hover 不是换色，是在原色上盖一层 8% 的 on-色 */
+html .el-button:hover,
+html .el-button.is-text:hover,
+html .el-button.is-text:not(.is-disabled).is-has-bg:hover {
+    background-color: color-mix(in srgb, var(--btn-fg) var(--md-state-hover), var(--btn-bg));
+    color: var(--btn-fg);
+    box-shadow: var(--md-elev-1);
+}
+
+html .el-button:active,
+html .el-button.is-text:not(.is-disabled).is-has-bg:active {
+    background-color: color-mix(in srgb, var(--btn-fg) var(--md-state-press), var(--btn-bg));
+    box-shadow: none;
+}
+
+html .el-button.is-disabled,
+html .el-button.is-disabled:hover {
+    box-shadow: none;
+}
+
+html .el-button:focus-visible {
+    outline: 3px solid var(--md-secondary);
+    outline-offset: 2px;
+}
+
+/* 纯 CSS 涟漪：按下时把一个圆从 scale(10) 瞬间收到 0，松手再慢慢摊开淡出。
+   命中不了指针坐标（CSS 拿不到），所以永远从正中扩散 —— 装了 JS 会换成真的。 */
+html .el-button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image: radial-gradient(circle, currentColor 12%, transparent 12.5%);
+    background-repeat: no-repeat;
+    background-position: 50%;
+    transform: scale(12);
+    opacity: 0;
+    transition: transform var(--md-dur-long) var(--md-ease-decel),
+    opacity var(--md-dur-long) var(--md-ease-standard);
+}
+
+html .el-button:active::after {
+    transform: scale(0);
+    opacity: var(--md-state-press);
+    transition: 0s;
+}
+
+/* 尺寸档同理走变量：上面那条上色规则是 0-4-1，`html .el-button--small` 只有 0-1-1，
+   直接写 height 会被压平，看着就是「大小号没适配」。按 M3 的 32 / 40 / 48 三档给变量。 */
+html .el-button--small {
+    --btn-h: 32px;
+    --btn-px: 16px;
+    font-size: 13px;
+}
+
+html .el-button--large {
+    --btn-h: 48px;
+    --btn-px: 28px;
+    font-size: 15px;
+}
+
+/* 这条是给上面那个 overflow: hidden 擦屁股的。
+   弹性盒里的项目本来有个「自动最小尺寸」＝ min-content，按钮又是 nowrap，
+   所以再挤也挤不到文字以下。但规范写明：overflow 一旦不是 visible，
+   这个自动最小尺寸就变成 0 —— 涟漪要裁剪才加的 overflow: hidden，
+   顺手把这层保护也拆了。于是「搜索」这种和输入框同排的按钮，
+   容器一窄就被压扁、文字截掉，宽度还随各页可用空间不同而不同。
+   fit-content 正好把被拆掉的那道下限原样装回去。
+   单独一条、权重压到最低（0-1-1），是为了让下面圆钮那条能改写它 —— 圆钮的下限
+   得是边长而不是内容宽，不然它在挤的容器里会被压成椭圆。 */
+html .el-button {
+    min-width: fit-content;
+}
+
+/* 圆钮和纯图标钮：正方形，别留文字用的那圈内边距。
+   :has() 不支持的老浏览器上只是宽一点，不会坏。
+
+   判据不能写成 `> .el-icon:only-child`：涟漪是按下的瞬间往按钮里塞一个
+   <span class="md-ripple">，图标当场就不是「唯一子元素」了，这条规则跟着失效，
+   按钮从 40×40 弹回 62×40 —— 右对齐的还会顺势左移 22px，鼠标底下当场就空了，
+   那一下点击直接丢失，得再点一次；类名不摘，之后就一直是个歪胶囊。
+   「管理」右上角那颗更多键栽的就是这个。
+   改成「有图标 且 没有除涟漪以外的 span 子元素」，按下前后判定不变。 */
+html .el-button.is-circle,
+html .el-button:has(> .el-icon):not(:has(> span:not(.md-ripple))) {
+    --btn-px: 0px;
+    --btn-w: var(--btn-h);
+    min-width: var(--btn-h);
+    border-radius: var(--md-shape-full);
+}
+
+/* 登录按钮：M3 filled button —— 整页唯一的主操作，这一颗实心是对的。
+   但之前还加了 width: 100%。上游那一行是 `.action { display:flex; justify-content:space-between }`，
+   左边「记住密码」右边「登录」，本来是并排的一行；按钮吃满宽度之后把复选框顶到了上一行，
+   自己独占一整条 152px 的紫色横杠 —— 尺寸和存在感都比该有的大一圈。
+   去掉通栏，它就回到该在的位置：右下角一颗普通尺寸的实心胶囊。 */
+html #form .el-button {
+    --btn-bg: var(--md-primary);
+    --btn-fg: var(--md-on-primary);
+}
+
+/* ================= 控件之间的空 =================
+ *
+ * 上游的表单是照 Element Plus 默认量出来的：32px 的描边输入框、32px 的描边按钮，
+ * 中间垫 4px 就够看 —— 都是浅底细框，靠得近也分得开。
+ *
+ * M3 把这套控件整体放大又填实：输入框是 40px 的 filled field（一整片底色），
+ * 按钮是 40px 的实心胶囊，开关、数字调节框也都是成块的面。原来那 0~4px 的间隔
+ * 放到两块同色系的面之间，看着就是粘成一坨 ——「自定义」页的开关直接压在自己的
+ * 文本域上，「自定义集数规则」的输入框和右边的数字调节框边贴着边。
+ *
+ * 试过改上游那几个间隔条（`.spacer` / `.spacer-4`），只管得了一半：上游隔开控件
+ * 的手法不止一种，有 `.spacer`、有写死宽度的裸 div、有干脆什么都不垫的，认不全。
+ * 也试过给控件自己加一圈 margin —— 横向不行，输入框普遍写着 width: 100%，
+ * 再加左右外边距就顶出容器（实测溢出 16px）。
+ *
+ * 所以横竖分两套：横排交给容器的 gap（flex 的 gap 会让子项收缩，不会溢出），
+ * 竖排才用控件自己的上下外边距。
+ */
+
+/* 两个量抽出来，因为下面「标签对齐」那条要用同一个数算 —— 分开写迟早对不上。
+   数字不是我拍的，是照上游 `ani-rss-ui/src/style.css` 那套来的：
+   全局 `.spacer` 就是 8px，组件里堆叠用的是 `margin-top: 4px / 8px`，
+   折叠面板内边距 16px —— 上游整套只有 4 / 8 / 16 三档。12px 不在这个尺上，
+   放进来就显得比周围都松。所以横排取 8px，竖排取 4px（上下各一圈，相邻两个正好 8px）。 */
+html {
+    --md-gap-x: 8px;   /* 同一行里两个控件之间 */
+    --md-gap-y: 4px;   /* 控件自己的上下外边距，上下相邻两个就是 2 倍 */
+}
+
+/* 窄屏再收一档。断点用 450px，跟上游 style.css 里那条一致（它在这个宽度把弹窗
+   放成满宽、把折叠面板内边距 16 → 8），这里同样折半。 */
+@media (max-width: 450px) {
+    html {
+        --md-gap-x: 4px;
+        --md-gap-y: 2px;
+    }
+}
+
+/* 横排：用 :has() 认「直接放着一个控件的那层 div」，不去认上游的间隔条。
+   gap 对非 flex / grid 容器无效，所以选中了也不会有副作用。
+
+   `!important` 是必须的：上游好几处把 `gap: 8px` 直接写在行内（「爱发电」的激活码那行
+   就是），常规选择器一条都打不过。
+
+   排除 `list-card*`：订阅卡片右侧那排图标键（`.cover-actions`）也是 flex，
+   加上 gap 会把三颗图标摊开、把卡片撑变形。`:has(> .el-button)` 展开是 0-2-2，
+   比 `html .cover-actions`（0-1-1）高，事后想拦也拦不住，只能一开始就不选进来。 */
+html div:not([class*="list-card"]):has(> .el-button),
+html div:not([class*="list-card"]):has(> .el-input),
+html div:not([class*="list-card"]):has(> .el-select),
+html div:not([class*="list-card"]):has(> .el-input-number),
+html div:not([class*="list-card"]):has(> .el-textarea),
+html .el-form-item__content {
+    gap: var(--md-gap-x) !important;
+}
+
+/* 竖排：上下堆叠的两行，父级往往是块级容器，gap 落不上去，只能靠控件自己。
+   上下各 8px，两个控件之间就是 16px —— M3 表单里两条相邻控件的标准间隔。 */
+html .el-button,
+html .el-input,
+html .el-select,
+html .el-input-number,
+html .el-textarea,
+html .el-switch,
+html .el-checkbox,
+html .el-radio {
+    margin-block: var(--md-gap-y);
+}
+
+/* 控件套控件的时候只算外面那层。数字调节框里面还包着一个 `.el-input`，两层都加就是
+   8 + 8 = 16px，那一行比别人高一截 —— 「端口」「RSS间隔」这些行的标签就是这么被顶歪的。
+   输入框的前后插槽里塞按钮也是同理，插槽里的东西本来就该贴着框。 */
+html :is(.el-input, .el-select, .el-input-number, .el-textarea, .el-autocomplete, .el-date-editor)
+:is(.el-input, .el-select, .el-input-number, .el-textarea, .el-switch, .el-checkbox, .el-radio, .el-button) {
+    margin-block: 0;
+}
+
+/* 复选框、单选、开关按 Element Plus 分别是 32 / 32 / 20px，比这套主题里 40px 的
+   输入框矮一截。一行里混着摆就差几个像素，下面那条标签中线也没法一个数管到底。
+   统统占满 40px 的行高（只给最小高度，控件本身不放大）。 */
+html .el-checkbox,
+html .el-radio,
+html .el-switch {
+    min-height: 40px;
+}
+
+/* 标签和这一行的第一个控件在同一条线上。
+   Element Plus 的 `.el-form-item__label` 是 `height: 32px; line-height: 32px` ——
+   行盒钉死在它默认控件的 32px 上。这套主题把控件拉到 40px、又给了上下外边距，
+   标签就比控件高出去 12px：「GithubToken」那行的字浮在输入框上沿，
+   「缓存」那行的字掉到「清理」按钮下面去。
+
+   把标签的行盒撑到「控件高度 + 上下两圈外边距」，两条中线重合。
+   上面那条 min-height 把开关、复选框也垫到 40px，这个数才对所有控件都成立。
+
+   不用 `align-items: center` 让它在整行居中：内容区高的那些行（一个输入框底下再挂
+   一排按钮、文本域、一整列开关）标签会飘到整块的中间去，和谁都不挨着，更难看。 */
+html .el-form-item__label {
+    height: calc(40px + 2 * var(--md-gap-y));
+    line-height: calc(40px + 2 * var(--md-gap-y));
+    align-items: flex-start;
+}
+
+/* 两处例外：
+   卡片右侧那排图标删除键在自己的一列里竖着排，加边距会把订阅卡撑高；
+   气泡确认里的按钮档位本来就压到 28px 才塞得下，两颗之间的 8px 也是上面
+   `.el-popconfirm .action` 用 gap 排好的，再加一圈就又溢出去了。 */
+html .cover-actions .el-button,
+html .el-popconfirm .el-button {
+    margin: 0;
+}
+
+/* ================= 输入框：M3 filled text field ================= */
+/* 顶上两角圆、底下一道线，聚焦线变粗变主色 —— M3 最好认的一个控件 */
+
+/* 高度对齐是这套主题最容易露怯的地方：按钮按 M3 是 40px，而 Element Plus 的
+   输入框、下拉、数字框默认 32px。混在一行里高矮不齐，就是那种「外面改了、
+   里面没改」的观感。这里把这几个控件统一拉到 40px，和按钮一条线。 */
+html .el-input,
+html .el-select,
+html .el-input-number {
+    --el-input-height: 40px;
+}
+
+html .el-input__wrapper,
+html .el-select__wrapper {
+    min-height: 40px;
+    box-sizing: border-box;
+    background-color: var(--md-surface-container-highest);
+    border-radius: var(--md-shape-xs) var(--md-shape-xs) 0 0;
+    box-shadow: inset 0 -1px 0 0 var(--md-on-surface-variant);
+    padding: 0 16px;
+    transition: background-color var(--md-dur-short) var(--md-ease-standard),
+    box-shadow var(--md-dur-short) var(--md-ease-standard);
+}
+
+html .el-input__inner {
+    height: 38px;
+    line-height: 38px;
+    color: var(--md-on-surface);
+}
+
+html .el-textarea__inner {
+    min-height: 40px;
+    background-color: var(--md-surface-container-highest);
+    border-radius: var(--md-shape-xs) var(--md-shape-xs) 0 0;
+    box-shadow: inset 0 -1px 0 0 var(--md-on-surface-variant);
+    padding: 10px 16px;
+    color: var(--md-on-surface);
+    transition: background-color var(--md-dur-short) var(--md-ease-standard),
+    box-shadow var(--md-dur-short) var(--md-ease-standard);
+}
+
+/* 禁用态：M3 是把整块压到 on-surface 的低透明度，底线也跟着淡下去 */
+html .el-input.is-disabled .el-input__wrapper,
+html .el-select.is-disabled .el-select__wrapper,
+html .el-textarea.is-disabled .el-textarea__inner {
+    background-color: color-mix(in srgb, var(--md-on-surface) 4%, transparent);
+    box-shadow: inset 0 -1px 0 0 color-mix(in srgb, var(--md-on-surface) 38%, transparent);
+}
+
+html .el-input__wrapper:hover,
+html .el-select__wrapper:hover,
+html .el-textarea__inner:hover {
+    background-color: color-mix(in srgb,
+        var(--md-on-surface) var(--md-state-hover), var(--md-surface-container-highest));
+    box-shadow: inset 0 -1px 0 0 var(--md-on-surface);
+}
+
+html .el-input__wrapper.is-focus,
+html .el-select__wrapper.is-focused,
+html .el-textarea__inner:focus {
+    background-color: color-mix(in srgb,
+        var(--md-on-surface) var(--md-state-focus), var(--md-surface-container-highest));
+    box-shadow: inset 0 -2px 0 0 var(--md-primary);
+}
+
+html .el-input__prefix,
+html .el-input__suffix,
+html .el-select__caret {
+    color: var(--md-on-surface-variant);
+}
+
+/* 数字调节框两侧的加减：M3 icon button —— 圆的、透明底、hover 才浮出一层
+ *
+ * 选择器要带上 `> span[role="button"]`，不是我想显摆，是不得不：
+ * ani-rss 自己的 style.css 里有
+ *     .el-input-number > span[role="button"]:nth-child(1) { background-color; border-radius }
+ * 权重 0-3-1，把主题里常规写法 `html .el-input-number__increase`（0-1-1）压得死死的。
+ * 结果就是圆角、透明底全被打回去，加减键在输入框两头留下两个不透明的方角块，
+ * 鼠标一放格外扎眼 —— 「外面做了圆角、里面还是方的」说的就是这处。
+ * 下面这个写法是 0-3-2，比它高一档，稳赢。 */
+html .el-input-number > span[role="button"].el-input-number__increase,
+html .el-input-number > span[role="button"].el-input-number__decrease {
+    top: 4px;
+    bottom: 4px;
+    width: 32px;
+    background: transparent;
+    border: none;
+    border-radius: var(--md-shape-full);
+    color: var(--md-on-surface-variant);
+    transition: background-color var(--md-dur-short) var(--md-ease-standard),
+    color var(--md-dur-short) var(--md-ease-standard);
+}
+
+html .el-input-number > span[role="button"].el-input-number__decrease {
+    left: 4px;
+}
+
+html .el-input-number > span[role="button"].el-input-number__increase {
+    right: 4px;
+}
+
+html .el-input-number > span[role="button"].el-input-number__increase:hover,
+html .el-input-number > span[role="button"].el-input-number__decrease:hover {
+    background-color: color-mix(in srgb,
+        var(--md-on-surface) var(--md-state-hover), transparent);
+    color: var(--md-primary);
+}
+
+/* 禁用态别再留一块灰底方块，只把图标压暗 */
+html .el-input-number > span[role="button"].el-input-number__increase.is-disabled,
+html .el-input-number > span[role="button"].el-input-number__decrease.is-disabled {
+    background: transparent;
+    color: color-mix(in srgb, var(--md-on-surface) 38%, transparent);
+}
+
+/* EP 在 hover 加减号时给输入框描一圈 1px 主色边，那是它那套「带框输入框」的画法，
+   放到 filled field 上会凭空多出一个方框 —— 换成把底线加粗，和聚焦是同一套语言 */
+html .el-input-number__increase:hover ~ .el-input:not(.is-disabled) .el-input__wrapper,
+html .el-input-number__decrease:hover ~ .el-input:not(.is-disabled) .el-input__wrapper {
+    box-shadow: inset 0 -2px 0 0 var(--md-primary);
+}
+
+/* 数字框里的数值居中，和两边的圆钮拉开距离 */
+html .el-input-number .el-input__inner {
+    color: var(--md-on-surface);
+}
+
+/* ================= 卡片：M3 filled card ================= */
+/* filled card 平时没有阴影，靠 surface-container 分层；hover 才抬到 elevation 1 */
+/* `html.dark .el-card` 这条不是多余的：ani-rss 的 style.css 在 html.dark 里嵌了
+   `.el-card { border: 1px solid; box-shadow: none }`，展开后 0-2-1，
+   压得过 `html .el-card`（0-1-1）—— 不写这条，深色下 M3 的 filled card 会平白多一圈边。
+   这条同为 0-2-1，靠加载顺序赢（主题 CSS 永远排在最后）。 */
+html .el-card,
+html .el-card.is-never-shadow,
+html.dark .el-card {
+    background-color: var(--md-surface-container-low);
+    border: none;
+    border-radius: var(--md-shape-m);
+    box-shadow: none;
+    transition: box-shadow var(--md-dur-med) var(--md-ease-standard),
+    background-color var(--md-dur-med) var(--md-ease-standard);
+}
+
+html .el-card:hover,
+html .el-card.is-never-shadow:hover {
+    background-color: color-mix(in srgb,
+        var(--md-on-surface) var(--md-state-hover), var(--md-surface-container-low));
+    box-shadow: var(--md-elev-1);
+}
+
+html .el-card__header,
+html .el-card__footer {
+    border-color: var(--md-outline-variant);
+}
+
+/* ================= 弹窗：M3 dialog，28px 是它的招牌 ================= */
+html .el-overlay-dialog .el-dialog {
+    background-color: var(--md-surface-container-high);
+    border: none;
+    border-radius: var(--md-shape-xl);
+    box-shadow: var(--md-elev-3);
+    padding: 24px;
+}
+
+html .el-dialog__header {
+    background-color: transparent;
+    border-bottom: none;
+    margin-right: 0;
+    padding: 0 0 16px;
+    color: var(--md-on-surface);
+}
+
+html .el-dialog__body {
+    color: var(--md-on-surface-variant);
+    padding: 0;
+}
+
+html .el-dialog__footer {
+    padding: 24px 0 0;
+}
+
+html .el-dialog__headerbtn {
+    top: 18px;
+    right: 18px;
+    border-radius: var(--md-shape-full);
+    transition: background-color var(--md-dur-short) var(--md-ease-standard);
+}
+
+html .el-dialog__headerbtn:hover {
+    background-color: color-mix(in srgb,
+        var(--md-on-surface) var(--md-state-hover), transparent);
+}
+
+html .el-overlay {
+    background-color: var(--el-mask-color);
+}
+
+/* 悬浮层（下拉、气泡、提示）：M3 menu = surface-container elevation 2 */
+html .el-popper,
+html .el-popper.is-dark,
+html .el-select__popper,
+html .el-dropdown__popper {
+    background-color: var(--md-surface-container) !important;
+    /* 只换底不换字，是这块之前的真 bug：EP 给 .el-popper.is-dark 配的是
+       深底浅字（color: var(--el-bg-color)）。底被上面这条 !important 换成
+       surface-container 之后，字色还留在原地 —— 浅色下浅底浅字，深色下深底深字，
+       两边都是「和背景一个颜色，看都看不清」。悬停标题弹的那条完整名字就栽在这。
+       .is-dark 这一层不能省：EP 那条是 0-2-0，`html .el-popper`（0-1-1）压不过。 */
+    color: var(--md-on-surface);
+    border: none !important;
+    border-radius: var(--md-shape-xs);
+    box-shadow: var(--md-elev-2);
+}
+
+/* 菜单类浮层要比提示气泡圆：上游给里面的选项是 8px 圆角 + 左右 8px 内缩，
+   外框却只有 4px —— 内圆比外圆还大，四个角看着就是没对齐。外 12 内 8 才收得住。 */
+html .el-select__popper,
+html .el-dropdown__popper,
+html .el-picker__popper,
+html .el-popover.el-popper {
+    border-radius: var(--md-shape-m);
+}
+
+/* 浮层和触发它的按钮之间那颗小菱形（el-popper__arrow）。
+   它是浮层的子元素，但底色是 EP 单独给的（.el-popper.is-light > .el-popper__arrow::before
+   取 --el-popper-bg-color-light），主题换了浮层底色它不会跟着换 ——
+   于是要么和浮层差一个色阶、要么干脆是残留的白，小小一颗贴在边上，看不见也对不齐。
+   这里改成走一个继承变量：浮层自己声明 --md-popper-bg，菱形无脑跟着读。
+   自定义属性沿 DOM 继承，菱形是浮层的孩子，永远拿到「它所属的那个浮层」的底色，
+   不用为每种浮层再写一条选择器。 */
+html .el-popper {
+    --md-popper-bg: var(--md-surface-container);
+}
+
+html .el-popper__arrow::before {
+    background-color: var(--md-popper-bg) !important;
+    border: none !important;
+}
+
+/* ================= 气泡确认（el-popconfirm） =================
+ * 「刷新」「退出」「重启」「关闭」四处点下去弹的都是它，而在此之前十八份主题
+ * 没有一份写过 .el-popconfirm 一个字 —— 因为预览页里从来没画过这个气泡。
+ *
+ * 上游不是直接用 EP 的 popconfirm，是自己包了一层 Popconfirm.vue：
+ *   <el-popover :width="160">，actions 插槽自己写成
+ *   <div class="flex action"><div>取消</div><div>确定</div></div>
+ *   两颗都是 size="small" bg text 且带 icon，确定那颗还是 type="danger"。
+ *
+ * 160px 的气泡减去 12px 内边距，内容区只剩 134px，而 M3 的 small 按钮是 32px 高、
+ * 16px 内边距，加图标和 6px 间距，一颗 77px，两颗加间距 162px —— 装不下就散行，
+ * 掉成上下两排挤在左边，气泡又没有 overflow:hidden，「确定」贴着甚至压过边缘。
+ *
+ * 先前的做法是 !important 抢掉行内的 160px 把气泡撑到 232px。能修好，但代价是
+ * 一个二次确认气泡长得比它要确认的那句话还宽，而且是用 !important 跟上游的
+ * :width 绑定对着干 —— 上游哪天改了宽度，这条还在硬顶。
+ * 换成收按钮：气泡宽度一个字不碰，把这两颗按钮按气泡的尺度重做一档。
+ * 实测 28px 高 / 8px 内边距 / 12px 字，一颗 58.2px，两颗加 8px 间距 124.4px，
+ * 装进 136px 的内容区还余 11.6px —— 余量够，不是卡着边。
+ *
+ * 28px 低于 M3 common button 的 40px，也低于它 small 的 32px。这是有意的：
+ * M3 那套尺寸是给页面里的主操作定的，气泡里这两颗是「确认/取消」的附属操作，
+ * 上游给的本来就是 EP 的 small（24px）。按容器的尺度走，比按规范表的尺度走对。 */
+html .el-popover.el-popper:has(.el-popconfirm) {
+    --md-popper-bg: var(--md-surface-container-high);
+    padding: 12px;
+    border-radius: var(--md-shape-m);
+    background-color: var(--md-popper-bg) !important;
+    box-shadow: var(--md-elev-2);
+}
+
+/* 气泡里的按钮单独一档。写在 .el-popconfirm 下面（0-2-1），压得住
+   .el-button--small 那条（0-1-1），也压得住通用的 html .el-button（0-1-1）。 */
+html .el-popconfirm .el-button {
+    --btn-h: 28px;
+    --btn-px: 8px;
+    font-size: 12px;
+}
+
+html .el-popconfirm__main {
+    color: var(--md-on-surface);
+    line-height: 20px;
+    letter-spacing: .25px;
+    align-items: flex-start;
+}
+
+html .el-popconfirm__icon {
+    margin-right: 8px;
+    flex: none;
+}
+
+/* 上游那层是 `.action[data-v-f8fe2b24]{justify-content:space-between}`（0-2-0），
+   下面这条 0-2-1 压得住。两颗按钮各自套了一个 <div>，gap 加在外层对按钮之间
+   不起作用 —— display: contents 把那层壳摘掉，gap 才落在按钮上。
+   `.el-popconfirm__action` 一起写着，是留给没走 actions 插槽的原生用法。 */
+html .el-popconfirm .action,
+html .el-popconfirm__action {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+html .el-popconfirm .action > div {
+    display: contents;
+}
+
+/* ================= 二次确认框（el-message-box） =================
+ * 删整个文件夹、移动文件走的是 ElMessageBox.confirm，同样一份主题都没适配过。
+ * 它和 el-dialog 是两套类名，dialog 那边的 M3 形状一条都落不到它头上，
+ * 结果就是主题里最方最白的一个框。按 M3 dialog 抄一遍：28px 圆角、
+ * surface-container-high、elevation-3、24px 内边距。
+ * 确定那颗上游写死了 `el-button--danger is-text is-has-bg`，
+ * 按钮那边 danger 改成 error-container 之后这里跟着就有底色了。 */
+html .el-message-box {
+    --el-messagebox-border-radius: var(--md-shape-xl);
+    background-color: var(--md-surface-container-high);
+    border: none;
+    box-shadow: var(--md-elev-3);
+    padding: 24px;
+    max-width: min(420px, calc(100vw - 24px));
+}
+
+html .el-message-box__header {
+    padding: 0 0 16px;
+}
+
+html .el-message-box__title {
+    color: var(--md-on-surface);
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+html .el-message-box__content {
+    color: var(--md-on-surface-variant);
+    padding: 0;
+}
+
+html .el-message-box__container {
+    align-items: flex-start;
+}
+
+html .el-message-box__btns {
+    padding-top: 24px;
+    gap: 8px;
+}
+
+html .el-message-box__headerbtn {
+    top: 18px;
+    right: 18px;
+    border-radius: var(--md-shape-full);
+    transition: background-color var(--md-dur-short) var(--md-ease-standard);
+}
+
+html .el-message-box__headerbtn:hover {
+    background-color: color-mix(in srgb,
+        var(--md-on-surface) var(--md-state-hover), transparent);
+}
+
+/* 下拉项也得带上 .el-select__popper 这一层：ani-rss 的 style.css 是嵌套写的，
+   展开后是 `.el-select__popper .el-select-dropdown__item:hover`（0-3-0），
+   比 `html .el-select-dropdown__item:hover`（0-2-1）高，M3 的状态层会被它顶掉。
+   EP 给选中项同时挂 is-selected 和 selected 两个类，上游只吃后者，这里两个都接。 */
+html .el-select-dropdown__item.is-selected,
+html .el-select-dropdown__item.selected,
+html .el-select__popper .el-select-dropdown__item.is-selected,
+html .el-select__popper .el-select-dropdown__item.selected {
+    background-color: var(--md-secondary-container);
+    color: var(--md-on-secondary-container);
+}
+
+html .el-select-dropdown__item:hover,
+html .el-select__popper .el-select-dropdown__item:hover {
+    background-color: color-mix(in srgb,
+        var(--md-on-surface) var(--md-state-hover), transparent);
+}
+
+/* 下拉菜单同理：`.el-dropdown__popper .el-dropdown-menu__item:hover` 也是 0-3-0 */
+html .el-dropdown__popper .el-dropdown-menu__item:hover {
+    background-color: color-mix(in srgb,
+        var(--md-on-surface) var(--md-state-hover), transparent);
+    color: var(--md-on-surface);
+}
+
+/* ================= 标签：M3 assist / filter chip ================= */
+html .el-tag {
+    border-radius: var(--md-shape-s);
+    border: 1px solid var(--md-outline-variant);
+    background-color: transparent;
+    padding: 0 8px;
+    color: var(--md-on-surface-variant);
+}
+
+/* 选中态的 chip 才有底色 —— M3 filter chip selected */
+html .el-tag.el-tag--primary {
+    background-color: var(--md-secondary-container);
+    border-color: transparent;
+    color: var(--md-on-secondary-container);
+}
+
+html .el-tag.el-tag--success {
+    background-color: var(--md-success-container);
+    border-color: transparent;
+    color: var(--md-success);
+}
+
+html .el-tag.el-tag--warning {
+    background-color: var(--md-warning-container);
+    border-color: transparent;
+    color: var(--md-warning);
+}
+
+html .el-tag.el-tag--danger {
+    background-color: var(--md-error-container);
+    border-color: transparent;
+    color: var(--md-error);
+}
+
+/* info 走第三色 —— M3 的调色板本来就留了 tertiary 给这种「次要但要分得开」的东西 */
+html .el-tag.el-tag--info {
+    background-color: var(--md-tertiary-container);
+    border-color: transparent;
+    color: var(--md-on-tertiary-container);
+}
+
+/* 和按钮那边一个套路：这条 0-1-1 会把 EP 的 `.el-badge__content--primary`（0-1-0）
+   整个压死 —— 上游给「已订阅」「已选择」写的是 type="primary"，结果全渲染成报错红。
+   所以底色改走自定义属性，变体只负责往属性里塞值，一次打赢，各 type 跟着成立。 */
+html .el-badge__content {
+    --badge-bg: var(--md-error);
+    --badge-fg: var(--md-on-error);
+    border-radius: var(--md-shape-full);
+    background-color: var(--badge-bg);
+    color: var(--badge-fg);
+    font-family: var(--md-mono);
+    border: none;
+}
+
+html .el-badge__content--primary {
+    --badge-bg: var(--md-primary);
+    --badge-fg: var(--md-on-primary);
+}
+
+html .el-badge__content--success {
+    --badge-bg: var(--md-success);
+    --badge-fg: var(--md-success-container);
+}
+
+html .el-badge__content--warning {
+    --badge-bg: var(--md-warning);
+    --badge-fg: var(--md-warning-container);
+}
+
+html .el-badge__content--info {
+    --badge-bg: var(--md-surface-container-highest);
+    --badge-fg: var(--md-on-surface-variant);
+}
+
+/* ================= 头像（Bangumi 授权状态） ================= */
+/* EP 默认把底色取成 --el-text-color-disabled，字固定纯白。深色下那是一块浅灰半透明，
+   白字压上去几乎看不见。M3 里头像用 primary-container 一对色，两边都稳。 */
+html .el-avatar {
+    background-color: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+}
+
+/* ================= 更新日志里的 Markdown ================= */
+/* ani-rss 的 style.css 把引用块的颜色写死成 #59636e / #d1d9e0（只照顾了浅色）。
+   深色下就是近黑底上的深灰字 + 一道扎眼的亮边。上游那条是 0-2-0，得多带一层 html。 */
+html .markdown-body blockquote {
+    color: var(--md-on-surface-variant);
+    border-left: 4px solid var(--md-outline-variant);
+}
+
+html .markdown-body code,
+html .markdown-body tt {
+    background-color: var(--md-surface-container-highest);
+    color: var(--md-on-surface);
+    border-radius: var(--md-shape-xs);
+    font-family: var(--md-mono);
+}
+
+/* ================= 上传：M3 的拖拽区 ================= */
+/* 封面、导入数据两处用的 el-upload drag。之前一条没写，落到 EP 默认值上 ——
+   浅色下是一块纯白硬边方框，跟周围的 M3 面板完全不是一套东西。 */
+html .el-upload-dragger {
+    background-color: var(--md-surface-container-high);
+    border: 1px dashed var(--md-outline);
+    border-radius: var(--md-shape-m);
+    padding: 32px 16px;
+    transition: background-color var(--md-dur-short) var(--md-ease-standard),
+    border-color var(--md-dur-short) var(--md-ease-standard);
+}
+
+html .el-upload-dragger:hover,
+html .el-upload-dragger.is-dragover {
+    background-color: color-mix(in srgb,
+        var(--md-primary) var(--md-state-hover), var(--md-surface-container-high));
+    border-color: var(--md-primary);
+}
+
+html .el-upload-dragger .el-icon--upload {
+    color: var(--md-primary);
+    font-size: 48px;
+    margin-bottom: 8px;
+}
+
+html .el-upload__text {
+    color: var(--md-on-surface-variant);
+}
+
+html .el-upload__text em {
+    color: var(--md-primary);
+    font-style: normal;
+}
+
+html .el-upload__tip {
+    color: var(--md-on-surface-variant);
+}
+
+/* ================= 开关 / 复选 / 单选 ================= */
+/* M3 switch：52×32 轨道，关是 16px 小圆点 + 2px 描边，开是 24px 大圆点 */
+html .el-switch__core {
+    width: 52px !important;
+    min-width: 52px;
+    height: 32px;
+    border-radius: var(--md-shape-full);
+    border: 2px solid var(--md-outline);
+    background-color: var(--md-surface-container-highest);
+    transition: background-color var(--md-dur-short) var(--md-ease-standard),
+    border-color var(--md-dur-short) var(--md-ease-standard);
+}
+
+html .el-switch__core .el-switch__action {
+    width: 16px;
+    height: 16px;
+    left: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: var(--md-outline);
+    box-shadow: none;
+    transition: width var(--md-dur-short) var(--md-ease-standard),
+    height var(--md-dur-short) var(--md-ease-standard),
+    left var(--md-dur-short) var(--md-ease-standard),
+    background-color var(--md-dur-short) var(--md-ease-standard);
+}
+
+html .el-switch.is-checked .el-switch__core {
+    background-color: var(--md-primary);
+    border-color: var(--md-primary);
+}
+
+html .el-switch.is-checked .el-switch__core .el-switch__action {
+    width: 24px;
+    height: 24px;
+    left: calc(100% - 26px);
+    background-color: var(--md-on-primary);
+}
+
+/* M3 checkbox：18px、2px 圆角的方框，选中整块填主色。
+   颜色全走 Element Plus 自己那套变量 —— 它的选中态规则权重比主题高，
+   直接写 color 打不过，喂变量才是稳的。 */
+html .el-checkbox {
+    --el-checkbox-input-width: 18px;
+    --el-checkbox-input-height: 18px;
+    --el-checkbox-border-radius: 2px;
+    --el-checkbox-bg-color: transparent;
+    --el-checkbox-input-border: 2px solid var(--md-on-surface-variant);
+    --el-checkbox-input-border-color-hover: var(--md-primary);
+    --el-checkbox-text-color: var(--md-on-surface);
+    --el-checkbox-checked-bg-color: var(--md-primary);
+    --el-checkbox-checked-input-border-color: var(--md-primary);
+    --el-checkbox-checked-icon-color: var(--md-on-primary);
+    --el-checkbox-checked-text-color: var(--md-on-surface);
+    --el-checkbox-disabled-border-color: color-mix(in srgb, var(--md-on-surface) 38%, transparent);
+    --el-checkbox-disabled-input-fill: transparent;
+    --el-checkbox-disabled-checked-input-fill: color-mix(in srgb, var(--md-on-surface) 38%, transparent);
+    --el-checkbox-disabled-checked-input-border-color: transparent;
+    --el-checkbox-disabled-checked-icon-color: var(--md-surface);
+}
+
+/*
+ * 那个勾改用 MD 官方 check 图标当遮罩，不再拿两条边框转 45° 拼 —— 边框那套的笔画
+ * 两端是沿原方块的轴切的，转 45° 之后两个端头都成斜切口、转角内侧还是直角豁口，
+ * 位置调得再准，勾本身看着就是歪的。
+ *
+ * 定位这里有个坑：Element Plus 没给 .el-checkbox__inner 设 position，
+ * 所以 ::after 的定位基准其实是外面那层 .el-checkbox__input —— 那是个
+ * inline-block，比 18×18 的框高出一截（行内的基线空隙），照它来定位，勾就会
+ * 往右下偏、大小也不对。补一句 position: relative 把基准拉回框本身。
+ */
+html .el-checkbox__inner {
+    position: relative;
+}
+
+html .el-checkbox__inner::after {
+    content: "";
+    position: absolute;
+    inset: -2px;                 /* 抵掉 2px 边框，铺满完整的 18×18 */
+    width: auto;
+    height: auto;
+    border: 0;
+    background-color: var(--md-on-primary);
+    -webkit-mask: var(--md-check) center / 72% auto no-repeat;
+    mask: var(--md-check) center / 72% auto no-repeat;
+    transform: scale(0);
+    transform-origin: 50% 50%;
+    transition: transform var(--md-dur-short) var(--md-ease-standard);
+}
+
+html .el-checkbox__input.is-checked .el-checkbox__inner::after {
+    transform: scale(1);
+}
+
+/* 遮罩是靠 background-color 上色的，EP 那几条改 border-color 的规则管不到，
+   禁用态的勾色得自己写一遍 */
+html .el-checkbox__input.is-disabled.is-checked .el-checkbox__inner::after {
+    background-color: var(--md-surface);
+}
+
+/* 半选那道横杠：EP 默认按 14px 的框摆的，18px 的框上要重新居中 */
+html .el-checkbox__input.is-indeterminate .el-checkbox__inner::before {
+    top: 50%;
+    left: 2px;
+    right: 2px;
+    height: 2px;
+    transform: translateY(-50%);
+}
+
+/* M3 radio：20px 圆环，选中时环变主色、中间落一个 10px 的实心点 */
+html .el-radio {
+    --el-radio-input-width: 20px;
+    --el-radio-input-height: 20px;
+    --el-radio-input-bg-color: transparent;
+    --el-radio-input-border: 2px solid var(--md-on-surface-variant);
+    --el-radio-input-border-color: var(--md-on-surface-variant);
+    --el-radio-input-border-color-hover: var(--md-primary);
+    --el-radio-text-color: var(--md-on-surface);
+}
+
+html .el-radio__input.is-checked .el-radio__inner {
+    background-color: transparent;
+    border-color: var(--md-primary);
+}
+
+html .el-radio__input.is-checked .el-radio__inner::after {
+    width: 10px;
+    height: 10px;
+    background-color: var(--md-primary);
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* 分段按钮：M3 segmented button，两头全圆角 */
+html .el-radio-button__inner {
+    background-color: transparent;
+    border-color: var(--md-outline);
+    color: var(--md-on-surface);
+    box-shadow: none;
+}
+
+html .el-radio-button:first-child .el-radio-button__inner {
+    border-radius: var(--md-shape-full) 0 0 var(--md-shape-full);
+}
+
+html .el-radio-button:last-child .el-radio-button__inner {
+    border-radius: 0 var(--md-shape-full) var(--md-shape-full) 0;
+}
+
+html .el-radio-button.is-active .el-radio-button__inner {
+    background-color: var(--md-secondary-container);
+    border-color: var(--md-outline);
+    color: var(--md-on-secondary-container);
+    box-shadow: none;
+}
+
+/* ================= 标签页：M3 primary tabs ================= */
+html .el-tabs__item {
+    color: var(--md-on-surface-variant);
+    transition: color var(--md-dur-short) var(--md-ease-standard);
+}
+
+html .el-tabs__item.is-active {
+    color: var(--md-primary);
+}
+
+html .el-tabs__item:hover {
+    color: var(--md-on-surface);
+}
+
+/* 指示条：M3 是一条上端带圆角的 3px 短条，不是通栏细线 */
+html .el-tabs__active-bar {
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background-color: var(--md-primary);
+    transition: transform var(--md-dur-med) var(--md-ease-standard),
+    width var(--md-dur-med) var(--md-ease-standard);
+}
+
+html .el-tabs--left .el-tabs__active-bar {
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+}
+
+html .el-tabs__nav-wrap::after {
+    background-color: var(--md-outline-variant);
+    height: 1px;
+}
+
+/* ================= 折叠面板 ================= */
+html .el-collapse,
+html .el-collapse-item__wrap,
+html .el-collapse-item__header {
+    background-color: transparent;
+    border-color: var(--md-outline-variant);
+}
+
+html .el-collapse-item__header {
+    border-radius: var(--md-shape-m);
+    padding: 0 12px;
+    transition: background-color var(--md-dur-short) var(--md-ease-standard);
+}
+
+html .el-collapse-item__header:hover {
+    background-color: color-mix(in srgb,
+        var(--md-on-surface) var(--md-state-hover), transparent);
+}
+
+/* ================= 表格 / 进度条 / 提示条 / 链接 ================= */
+/* 上游有三张表钉了列：管理（选择框 + 标题）、备用订阅、下载预览。
+   EP 的 fixed 列是 position: sticky，横滚时别的单元格要从它底下穿过去，
+   所以这几格必须不透明 —— EP 给它写的是 `background: inherit`，继承自 <tr>。
+
+   这里原先把 .el-table / tr / th 一律刷成 transparent（图的是让弹窗底色透上来），
+   于是钉住的那几格跟着透明：一横滚，后面的标题和 URL 直接叠在「标题」列上糊成一团，
+   看着就是「标题不动，内容乱穿」。表头那两格反过来更扎眼 —— EP 另有一条 0-3-2
+   给 th.fixed 填 --el-table-header-bg-color（默认 --el-bg-color），压得过这里的
+   0-2-1，在 surface-container-high 的弹窗上就是一块突兀的白/黑方块。
+
+   所以不补 fixed 列的规则，改成把 EP 自己那几个 token 指到弹窗的面色上：
+   五张表全在 el-dialog 里，颜色天然对得上，inherit 链原样成立，
+   striped 和 hover 也跟着一起变不透明，一处改完全部成立。 */
+html .el-table {
+    --md-table-bg: var(--md-surface-container-high);
+    --el-table-bg-color: var(--md-table-bg);
+    --el-table-tr-bg-color: var(--md-table-bg);
+    --el-table-header-bg-color: var(--md-table-bg);
+    --el-table-row-hover-bg-color: color-mix(in srgb,
+        var(--md-on-surface) var(--md-state-hover), var(--md-table-bg));
+}
+
+/* EP 的斑马纹填的是 --el-fill-color-lighter（半透明），同样会让钉住的那格透底 */
+html .el-table--striped .el-table__body tr.el-table__row--striped > td.el-table__cell {
+    background: color-mix(in srgb, var(--md-on-surface) 4%, var(--md-table-bg));
+}
+
+html .el-table th.el-table__cell {
+    color: var(--md-on-surface-variant);
+    font-weight: 500;
+    border-bottom-color: var(--md-outline-variant);
+}
+
+html .el-table td.el-table__cell {
+    border-bottom-color: var(--md-outline-variant);
+}
+
+/* EP 真程序里的悬停走 JS 加的 .hover-row，纯 HTML 的预览页只有 :hover ——
+   两条都指向同一个 token，就不用分别调色，也不会再出现半透明的悬停色。 */
+html .el-table tr:hover > td.el-table__cell {
+    background-color: var(--el-table-row-hover-bg-color);
+}
+
+/* M3 linear progress：轨道用 primary-container，条子全圆角 */
+html .el-progress-bar__outer {
+    background-color: var(--md-primary-container);
+    border-radius: var(--md-shape-full);
+    height: 4px !important;
+}
+
+html .el-progress-bar__inner {
+    background-color: var(--md-primary);
+    border-radius: var(--md-shape-full);
+    transition: width var(--md-dur-long) var(--md-ease-standard);
+}
+
+html .el-progress__text {
+    color: var(--md-on-surface-variant);
+}
+
+/* 提示条：M3 没有 alert，按 banner 处理 —— 圆角矩形 + container 底 */
+html .el-alert {
+    border: none;
+    border-radius: var(--md-shape-m);
+    background-color: var(--md-surface-container-high);
+}
+
+html .el-link {
+    color: var(--md-primary);
+    font-weight: 500;
+}
+
+html .el-link .el-link__inner {
+    border-bottom: none;
+}
+
+html .el-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* 消息条：M3 snackbar —— inverse-surface 反色，圆角 4px */
+html .el-message {
+    background-color: var(--md-inverse-surface);
+    border: none;
+    border-radius: var(--md-shape-xs);
+    box-shadow: var(--md-elev-3);
+    color: var(--md-inverse-on-surface);
+}
+
+html .el-message .el-message__content {
+    color: var(--md-inverse-on-surface);
+}
+
+/* ================= 订阅卡片 ================= */
+/* 下面几条是 Vue scoped 样式（带 [data-v-]），权重高，必须 !important，别删 */
+.cover-score {
+    background-color: var(--md-primary) !important;
+    font-family: var(--md-mono) !important;
+    font-weight: 500 !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+.cover-image {
+    border-radius: var(--md-shape-s) !important;
+    border-color: transparent !important;
+}
+
+html .cover-title {
+    font-weight: 500;
+    letter-spacing: .15px;
+}
+
+html .cover-below-meta .el-tag--info {
+    color: var(--md-on-surface-variant);
+}
+
+/* 星期分组标题：做成 M3 的 filter chip */
+html .list-week-title {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: .1px;
+    padding: 6px 16px;
+    color: var(--md-on-secondary-container);
+    background-color: var(--md-secondary-container);
+    border-radius: var(--md-shape-s);
+}
+
+/* 卡片右上角第一颗图标键要和标题一条线。
+   上游那一列是 `position: absolute; top: .65em; bottom: 0`，再底部对齐 —— 加上这套主题
+   把图标键做成 36px（标题那行只有 25px），第一颗就比标题低了 10px，像挂在评分那行上。
+   改成从顶上排，起点上提 6px，两条中线对齐（实测残差 0.4px）。
+   标题是写死单行的（上游 `line-clamp: 1`），所以这个差是常数，补一个定值就够。
+   `!important`：上游是 Vue scoped 的 `.cover-actions[data-v-]`（0-2-0），压不过。 */
+html .cover-actions {
+    top: -6px !important;
+    justify-content: flex-start !important;
+}
+
+/* 卡片右侧那排图标按钮：M3 icon button，圆的、透明底 */
+/* 顺序要紧：这条和 .el-button--danger 权重相同，靠写在后面才盖得住，
+   所以下面得把 danger 的红字再补回来一次 */
+html .cover-actions .el-button {
+    --btn-bg: transparent;
+    --btn-fg: var(--md-on-surface-variant);
+    --btn-h: 36px;      /* 卡片里挤，比通用的 40 收一档 */
+    --btn-w: 36px;
+    --btn-px: 0px;
+}
+
+html .cover-actions .el-button--danger {
+    --btn-fg: var(--md-error);
+}
+
+html .cover-actions .el-button:hover {
+    box-shadow: none;
+}
+
+/* ================= 顶栏 ================= */
+/* M3 top app bar：平时和页面同色不分层，滚动了才升起（升起那下由 JS 触发） */
+html .app-nav {
+    background-color: transparent;
+    transition: background-color var(--md-dur-med) var(--md-ease-standard),
+    box-shadow var(--md-dur-med) var(--md-ease-standard);
+}
+
+/* ================= 登录页：M3 dialog 那套形状 ================= */
+#login-page #form {
+    background-color: var(--md-surface-container-low);
+    border: none;
+    border-radius: var(--md-shape-xl);
+    padding: 24px;
+    /* 上游给 #form 的是 width: 200px + border-box，24px 的内边距是往里吃的，
+       内容宽当场只剩 152px。「记住密码 + 登录」那一行本来 178px 刚好并排，
+       一被压到 152px 就断成两行，登录键独占一条 —— 看着就是那颗按钮变大了、
+       其实是卡片变窄了。换成 content-box，内边距长在 200px 外面，
+       内容宽原样是上游的 200px，那一行就并回去了。 */
+    box-sizing: content-box;
+    box-shadow: var(--md-elev-2);
+}
+
+#login-page .title-h2 {
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--md-on-surface);
+    margin-bottom: 16px;
+}
+
+/* ================= 滚动条 ================= */
+::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--md-outline-variant);
+    border: 3px solid transparent;
+    background-clip: padding-box;
+    border-radius: var(--md-shape-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--md-outline);
+    background-clip: padding-box;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* ==========================================================================
+   动效层 —— 只在装了 js/material-motion.js 时生效（它会给 <html> 加 md-motion）
+   不装 JS 的话下面一条也不匹配，这份文件照样是完整主题。
+   ========================================================================== */
+
+/* 真涟漪接管后，纯 CSS 那个从正中扩散的近似就让位 */
+html.md-motion .el-button::after {
+    display: none;
+}
+
+/* 涟漪要被宿主的形状裁住（胶囊按钮上不能露方角），所以宿主一律 overflow: hidden。
+   但 position 不能一刀切成 relative —— 弹窗右上角那个关闭 X 是 position: absolute
+   定位在弹窗角上的，改成 relative 会让它掉回文档流、跑到标题后面去。
+   所以定位基准单独拆一个类，由 JS 判断「本来就是 static 才补」。 */
+html.md-motion .md-ripple-host {
+    overflow: hidden;
+}
+
+html.md-motion .md-ripple-anchor {
+    position: relative;
+}
+
+/* JS 按指针坐标插一个 span，从落点扩散 —— M3 ripple 的真身 */
+html.md-motion .md-ripple {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    background-color: currentColor;
+    opacity: var(--md-state-press);
+    transform: scale(0);
+    animation: md-ripple-grow var(--md-dur-long) var(--md-ease-decel) forwards;
+}
+
+html.md-motion .md-ripple.is-out {
+    opacity: 0;
+    transition: opacity var(--md-dur-med) var(--md-ease-standard);
+}
+
+@keyframes md-ripple-grow {
+    to {
+        transform: scale(1);
+    }
+}
+
+/* 顶栏滚动升起：M3 top app bar 的 on-scroll 态 */
+html.md-motion .app-nav.md-scrolled {
+    background-color: var(--md-surface-container);
+    box-shadow: var(--md-elev-2);
+}
+
+/* 卡片错峰入场：emphasized-decelerate，从下方 16px 浮上来 */
+html.md-motion .md-enter {
+    opacity: 0;
+    transform: translateY(16px);
+}
+
+html.md-motion .md-enter.is-in {
+    opacity: 1;
+    transform: none;
+    transition: opacity var(--md-dur-med) var(--md-ease-decel),
+    transform var(--md-dur-long) var(--md-ease-decel);
+}
+
+/* ================= 减弱动态效果 ================= */
+@media (prefers-reduced-motion: reduce) {
+    body::before {
+        animation: none;
+    }
+
+    html .el-button::after,
+html.md-motion .md-ripple {
+        display: none;
+    }
+
+    html.md-motion .md-enter {
+        opacity: 1;
+        transform: none;
+    }
+
+    html .el-button,
+html .el-card,
+html .el-input__wrapper,
+html .el-switch__core,
+html .el-switch__core .el-switch__action,
+html .app-nav {
+        transition-timing-function: linear;
+        transition-duration: .1s;
+    }
+}
+
+/* ==================== 新版 WebUI 适配 ==================== */
+html {
+    --app-bg-color: transparent !important;
+    --app-surface: var(--el-bg-color) !important;
+    --app-surface-strong: var(--el-bg-color-overlay) !important;
+    --app-surface-hover: var(--el-fill-color-light) !important;
+    --app-nav-surface: var(--el-bg-color) !important;
+    --app-border: var(--el-border-color) !important;
+    --app-border-hover: var(--el-border-color-dark, var(--el-color-primary)) !important;
+    --app-shadow: var(--el-box-shadow-light, none) !important;
+}
+
+.app-shell,
+.app-main,
+.app-page-layout,
+.app-page-content {
+    background: transparent !important;
+}
+
+.app-nav {
+    background-color: var(--app-nav-surface) !important;
+    border-right-color: var(--app-border) !important;
+}
+
+.app-brand {
+    color: var(--el-text-color-primary) !important;
+    border-bottom-color: var(--app-border) !important;
+}
+
+.app-menu {
+    --el-menu-bg-color: transparent;
+    --el-menu-hover-bg-color: var(--el-fill-color-light);
+    --el-menu-text-color: var(--el-text-color-regular);
+    --el-menu-active-color: var(--el-color-primary);
+}
+
+.app-menu .el-menu-item {
+    border-radius: var(--el-border-radius-base) !important;
+    color: var(--el-text-color-regular) !important;
+}
+
+.app-menu .el-menu-item:not(.is-active):hover,
+.app-menu .el-menu-item:not(.is-active):focus {
+    background-color: var(--el-fill-color-light) !important;
+    color: var(--el-text-color-primary) !important;
+}
+
+.app-menu .el-menu-item.is-active {
+    background-color: var(--el-color-primary-light-9) !important;
+    color: var(--el-color-primary) !important;
+}
+
+.page-header {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.page-header-title {
+    color: var(--el-text-color-primary) !important;
+}
+
+.page-header-subtitle {
+    color: var(--el-text-color-secondary) !important;
+}
+
+.dashboard-section,
+.metric-item,
+.settings-glass-card,
+.settings-section,
+.segmented-tabs > .el-tabs__header .el-tabs__nav-wrap,
+.cover-below-meta {
+    background-color: var(--app-surface) !important;
+    border-color: var(--app-border) !important;
+    border-radius: var(--el-border-radius-base) !important;
+}
+
+.config-tabs .el-tabs__content {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.segmented-tabs > .el-tabs__header .el-tabs__item.is-active {
+    background-color: var(--el-color-primary-light-9) !important;
+    color: var(--el-color-primary) !important;
+}
+
+#login-page .login-logo-wrap {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+#login-page .login-title {
+    color: var(--el-text-color-primary);
+}
+
+.el-table .el-table-fixed-column--left,
+.el-table .el-table-fixed-column--right {
+    background-color: #fef7ff !important;
+}
+
+.el-table--striped .el-table__body tr.el-table__row--striped td.el-table-fixed-column--left,
+.el-table--striped .el-table__body tr.el-table__row--striped td.el-table-fixed-column--right {
+    background-color: #f7f2fa !important;
+}
+
+.el-table thead th.el-table-fixed-column--left,
+.el-table thead th.el-table-fixed-column--right {
+    background-color: #f3edf7 !important;
+}
+
+.el-table__body tr.hover-row > td.el-table-fixed-column--left,
+.el-table__body tr.hover-row > td.el-table-fixed-column--right,
+.el-table__body tr:hover > td.el-table-fixed-column--left,
+.el-table__body tr:hover > td.el-table-fixed-column--right {
+    background-color: #ece6f0 !important;
+}
+
+html.dark .el-table .el-table-fixed-column--left,
+html.dark .el-table .el-table-fixed-column--right {
+    background-color: #141218 !important;
+}
+
+html.dark .el-table--striped .el-table__body tr.el-table__row--striped td.el-table-fixed-column--left,
+html.dark .el-table--striped .el-table__body tr.el-table__row--striped td.el-table-fixed-column--right {
+    background-color: #1d1b20 !important;
+}
+
+html.dark .el-table thead th.el-table-fixed-column--left,
+html.dark .el-table thead th.el-table-fixed-column--right {
+    background-color: #211f26 !important;
+}
+
+html.dark .el-table__body tr.hover-row > td.el-table-fixed-column--left,
+html.dark .el-table__body tr.hover-row > td.el-table-fixed-column--right,
+html.dark .el-table__body tr:hover > td.el-table-fixed-column--left,
+html.dark .el-table__body tr:hover > td.el-table-fixed-column--right {
+    background-color: #2b2930 !important;
+}

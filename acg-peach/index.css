@@ -1,0 +1,547 @@
+/**
+ * 二次元 · 蜜桃樱 · Peach
+ * 壁纸：LoliAPI 随机二次元图，横屏/竖屏自动切换
+ * 风格：奶白粉橘轻蒙版 + 圆润玻璃卡片，白天用的甜系款
+ * 强制浅色：蒙版是偏白的，深色模式下也保持这套观感
+ */
+html:root, html.dark:root {
+    --ani-bg-blur: 2px;
+    --ani-bg-scale: 1.05;
+    --ani-bg-bright: 1.05;
+    --ani-panel-blur: 16px;
+    --ani-peach: rgba(255, 138, 168, .35);
+}
+
+body {
+    background-color: #FFF4F6;
+    color: var(--el-text-color-primary);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -50;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    filter: blur(var(--ani-bg-blur)) brightness(var(--ani-bg-bright)) saturate(1.15);
+    transform: scale(var(--ani-bg-scale));
+}
+
+@media (orientation: landscape) {
+    body::before {
+        background-image: url("https://www.loliapi.com/acg/pc/");
+    }
+}
+
+@media (orientation: portrait) {
+    body::before {
+        background-image: url("https://www.loliapi.com/acg/pe/");
+    }
+}
+
+/* 奶油蒙版：整体提亮压成粉调 */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -49;
+    pointer-events: none;
+    background:
+        radial-gradient(100% 80% at 20% 0%, rgba(255, 214, 226, .55), transparent 70%),
+        radial-gradient(90% 70% at 90% 10%, rgba(255, 226, 200, .45), transparent 65%),
+        linear-gradient(180deg, rgba(255, 250, 251, .68), rgba(255, 244, 246, .84));
+}
+
+html:root, html.dark:root {
+    --el-color-primary: #F2698F !important;
+    --el-color-primary-light-3: #F692AE;
+    --el-color-primary-light-5: #F9B2C6;
+    --el-color-primary-light-7: #FCD1DD;
+    --el-color-primary-light-8: #FDE0E8;
+    --el-color-primary-light-9: #FEF0F3;
+    --el-color-primary-dark-2: #D8557A;
+
+    --el-color-success: #57B98F;
+    --el-color-success-light-9: #EDF8F3;
+    --el-color-warning: #E09B4B;
+    --el-color-warning-light-9: #FCF4E9;
+    --el-color-danger: #E45C6E;
+    --el-color-danger-light-9: #FDEFF1;
+    --el-color-error: #E45C6E;
+    --el-color-info: #9C8189;
+    --el-color-info-light-9: #F7F2F3;
+
+    --el-bg-color: rgba(255, 255, 255, .7);
+    --el-bg-color-page: #FFF4F6;
+    --el-bg-color-overlay: rgba(255, 253, 253, .88);
+    --el-card-bg-color: rgba(255, 255, 255, .62);
+    --el-dialog-bg-color: rgba(255, 253, 253, .88);
+    --el-mask-color: rgba(255, 240, 244, .5);
+
+    --el-text-color-primary: #46292F;
+    --el-text-color-regular: #6B4B52;
+    --el-text-color-secondary: #93737B;
+    --el-text-color-placeholder: #B9989F;
+    --el-text-color-disabled: #D2B9BE;
+
+    --el-border-color-dark: rgba(255, 255, 255, .95);
+    --el-border-color-darker: #FFFFFF;
+    --el-border-color: rgba(255, 255, 255, .78);
+    --el-border-color-light: rgba(255, 255, 255, .62);
+    --el-border-color-lighter: rgba(255, 255, 255, .5);
+    --el-border-color-extra-light: rgba(255, 255, 255, .4);
+
+    --el-fill-color-dark: rgba(255, 255, 255, .75);
+    --el-fill-color: rgba(255, 255, 255, .6);
+    --el-fill-color-light: rgba(255, 255, 255, .5);
+    --el-fill-color-lighter: rgba(255, 255, 255, .4);
+    --el-fill-color-extra-light: rgba(255, 255, 255, .3);
+    --el-fill-color-blank: rgba(255, 255, 255, .6);
+
+    --el-border-radius-small: 12px;
+    --el-border-radius-base: 18px;
+}
+
+/* 面板：圆润玻璃 + 粉色柔光 */
+html .el-card,
+html .el-card.is-never-shadow,
+html .el-overlay-dialog .el-dialog,
+html .el-popper,
+html .el-select__popper,
+html .el-dropdown__popper {
+    backdrop-filter: blur(var(--ani-panel-blur)) saturate(160%);
+    -webkit-backdrop-filter: blur(var(--ani-panel-blur)) saturate(160%);
+    border: 1px solid var(--el-border-color);
+    border-radius: 20px;
+    box-shadow: 0 12px 30px -20px var(--ani-peach);
+}
+
+html .el-card {
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+html .el-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 38px -22px var(--ani-peach);
+}
+
+html .el-button {
+    border-radius: 999px;
+}
+
+html .el-tag {
+    border-radius: 999px;
+    padding: 0 10px;
+    background-color: rgba(255, 255, 255, .55);
+}
+
+html .el-input__wrapper,
+html .el-select__wrapper {
+    background-color: var(--el-fill-color-light);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+html .el-table {
+    --el-table-bg-color: transparent;
+    --el-table-tr-bg-color: transparent;
+    --el-table-header-bg-color: rgba(255, 255, 255, .45);
+}
+
+/* fixed 列（管理表钉住的「选择框」+「标题」，备用订阅、下载预览各钉一列）是
+   position: sticky —— 横滚时别的单元格要从它底下穿过去，所以这几格不能透明，
+   否则后面的标题和 URL 直接叠在标题列上糊成一团。
+   上面那几个 --el-table-*-bg-color 设成 transparent 是为了让壁纸透上来，
+   而 EP 给 fixed 列写的正是 `background: inherit`，于是一起透明了。
+   权重要压过 EP 那条 0-2-2，所以带上 .el-table 这一层（0-3-1）。
+
+   这几款的面板色本身是半透明的（.55~.9），直接拿来当底挡不住 —— 实测 glass 的
+   .62 叠两层也才 .86，滚过去的标题还是透得出来。所以底下垫一层各主题自己的
+   --el-bg-color-page（页面底色，是不透明的），再把面板色当渐变盖上去：
+   整格实心，颜色仍是这款主题的调子，周围的弹窗照旧是玻璃的。
+   !important 是必须的：EP 的斑马纹那条是 (0,4,2)，比这里的 (0,3,1) 高，
+   不压住的话奇数行的钉住格又会被刷回半透明的 --el-fill-color-lighter。
+   代价是这两列不再跟着斑马纹和悬停变色 —— 冻结列做成一整条纯色在表格 UI 里很常见，
+   要找回条纹和悬停就得再补两条更高权重的规则，为这点观感不值当。 */
+html .el-table .el-table-fixed-column--left.el-table__cell,
+html .el-table .el-table-fixed-column--right.el-table__cell {
+    background-color: var(--el-bg-color-page) !important;
+    background-image: linear-gradient(var(--el-dialog-bg-color), var(--el-dialog-bg-color)) !important;
+}
+
+
+.app-nav {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.cover-image {
+    border-radius: 14px !important;
+    box-shadow: 0 10px 22px -14px rgba(160, 90, 110, .6) !important;
+}
+
+.cover-score {
+    background-color: var(--el-color-primary) !important;
+}
+
+#login-page #form {
+    padding: 30px 26px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, .7);
+    backdrop-filter: blur(var(--ani-panel-blur)) saturate(160%);
+    -webkit-backdrop-filter: blur(var(--ani-panel-blur)) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, .85);
+    box-shadow: 0 20px 46px -26px var(--ani-peach);
+}
+
+#login-page .title-h2 {
+    color: var(--el-color-primary);
+    letter-spacing: .12em;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--el-color-primary-light-5);
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* ================= 风格强化：字体（圆体）================= */
+html * {
+    font-family: "Yuanti SC", "YouYuan", "幼圆", "Quicksand", "Nunito",
+    "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+
+html .el-dialog__title,
+html .el-collapse-item__header,
+html .title-h2,
+html .list-week-title {
+    font-weight: 700;
+    letter-spacing: .05em;
+}
+
+html .el-input__inner,
+html .el-textarea__inner {
+    font-family: inherit;
+}
+
+/* ================= 风格强化：按钮（大圆角方块 + 内高光）================= */
+/* 刻意不做药丸，和「樱花物语」区分开 */
+html .el-button,
+html .el-button.is-text,
+html .el-button.is-text.is-has-bg {
+    --el-button-bg-color: rgba(255, 255, 255, .62);
+    --el-button-border-color: rgba(255, 255, 255, .9);
+    --el-button-text-color: #6B4B52;
+    --el-button-hover-bg-color: rgba(255, 255, 255, .85);
+    --el-button-hover-border-color: var(--el-color-primary);
+    --el-button-hover-text-color: var(--el-color-primary-dark-2);
+
+    background-color: var(--el-button-bg-color);
+    border: 1px solid var(--el-button-border-color);
+    color: var(--el-button-text-color);
+    border-radius: 14px;
+    padding-left: 16px;
+    padding-right: 16px;
+    font-weight: 600;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 4px 12px -8px var(--ani-peach);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: transform .2s cubic-bezier(.34, 1.56, .64, 1),
+    box-shadow .2s ease, background-color .18s ease, color .18s ease;
+}
+
+html .el-button:hover,
+html .el-button.is-text:hover,
+html .el-button.is-text.is-has-bg:hover {
+    background-color: var(--el-button-hover-bg-color);
+    border-color: var(--el-button-hover-border-color);
+    color: var(--el-button-hover-text-color);
+    transform: translateY(-2px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 10px 20px -10px var(--ani-peach);
+}
+
+html .el-button:active {
+    transform: translateY(0) scale(.95);
+}
+
+/* 主/危险按钮：蜜桃渐变 + 白字 */
+html .el-button--primary,
+html .el-button--primary.is-text:not(.is-disabled).is-has-bg {
+    background: linear-gradient(135deg, #FF9EB4 0%, #F2698F 55%, #E8607F 100%);
+    border-color: transparent;
+    color: #FFFFFF;
+    box-shadow: 0 8px 18px -9px var(--el-color-primary);
+}
+
+html .el-button--primary:hover,
+html .el-button--primary.is-text:not(.is-disabled).is-has-bg:hover {
+    background: linear-gradient(135deg, #FF9EB4 0%, #F2698F 55%, #E8607F 100%);
+    color: #FFFFFF;
+    filter: brightness(1.06);
+}
+
+html .el-button--danger,
+html .el-button--danger.is-text:not(.is-disabled).is-has-bg {
+    background: linear-gradient(135deg, #F08292 0%, #E45C6E 100%);
+    border-color: transparent;
+    color: #FFFFFF;
+}
+
+html .el-button--danger:hover,
+html .el-button--danger.is-text:not(.is-disabled).is-has-bg:hover {
+    background: linear-gradient(135deg, #F08292 0%, #E45C6E 100%);
+    color: #FFFFFF;
+    filter: brightness(1.06);
+}
+
+html .el-button.is-circle {
+    border-radius: 50%;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* 卡片右侧的图标按钮：保持紧凑，否则会把字幕组标签挤到按钮底下 */
+html .cover-actions .el-button {
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+/* ================= 气泡确认（el-popconfirm） =================
+ * 气泡固定 160px。按钮按 12px 字号 + 8px padding + 28px 高度 + 12px 圆角收小到单颗 ~62px，
+ * 两颗 + 8px 间距 = 132px，装进 160−24px 内边距 = 136px 可用区。
+ * 保持蜜桃的大圆角柔和调性。底色用 --el-dialog-bg-color 足够实。 */
+html .el-popover.el-popper:has(.el-popconfirm) {
+    padding: 12px;
+    border-radius: 18px;
+    background-color: var(--el-dialog-bg-color) !important;
+    border: 1px solid var(--el-border-color);
+    box-shadow: 0 12px 30px -20px var(--ani-peach);
+    backdrop-filter: blur(var(--ani-panel-blur)) saturate(160%);
+    -webkit-backdrop-filter: blur(var(--ani-panel-blur)) saturate(160%);
+}
+
+html .el-popconfirm__main {
+    color: var(--el-text-color-primary);
+    line-height: 20px;
+    align-items: flex-start;
+}
+
+html .el-popconfirm__icon {
+    margin-right: 8px;
+    flex: none;
+}
+
+html .el-popconfirm .action,
+html .el-popconfirm__action {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+html .el-popconfirm .action > div {
+    display: contents;
+}
+
+/* 气泡按钮：收小大圆角方块。保持圆角和内高光风格，适配气泡容量。 */
+html .el-popconfirm .el-button {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    height: 28px;
+    font-size: 12px;
+    border-radius: 12px !important;
+}
+
+/* 菱形接气泡底色。浅粉半透明，菱形也走同一颜色。 */
+html .el-popper {
+    --ani-popper-bg: var(--el-card-bg-color);
+}
+
+html .el-popover.el-popper:has(.el-popconfirm) {
+    --ani-popper-bg: var(--el-dialog-bg-color);
+}
+
+html .el-popper__arrow::before {
+    background-color: var(--ani-popper-bg) !important;
+    border: none !important;
+}
+
+/* ================= 二次确认框（el-message-box） =================
+ * 删整个文件夹、移动文件走的是 ElMessageBox.confirm。message-box 是另一套类名，
+ * 这里补上 peach 的圆润玻璃 + 粉色柔光风格，和弹窗家族保持视觉统一。 */
+html .el-message-box {
+    --el-messagebox-border-radius: 18px;
+    background-color: var(--el-dialog-bg-color);
+    border: 1px solid var(--el-border-color);
+    box-shadow: 0 12px 30px -20px var(--ani-peach);
+    backdrop-filter: blur(var(--ani-panel-blur)) saturate(160%);
+    -webkit-backdrop-filter: blur(var(--ani-panel-blur)) saturate(160%);
+    padding: 20px;
+    max-width: min(420px, calc(100vw - 24px));
+}
+
+html .el-message-box__header {
+    padding: 0 0 12px;
+    margin-bottom: 8px;
+}
+
+html .el-message-box__title {
+    color: var(--el-text-color-primary);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: .05em;
+}
+
+html .el-message-box__content {
+    color: var(--el-text-color-regular);
+    padding: 0;
+}
+
+html .el-message-box__container {
+    align-items: flex-start;
+}
+
+html .el-message-box__btns {
+    padding-top: 16px;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+html .el-message-box__headerbtn {
+    top: 14px;
+    right: 14px;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, .62);
+    border: 1px solid rgba(255, 255, 255, .9);
+    color: #6B4B52;
+    transition: transform .2s cubic-bezier(.34, 1.56, .64, 1),
+    box-shadow .2s ease, background-color .18s ease, color .18s ease;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 4px 12px -8px var(--ani-peach);
+}
+
+html .el-message-box__headerbtn:hover {
+    background-color: rgba(255, 255, 255, .85);
+    border-color: var(--el-color-primary);
+    color: var(--el-color-primary-dark-2);
+    transform: translateY(-2px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 10px 20px -10px var(--ani-peach);
+}
+
+/* ==================== 新版 WebUI 适配 ==================== */
+html {
+    --app-bg-color: transparent !important;
+    --app-surface: var(--el-bg-color) !important;
+    --app-surface-strong: var(--el-bg-color-overlay) !important;
+    --app-surface-hover: var(--el-fill-color-light) !important;
+    --app-nav-surface: var(--el-bg-color) !important;
+    --app-border: var(--el-border-color) !important;
+    --app-border-hover: var(--el-border-color-dark, var(--el-color-primary)) !important;
+    --app-shadow: var(--el-box-shadow-light, none) !important;
+}
+
+.app-shell,
+.app-main,
+.app-page-layout,
+.app-page-content {
+    background: transparent !important;
+}
+
+.app-nav {
+    background-color: var(--app-nav-surface) !important;
+    border-right-color: var(--app-border) !important;
+    backdrop-filter: blur(var(--ani-panel-blur, var(--ani-rss-backdrop-blur, 14px)));
+    -webkit-backdrop-filter: blur(var(--ani-panel-blur, var(--ani-rss-backdrop-blur, 14px)));
+}
+
+.app-brand {
+    color: var(--el-text-color-primary) !important;
+    border-bottom-color: var(--app-border) !important;
+}
+
+.app-menu {
+    --el-menu-bg-color: transparent;
+    --el-menu-hover-bg-color: var(--el-fill-color-light);
+    --el-menu-text-color: var(--el-text-color-regular);
+    --el-menu-active-color: var(--el-color-primary);
+}
+
+.app-menu .el-menu-item {
+    border-radius: var(--el-border-radius-base) !important;
+    color: var(--el-text-color-regular) !important;
+}
+
+.app-menu .el-menu-item:not(.is-active):hover,
+.app-menu .el-menu-item:not(.is-active):focus {
+    background-color: var(--el-fill-color-light) !important;
+    color: var(--el-text-color-primary) !important;
+}
+
+.app-menu .el-menu-item.is-active {
+    background-color: var(--el-color-primary-light-9) !important;
+    color: var(--el-color-primary) !important;
+}
+
+.page-header {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.page-header-title {
+    color: var(--el-text-color-primary) !important;
+}
+
+.page-header-subtitle {
+    color: var(--el-text-color-secondary) !important;
+}
+
+.dashboard-section,
+.metric-item,
+.settings-glass-card,
+.settings-section,
+.segmented-tabs > .el-tabs__header .el-tabs__nav-wrap,
+.cover-below-meta {
+    background-color: var(--app-surface) !important;
+    border-color: var(--app-border) !important;
+    border-radius: var(--el-border-radius-base) !important;
+    backdrop-filter: blur(var(--ani-panel-blur, var(--ani-rss-backdrop-blur, 14px)));
+    -webkit-backdrop-filter: blur(var(--ani-panel-blur, var(--ani-rss-backdrop-blur, 14px)));
+}
+
+.config-tabs .el-tabs__content {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.segmented-tabs > .el-tabs__header .el-tabs__item.is-active {
+    background-color: var(--el-color-primary-light-9) !important;
+    color: var(--el-color-primary) !important;
+}
+
+#login-page .login-logo-wrap {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+#login-page .login-title {
+    color: var(--el-text-color-primary);
+}

@@ -1,0 +1,2565 @@
+/**
+ * AutoBangumi · Soft Ink
+ *
+ * 复刻 AutoBangumi WebUI 的设计系统（上游自己管这套叫 Soft Ink）。
+ * 色板 / 圆角 / 阴影 / 缓动全部取自上游 src/style/var.scss 的原值，没有自己调；
+ * 组件尺寸取自各 .vue 的 scoped 样式，Naive UI 那几个（下拉、开关）取自实例上量的计算值。
+ *
+ * 这套语言的三条主线：
+ *   1. 页面是底色，其余一切都是「浮在上面的卡片」—— surface 填充 + 1px 描边 + 极浅投影
+ *   2. 输入类控件是填充式：平时无边框，只有一块 surface-2 底色；边框和描边只在聚焦时出现
+ *   3. 圆角只有 4 / 8 / 12 / 16 四档 —— 控件 4，卡片和弹窗 8，外层容器 12，登录卡 16
+ *
+ * 字体：上游自托管 Inter，主题不能带资源，这里给同一条字栈。
+ *       本机装了 Inter 就是 1:1；没装落到 Segoe UI / 苹方，字形略有出入，排版数值不变。
+ * 明暗跟随切换。
+ *
+ * 注：--el-color-primary 被 ani-rss 用内联样式写在 <html> 上，只有 !important 能盖过
+ */
+
+/* ==================== 字体：Inter Variable ====================
+ * 上游自托管 Inter，字形和 Segoe UI / 苹方差别不小，落回系统字栈就不是那个味道了。
+ * 所以把字体收进本仓库 fonts/（OFL-1.1，许可证同目录），从这里直接引。
+ * 两个 src：GitHub Pages 走不通时自动落到 githack。中文不在 unicode-range 里，
+ * 照旧交给 Noto Sans SC / 微软雅黑，不会因为这条 @font-face 变样。
+ */
+@font-face {
+    font-family: 'Inter Variable';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("./assets/inter-latin-wght-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'Inter Variable';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("./assets/inter-latin-ext-wght-normal.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ==================== 浅色（Soft Ink light） ==================== */
+html:root:not(.dark) {
+    --ab-primary: #6C4AB6;
+    --ab-primary-hover: #563A92;
+    --ab-primary-light: #E8DEF8;
+    --ab-primary-alpha: rgba(108, 74, 182, .2);
+    --ab-accent: #F97316;
+    --ab-success: #22C55E;
+    --ab-danger: #EF4444;
+    --ab-warning: #F59E0B;
+
+    --ab-bg: #FAFAFA;
+    --ab-surface: #FFFFFF;
+    --ab-surface-hover: #F5F5F5;
+    --ab-surface-2: #F1F4F8;
+
+    --ab-text: #1E293B;
+    --ab-text-secondary: #64748B;
+    --ab-text-muted: #94A3B8;
+
+    --ab-border: #E2E8F0;
+    --ab-border-hover: #CBD5E1;
+
+    --ab-shadow-sm: 0 1px 2px rgba(0, 0, 0, .05);
+    --ab-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, .1), 0 2px 4px -2px rgba(0, 0, 0, .1);
+    --ab-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, .1), 0 4px 6px -4px rgba(0, 0, 0, .1);
+
+    --ab-overlay: rgba(0, 0, 0, .5);
+    --ab-overlay-light: rgba(0, 0, 0, .3);
+
+    /* 开关未开启时的轨道色：naive-ui 深浅两套不同，这里各写一份 */
+    --ab-rail-off: rgba(0, 0, 0, .14);
+    /* 登录卡的内高光 */
+    --ab-card-inset: rgba(255, 255, 255, .05);
+
+    /* 顶栏品牌图标。上游那张 logo 是站点资产，主题不能带文件，
+       这里用 ani-rss 自己的 RSS 弧线画一枚同尺寸的，颜色跟主色走 */
+    --ab-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Ccircle cx='6' cy='18' r='2.2' fill='%236C4AB6'/%3E%3Cpath d='M4 11.5a8.5 8.5 0 0 1 8.5 8.5' stroke='%236C4AB6' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M4 5a15 15 0 0 1 15 15' stroke='%236C4AB6' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+
+    /* ---- Element Plus 映射 ---- */
+    --el-color-primary: #6C4AB6 !important;
+    --el-color-primary-light-3: #9880CC;
+    --el-color-primary-light-5: #B6A4DA;
+    --el-color-primary-light-7: #D2C9E9;
+    --el-color-primary-light-8: #E1DBF0;
+    --el-color-primary-light-9: #E8DEF8;
+    --el-color-primary-dark-2: #563A92;
+
+    --el-color-success: #22C55E;
+    --el-color-success-light-9: #E8F9EF;
+    --el-color-warning: #F59E0B;
+    --el-color-warning-light-9: #FEF9ED;
+    --el-color-danger: #EF4444;
+    --el-color-danger-light-9: #FDECEC;
+    --el-color-error: #EF4444;
+    --el-color-error-light-9: #FDECEC;
+    --el-color-info: #64748B;
+    --el-color-info-light-9: #F1F4F8;
+
+    --el-bg-color: #FFFFFF;
+    --el-bg-color-page: #FAFAFA;
+    --el-bg-color-overlay: #FFFFFF;
+    --el-card-bg-color: #FFFFFF;
+    --el-dialog-bg-color: #FFFFFF;
+    --el-mask-color: rgba(0, 0, 0, .5);
+
+    --el-text-color-primary: #1E293B;
+    --el-text-color-regular: #1E293B;
+    --el-text-color-secondary: #64748B;
+    --el-text-color-placeholder: #94A3B8;
+    --el-text-color-disabled: #94A3B8;
+
+    --el-border-color: #E2E8F0;
+    --el-border-color-light: #E2E8F0;
+    --el-border-color-lighter: #E2E8F0;
+    --el-border-color-extra-light: #F1F4F8;
+    --el-border-color-dark: #CBD5E1;
+    --el-border-color-darker: #CBD5E1;
+
+    --el-fill-color: #F1F4F8;
+    --el-fill-color-light: #F5F5F5;
+    --el-fill-color-lighter: #FAFAFA;
+    --el-fill-color-extra-light: #FAFAFA;
+    --el-fill-color-dark: #E2E8F0;
+    --el-fill-color-darker: #CBD5E1;
+    --el-fill-color-blank: #FFFFFF;
+}
+
+/* ==================== 深色（Soft Ink dark） ==================== */
+html.dark:root {
+    --ab-primary: #8B6CC7;
+    --ab-primary-hover: #A78BDB;
+    --ab-primary-light: #2D2250;
+    --ab-primary-alpha: rgba(139, 108, 199, .28);
+    --ab-accent: #FB923C;
+    --ab-success: #4ADE80;
+    --ab-danger: #F87171;
+    --ab-warning: #FBBF24;
+
+    --ab-bg: #0F172A;
+    --ab-surface: #1E293B;
+    --ab-surface-hover: #334155;
+    --ab-surface-2: #26334A;
+
+    --ab-text: #F1F5F9;
+    --ab-text-secondary: #94A3B8;
+    --ab-text-muted: #64748B;
+
+    --ab-border: #334155;
+    --ab-border-hover: #475569;
+
+    --ab-shadow-sm: 0 1px 2px rgba(0, 0, 0, .2);
+    --ab-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, .3), 0 2px 4px -2px rgba(0, 0, 0, .2);
+    --ab-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, .4), 0 4px 6px -4px rgba(0, 0, 0, .3);
+
+    --ab-overlay: rgba(0, 0, 0, .7);
+    --ab-overlay-light: rgba(0, 0, 0, .5);
+
+    --ab-rail-off: rgba(255, 255, 255, .2);
+    --ab-card-inset: rgba(255, 255, 255, .05);
+
+    --ab-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Ccircle cx='6' cy='18' r='2.2' fill='%238B6CC7'/%3E%3Cpath d='M4 11.5a8.5 8.5 0 0 1 8.5 8.5' stroke='%238B6CC7' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M4 5a15 15 0 0 1 15 15' stroke='%238B6CC7' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+
+    /* ---- Element Plus 映射 ---- */
+    --el-color-primary: #8B6CC7 !important;
+    --el-color-primary-light-3: #675291;
+    --el-color-primary-light-5: #4F406E;
+    --el-color-primary-light-7: #382E4A;
+    --el-color-primary-light-8: #2C2638;
+    --el-color-primary-light-9: #2D2250;
+    --el-color-primary-dark-2: #A78BDB;
+
+    --el-color-success: #4ADE80;
+    --el-color-success-light-9: #17301F;
+    --el-color-warning: #FBBF24;
+    --el-color-warning-light-9: #322414;
+    --el-color-danger: #F87171;
+    --el-color-danger-light-9: #341C1C;
+    --el-color-error: #F87171;
+    --el-color-error-light-9: #341C1C;
+    --el-color-info: #94A3B8;
+    --el-color-info-light-9: #26334A;
+
+    --el-bg-color: #1E293B;
+    --el-bg-color-page: #0F172A;
+    --el-bg-color-overlay: #1E293B;
+    --el-card-bg-color: #1E293B;
+    --el-dialog-bg-color: #1E293B;
+    --el-mask-color: rgba(0, 0, 0, .7);
+
+    --el-text-color-primary: #F1F5F9;
+    --el-text-color-regular: #F1F5F9;
+    --el-text-color-secondary: #94A3B8;
+    --el-text-color-placeholder: #64748B;
+    --el-text-color-disabled: #64748B;
+
+    --el-border-color: #334155;
+    --el-border-color-light: #334155;
+    --el-border-color-lighter: #334155;
+    --el-border-color-extra-light: #26334A;
+    --el-border-color-dark: #475569;
+    --el-border-color-darker: #475569;
+
+    --el-fill-color: #26334A;
+    --el-fill-color-light: #334155;
+    --el-fill-color-lighter: #1E293B;
+    --el-fill-color-extra-light: #1E293B;
+    --el-fill-color-dark: #334155;
+    --el-fill-color-darker: #475569;
+    --el-fill-color-blank: #1E293B;
+}
+
+/* ==================== 共用：圆角 / 阴影 / 缓动 / 字体 ==================== */
+html:root, html.dark:root {
+    /* Soft Ink 的形状档位：4 控件 / 8 卡片弹窗 / 12 外层容器 / 16 登录卡 */
+    --ab-r-sm: 4px;
+    --ab-r-md: 8px;
+    --ab-r-lg: 12px;
+    --ab-r-xl: 16px;
+
+    --ab-t-fast: 150ms ease-out;
+    --ab-t-normal: 200ms ease-out;
+    --ab-t-slow: 300ms ease-out;
+
+    /* 'Inter Variable' 是本文件 @font-face 引进来的；'Inter' 让本机装过的优先命中 */
+    --ab-font: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont,
+    'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', system-ui, sans-serif;
+    --ab-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* Element Plus 的圆角只有三档可给，对上 Soft Ink 的 4 / 8 */
+    --el-border-radius-small: 4px;
+    --el-border-radius-base: 8px;
+    --el-border-radius-round: 9999px;
+
+    --el-box-shadow: var(--ab-shadow-lg);
+    --el-box-shadow-light: var(--ab-shadow-sm);
+    --el-box-shadow-lighter: var(--ab-shadow-sm);
+    --el-box-shadow-dark: var(--ab-shadow-lg);
+
+    /* ⚠ 不要改 --el-transition-duration。
+       Element 的弹窗进出动画写作 animation: modal-fade-out var(--el-transition-duration)，
+       而调用方（ani-rss 的 Vue Transition、预览页的 closeDialog）都按 Element 默认的
+       300ms 去安排「动画跑完再隐藏」。把它调短，动画会先结束、元素没有 fill-mode
+       就弹回 opacity:1，剩下那段时间弹窗又整个显出来一次才消失 —— 看着就像闪退。
+       本主题自己的过渡一律走 --ab-t-*，不动 Element 这条全局时长。 */
+
+    /* 兜底：万一别处又把时长改短，也不许弹窗在动画结束后弹回来 */
+    /* （规则本身在下面「弹窗」一节） */
+
+    /* 上游按钮 md 档 34px、sm 档 28px；ani-rss 的按钮走默认档 */
+    --el-component-size: 34px;
+    --el-component-size-small: 28px;
+    --el-component-size-large: 40px;
+}
+
+html * {
+    font-family: var(--ab-font);
+}
+
+/* Soft Ink 的规矩：凡是「数据」都走等宽 + 表格数字 —— 集数、评分、时间戳、订阅源 */
+html .cover-score,
+html .cover-subgroup,
+html .cover-below-meta .el-tag--info,
+html .el-progress__text,
+html .el-input-number .el-input__inner,
+html .el-descriptions__content,
+html .logs-page,
+html code, html kbd, html pre, html samp {
+    font-family: var(--ab-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ==================== 页面底 ==================== */
+body {
+    background-color: var(--ab-bg);
+    color: var(--ab-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color var(--ab-t-normal), color var(--ab-t-normal);
+}
+
+/* ⚠ 这一层（不装 JS 时）刻意不碰 ani-rss 的任何布局。
+   早先这里写过 #app 的 max-width、.app-nav 的顶栏化、把列表网格摊平之类的规则，
+   全是在赌 ani-rss 的内部结构 —— 换个版本或换个「页面设置」就散架。
+   界面级的还原交给配套的 js/autobangumi.js：它按上游源码把 AutoBangumi 的
+   界面整个建出来，不改 ani-rss 一个节点。这里只负责配色和控件。 */
+
+
+/* ==================== 按钮：上游 .ab-btn ==================== */
+/* 4px 圆角、34px 高、无描边、字重 500。ani-rss 主力按钮是 is-text.is-has-bg 这一形态 */
+html .el-button,
+html .el-button.is-text,
+html .el-button.is-text.is-has-bg {
+    height: 34px;
+    padding: 0 14px;
+    gap: 7px;
+    background-color: var(--ab-surface-2);
+    border: 1px solid transparent;
+    border-radius: var(--ab-r-sm);
+    color: var(--ab-text);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0;
+    box-shadow: none;
+    transition: background-color var(--ab-t-fast),
+    border-color var(--ab-t-fast), color var(--ab-t-fast);
+}
+
+html .el-button:hover,
+html .el-button.is-text:hover,
+html .el-button.is-text.is-has-bg:hover {
+    background-color: var(--ab-surface-hover);
+    border-color: transparent;
+    color: var(--ab-text);
+}
+
+html .el-button:focus-visible {
+    outline: 2px solid var(--ab-primary);
+    outline-offset: 2px;
+}
+
+html .el-button.is-disabled,
+html .el-button.is-disabled:hover {
+    opacity: .45;
+    background-color: var(--ab-surface-2);
+    color: var(--ab-text);
+}
+
+html .el-button--small,
+html .el-button--small.is-text.is-has-bg {
+    height: 28px;
+    padding: 0 10px;
+    font-size: 13px;
+}
+
+html .el-button--large,
+html .el-button--large.is-text.is-has-bg {
+    height: 40px;
+    padding: 0 18px;
+    font-size: 14px;
+}
+
+/* 主色：唯一的实心按钮 */
+html .el-button--primary,
+html .el-button--primary.is-text:not(.is-disabled).is-has-bg,
+html .el-button--success,
+html .el-button--success.is-text:not(.is-disabled).is-has-bg {
+    background-color: var(--ab-primary);
+    border-color: transparent;
+    color: #FFFFFF;
+}
+
+html .el-button--primary:hover,
+html .el-button--primary.is-text:not(.is-disabled).is-has-bg:hover,
+html .el-button--success:hover,
+html .el-button--success.is-text:not(.is-disabled).is-has-bg:hover {
+    background-color: var(--ab-primary-hover);
+    border-color: transparent;
+    color: #FFFFFF;
+}
+
+/* 危险：平时只是灰底红字，hover 才整块转红 —— 上游 .ab-btn--danger 就是这么写的 */
+html .el-button--danger,
+html .el-button--danger.is-text:not(.is-disabled).is-has-bg {
+    background-color: var(--ab-surface-2);
+    border-color: transparent;
+    color: var(--ab-danger);
+}
+
+html .el-button--danger:hover,
+html .el-button--danger.is-text:not(.is-disabled).is-has-bg:hover {
+    background-color: var(--ab-danger);
+    border-color: transparent;
+    color: #FFFFFF;
+}
+
+html .el-button--danger:focus-visible {
+    outline-color: var(--ab-danger);
+}
+
+html .el-button--warning,
+html .el-button--warning.is-text:not(.is-disabled).is-has-bg {
+    background-color: var(--ab-surface-2);
+    border-color: transparent;
+    color: var(--ab-warning);
+}
+
+html .el-button--warning:hover,
+html .el-button--warning.is-text:not(.is-disabled).is-has-bg:hover {
+    background-color: var(--ab-warning);
+    border-color: transparent;
+    color: #FFFFFF;
+}
+
+html .el-button--info,
+html .el-button--info.is-text:not(.is-disabled).is-has-bg {
+    background-color: transparent;
+    border-color: transparent;
+    color: var(--ab-text);
+}
+
+html .el-button--info:hover,
+html .el-button--info.is-text:not(.is-disabled).is-has-bg:hover {
+    background-color: var(--ab-surface-2);
+    color: var(--ab-text);
+}
+
+/* 图标按钮：上游 .ab-icon-btn —— 32×32，平时全透明，hover 才出 surface-2 */
+html .el-button.is-circle {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 9999px;
+    background-color: transparent;
+    color: var(--ab-text-secondary);
+}
+
+html .el-button.is-circle:hover {
+    background-color: var(--ab-surface-2);
+    color: var(--ab-text);
+}
+
+html .el-button + .el-button {
+    margin-left: 8px;
+}
+
+/* ==================== 输入类控件：填充式，聚焦才有边 ==================== */
+html .el-input__wrapper,
+html .el-select__wrapper,
+html .el-textarea__inner,
+html .el-input-tag {
+    min-height: 34px;
+    background-color: var(--ab-surface-2);
+    border: none;
+    border-radius: var(--ab-r-sm);
+    box-shadow: 0 0 0 1px transparent inset;
+    transition: background-color var(--ab-t-fast), box-shadow var(--ab-t-fast);
+}
+
+html .el-input__wrapper:hover,
+html .el-select__wrapper:hover,
+html .el-textarea__inner:hover,
+html .el-input-tag:hover {
+    background-color: var(--ab-surface-2);
+    box-shadow: 0 0 0 1px transparent inset;
+}
+
+/* 聚焦：1px 主色边 + 2px 同色半透明描边。整套系统就这一个聚焦手势 */
+html .el-input__wrapper.is-focus,
+html .el-select__wrapper.is-focused,
+html .el-select__wrapper.is-hovering.is-focused,
+html .el-textarea__inner:focus,
+html .el-input-tag.is-focused {
+    background-color: var(--ab-surface);
+    box-shadow: 0 0 0 1px var(--ab-primary) inset,
+    0 0 0 2px var(--ab-primary-alpha);
+}
+
+html .el-input__inner,
+html .el-textarea__inner,
+html .el-select__placeholder {
+    font-size: 13px;
+    color: var(--ab-text);
+}
+
+html .el-input__inner::placeholder,
+html .el-textarea__inner::placeholder {
+    color: var(--ab-text-secondary);
+    opacity: .85;
+}
+
+html .el-select__placeholder.is-transparent {
+    color: var(--ab-text-secondary);
+    opacity: .85;
+}
+
+html .el-input__prefix,
+html .el-input__suffix,
+html .el-select__suffix {
+    color: var(--ab-text-muted);
+}
+
+html .el-textarea__inner {
+    padding: 8px 11px;
+    line-height: 1.6;
+}
+
+html .el-input.is-disabled .el-input__wrapper,
+html .el-select.is-disabled .el-select__wrapper {
+    opacity: .55;
+    background-color: var(--ab-surface-2);
+    box-shadow: none;
+}
+
+/* 数字输入的加减：上游没有这个控件，按同一套填充语言配 */
+html .el-input-number__decrease,
+html .el-input-number__increase {
+    background-color: var(--ab-surface-2);
+    border-color: transparent;
+    color: var(--ab-text-secondary);
+    border-radius: var(--ab-r-sm);
+}
+
+html .el-input-number__decrease:hover,
+html .el-input-number__increase:hover {
+    background-color: var(--ab-surface-hover);
+    color: var(--ab-primary);
+}
+
+/* ==================== 卡片：上游 .container-card ==================== */
+html .el-card,
+html .el-card.is-never-shadow {
+    background-color: var(--ab-surface);
+    border: 1px solid var(--ab-border);
+    border-radius: var(--ab-r-md);
+    box-shadow: none;
+    overflow: hidden;
+    transition: border-color var(--ab-t-normal),
+    background-color var(--ab-t-normal), box-shadow var(--ab-t-fast);
+}
+
+/* 上游只有海报会「浮起来」，卡片本身 hover 只是描边转深 */
+html .el-card:hover {
+    border-color: var(--ab-border-hover);
+    box-shadow: var(--ab-shadow-sm);
+}
+
+html .el-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 34px;
+    padding: 0 14px;
+    background: transparent;
+    border-bottom: 1px solid var(--ab-border);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ab-text);
+}
+
+html .el-card__body {
+    padding: 12px 14px;
+    background: var(--ab-surface);
+    font-size: 14px;
+    color: var(--ab-text);
+}
+
+html .el-card__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 10px 14px;
+    border-top: 1px solid var(--ab-border);
+    background: var(--ab-surface);
+}
+
+/* ==================== 标签：上游 .ab-tag ==================== */
+/* 透明底 + 1px 描边 + 一枚 7×7 语义色方块。这是 Soft Ink 最好认的一件东西 */
+html .el-tag,
+html .el-tag--light,
+html .el-tag--plain {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: auto;
+    min-height: 20px;
+    padding: 2px 8px;
+    background-color: transparent;
+    border: 1px solid var(--ab-border);
+    border-radius: var(--ab-r-sm);
+    color: var(--ab-text);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+    transition: border-color var(--ab-t-fast), color var(--ab-t-fast);
+}
+
+html .el-tag::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    flex-shrink: 0;
+    background: var(--ab-text-muted);
+}
+
+html .el-tag--primary::before {
+    background: var(--ab-primary);
+}
+
+html .el-tag--success::before {
+    background: var(--ab-success);
+}
+
+html .el-tag--warning::before {
+    background: var(--ab-warning);
+}
+
+html .el-tag--danger::before,
+html .el-tag--error::before {
+    background: var(--ab-danger);
+}
+
+html .el-tag--info {
+    color: var(--ab-text-secondary);
+}
+
+html .el-tag--info::before {
+    background: var(--ab-text-muted);
+}
+
+html .el-tag__content {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: 1.4;
+}
+
+html .el-tag .el-tag__close {
+    color: var(--ab-text-muted);
+    background: transparent;
+    border-radius: 2px;
+    transition: color var(--ab-t-fast);
+}
+
+html .el-tag .el-tag__close:hover {
+    color: var(--ab-text);
+    background: transparent;
+}
+
+/* ==================== 弹窗：上游 .ab-modal ==================== */
+html .el-overlay {
+    background-color: var(--ab-overlay);
+}
+
+/* 关闭动画停在最后一帧，别在结束瞬间弹回 opacity:1。
+   Element 原样式没写 fill-mode，只要动画时长和调用方的隐藏时机对不齐，
+   中间就会整个弹窗再显出来一次。 */
+html .dialog-fade-leave-active,
+html .dialog-fade-leave-active .el-overlay-dialog,
+html .dialog-fade-leave-active .el-overlay,
+html .el-overlay.dialog-fade-leave-active {
+    animation-fill-mode: forwards;
+}
+
+html .el-overlay-dialog .el-dialog {
+    padding: 0;
+    background: var(--ab-surface);
+    border: none;
+    border-radius: var(--ab-r-md);
+    box-shadow: var(--ab-shadow-lg);
+    overflow: hidden;
+}
+
+html .el-dialog__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0;
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--ab-border);
+}
+
+html .el-dialog__title {
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.4;
+    letter-spacing: 0;
+    color: var(--ab-text);
+}
+
+html .el-dialog__headerbtn {
+    top: 0;
+    right: 6px;
+    width: 44px;
+    height: 44px;
+}
+
+html .el-dialog__headerbtn .el-dialog__close {
+    color: var(--ab-text-secondary);
+    transition: color var(--ab-t-fast);
+}
+
+html .el-dialog__headerbtn:hover .el-dialog__close {
+    color: var(--ab-text);
+}
+
+html .el-dialog__body {
+    padding: 16px 18px;
+    font-size: 14px;
+    color: var(--ab-text);
+}
+
+html .el-dialog__footer,
+html .el-dialog__body > .action {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 18px;
+    margin-top: 0;
+    border-top: 1px solid var(--ab-border);
+}
+
+/* 设置弹窗的确定/取消在 body 里，上面这条会给它加一条重复的分割线，收掉左右内边距即可 */
+html .el-dialog__body > .action {
+    padding: 12px 0 0;
+}
+
+/* ==================== 折叠面板：上游 .fold-panel ==================== */
+html .el-collapse {
+    border: none;
+    --el-collapse-header-height: 34px;
+}
+
+html .el-collapse-item {
+    margin-bottom: 12px;
+    border: 1px solid var(--ab-border);
+    border-radius: var(--ab-r-md);
+    overflow: hidden;
+    transition: border-color var(--ab-t-normal);
+}
+
+html .el-collapse-item__header {
+    height: 34px;
+    padding: 0 14px;
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    color: var(--ab-text-secondary);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0;
+    transition: color var(--ab-t-normal), border-color var(--ab-t-normal);
+}
+
+html .el-collapse-item__header:hover {
+    color: var(--ab-text);
+}
+
+html .el-collapse-item__header.is-active {
+    border-bottom-color: var(--ab-border);
+    color: var(--ab-text);
+}
+
+html .el-collapse-item__arrow {
+    color: var(--ab-text-secondary);
+    transition: transform var(--ab-t-normal);
+}
+
+html .el-collapse-item__wrap {
+    background: var(--ab-surface);
+    border-bottom: none;
+}
+
+html .el-collapse-item__content {
+    padding: 12px 14px;
+    background: var(--ab-surface);
+    font-size: 14px;
+    color: var(--ab-text);
+}
+
+/* ==================== 标签页：上游 .ab-segmented ==================== */
+html .el-tabs__header {
+    margin-bottom: 12px;
+}
+
+html .el-tabs__nav-wrap::after {
+    height: 1px;
+    background-color: var(--ab-border);
+}
+
+html .el-tabs__item {
+    height: auto;
+    padding: 6px 2px;
+    margin-right: 16px;
+    color: var(--ab-text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0;
+    transition: color var(--ab-t-fast);
+}
+
+html .el-tabs__item:hover {
+    color: var(--ab-text);
+}
+
+html .el-tabs__item.is-active {
+    color: var(--ab-text);
+    font-weight: 600;
+}
+
+html .el-tabs__active-bar {
+    height: 2px;
+    background-color: var(--ab-primary);
+}
+
+/* 竖排标签页（添加/修改订阅）：上游侧边导航 .sidebar-item 的样子 */
+html .el-tabs--left .el-tabs__nav-wrap::after,
+html .el-tabs--right .el-tabs__nav-wrap::after {
+    width: 1px;
+    height: auto;
+}
+
+html .el-tabs--left .el-tabs__item,
+html .el-tabs--right .el-tabs__item {
+    justify-content: flex-start;
+    height: auto;
+    min-height: 40px;
+    padding: 10px 14px;
+    margin: 0 0 2px;
+    border-radius: var(--ab-r-md);
+    font-size: 14px;
+}
+
+html .el-tabs--left .el-tabs__item:hover,
+html .el-tabs--right .el-tabs__item:hover {
+    color: var(--ab-primary);
+    background: var(--ab-primary-light);
+}
+
+html .el-tabs--left .el-tabs__item.is-active,
+html .el-tabs--right .el-tabs__item.is-active {
+    color: var(--ab-primary);
+    background: var(--ab-primary-light);
+    font-weight: 500;
+}
+
+html .el-tabs--left .el-tabs__active-bar,
+html .el-tabs--right .el-tabs__active-bar {
+    display: none;
+}
+
+/* ==================== 开关：实例上量的 naive-ui 尺寸 ==================== */
+html .el-switch {
+    height: 22px;
+}
+
+html .el-switch__core {
+    width: 40px;
+    min-width: 40px;
+    height: 22px;
+    border: none;
+    border-radius: 11px;
+    background-color: var(--ab-rail-off);
+    transition: background-color var(--ab-t-normal);
+}
+
+html .el-switch__core .el-switch__action {
+    width: 18px;
+    height: 18px;
+    left: 2px;
+    background-color: #FFFFFF;
+    border-radius: 9px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .4);
+    color: transparent;
+    transition: left var(--ab-t-normal);
+}
+
+html .el-switch.is-checked .el-switch__core {
+    background-color: var(--ab-primary);
+}
+
+html .el-switch.is-checked .el-switch__core .el-switch__action {
+    left: calc(100% - 20px);
+}
+
+html .el-switch.is-disabled {
+    opacity: .45;
+}
+
+/* ==================== 勾选 / 单选 ==================== */
+/* ⚠ 勾选框的尺寸只能走变量，不能直接写 width/height，更不能碰 ::after 的定位。
+   Element 的对勾是 `top:50%;left:50%;transform:translate(-45%,-60%)rotate(45deg)`
+   —— 百分比锚点自动居中，方框多大它都跟着走。一旦把 left/top 改成像素，
+   居中逻辑当场失效，勾就歪出去了。改尺寸只需要下面这三个变量。 */
+html:root, html.dark:root {
+    --el-checkbox-input-width: 16px;
+    --el-checkbox-input-height: 16px;
+    --el-checkbox-border-radius: 3px;
+    --el-radio-input-width: 16px;
+    --el-radio-input-height: 16px;
+}
+
+html .el-checkbox__inner {
+    background-color: var(--ab-surface-2);
+    border: 1px solid var(--ab-border);
+    transition: background-color var(--ab-t-fast), border-color var(--ab-t-fast);
+}
+
+html .el-checkbox__input.is-checked .el-checkbox__inner,
+html .el-checkbox__input.is-indeterminate .el-checkbox__inner {
+    background-color: var(--ab-primary);
+    border-color: var(--ab-primary);
+}
+
+html .el-checkbox__input.is-focus .el-checkbox__inner,
+html .el-checkbox__input .el-checkbox__original:focus-visible + .el-checkbox__inner {
+    border-color: var(--ab-primary);
+    box-shadow: 0 0 0 2px var(--ab-primary-alpha);
+}
+
+html .el-checkbox__label,
+html .el-radio__label {
+    font-size: 13px;
+    color: var(--ab-text);
+}
+
+html .el-checkbox__input.is-checked + .el-checkbox__label,
+html .el-radio__input.is-checked + .el-radio__label {
+    color: var(--ab-text);
+}
+
+/* 单选同理：尺寸走上面的 --el-radio-input-*，圆点也是百分比居中的，别碰 ::after */
+html .el-radio__inner {
+    background-color: var(--ab-surface-2);
+    border: 1px solid var(--ab-border);
+}
+
+html .el-radio__input.is-checked .el-radio__inner {
+    background-color: var(--ab-primary);
+    border-color: var(--ab-primary);
+}
+
+/* 按钮式单选组：走上游 segmented 的选中语言 */
+html .el-radio-button__inner {
+    height: 34px;
+    padding: 0 14px;
+    background: var(--ab-surface-2);
+    border: 1px solid transparent;
+    color: var(--ab-text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: none;
+}
+
+html .el-radio-button:first-child .el-radio-button__inner {
+    border-radius: var(--ab-r-sm) 0 0 var(--ab-r-sm);
+}
+
+html .el-radio-button:last-child .el-radio-button__inner {
+    border-radius: 0 var(--ab-r-sm) var(--ab-r-sm) 0;
+}
+
+html .el-radio-button__original-radio:checked + .el-radio-button__inner {
+    background: var(--ab-primary);
+    border-color: transparent;
+    color: #FFFFFF;
+    box-shadow: none;
+}
+
+/* ==================== 表格 ==================== */
+html .el-table {
+    background-color: transparent;
+    color: var(--ab-text);
+    font-size: 13px;
+    --el-table-border-color: var(--ab-border);
+    --el-table-header-bg-color: transparent;
+    --el-table-row-hover-bg-color: var(--ab-surface-hover);
+    --el-table-bg-color: transparent;
+    --el-table-tr-bg-color: transparent;
+}
+
+html .el-table th.el-table__cell {
+    background-color: transparent;
+    border-bottom: 1px solid var(--ab-border);
+    color: var(--ab-text-secondary);
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+html .el-table td.el-table__cell {
+    border-bottom: 1px solid var(--ab-border);
+}
+
+html .el-table tr:hover > td.el-table__cell {
+    background-color: var(--ab-surface-hover);
+}
+
+html .el-table__row--striped td.el-table__cell {
+    background-color: var(--ab-surface-2);
+}
+
+/* ==================== 进度条：上游 .ab-progress ==================== */
+html .el-progress-bar__outer {
+    height: 5px !important;
+    background-color: var(--ab-surface-2);
+    border-radius: 9999px;
+}
+
+html .el-progress-bar__inner {
+    background-color: var(--ab-primary);
+    border-radius: 9999px;
+    transition: width var(--ab-t-normal);
+}
+
+html .el-progress__text {
+    font-size: 11.5px !important;
+    color: var(--ab-text-secondary);
+}
+
+html .el-progress.is-exception .el-progress-bar__inner {
+    background-color: var(--ab-danger);
+}
+
+html .el-progress.is-success .el-progress-bar__inner {
+    background-color: var(--ab-success);
+}
+
+/* ==================== 浮层：气泡 / 下拉 / 提示 ==================== */
+/* ⚠ 必须带上 .is-light / .is-pure：Element 用 `.el-popper.is-pure{padding:0}`、
+   `.el-popper.is-light{box-shadow:var(--el-box-shadow-light)}` 这种双类选择器，
+   权重比 `html .el-popper` 高。少写这两个类，下拉菜单就是没内边距、投影也偏薄
+   —— 看上去像整个菜单没上样式。 */
+html .el-popper,
+html .el-popper.is-light,
+html .el-popper.is-pure,
+html .el-popper.is-light.is-pure,
+html .el-popover,
+html .el-dropdown__popper,
+html .el-select__popper,
+html .el-picker__popper {
+    padding: 4px;
+    background: var(--ab-surface) !important;
+    border: 1px solid var(--ab-border) !important;
+    border-radius: var(--ab-r-md);
+    box-shadow: var(--ab-shadow-md);
+    color: var(--ab-text);
+    font-size: 13px;
+}
+
+html .el-popper__arrow::before {
+    background: var(--ab-surface) !important;
+    border-color: var(--ab-border) !important;
+}
+
+/* 纯文字 tooltip：上游是深底白字的小胶囊 */
+html .el-popper.is-dark {
+    padding: 6px 10px;
+    background: var(--ab-text) !important;
+    border-color: var(--ab-text) !important;
+    color: var(--ab-bg);
+    font-size: 12px;
+}
+
+html .el-popper.is-dark .el-popper__arrow::before {
+    background: var(--ab-text) !important;
+    border-color: var(--ab-text) !important;
+}
+
+/* 菜单项：上游 .ab-menu-item —— 4px 圆角、7px 10px、hover 是 surface-2。
+   内边距放在菜单自己身上，不指望外层 popper —— .is-pure 会把 popper 的 padding 清零。 */
+html .el-dropdown-menu {
+    padding: 4px;
+    background: transparent;
+    border: none;
+}
+
+html .el-dropdown-menu__item,
+html .el-select-dropdown__item {
+    height: auto;
+    min-height: 32px;
+    line-height: 1.4;
+    padding: 7px 10px;
+    margin: 0;
+    border-radius: var(--ab-r-sm);
+    color: var(--ab-text);
+    font-size: 13px;
+    transition: background-color var(--ab-t-fast), color var(--ab-t-fast);
+}
+
+html .el-dropdown-menu__item:not(.is-disabled):hover,
+html .el-dropdown-menu__item:focus,
+html .el-select-dropdown__item.is-hovering,
+html .el-select-dropdown__item:hover {
+    background-color: var(--ab-surface-2);
+    color: var(--ab-text);
+}
+
+html .el-select-dropdown__item.is-selected,
+html .el-select-dropdown__item.selected {
+    background-color: var(--ab-primary-light);
+    color: var(--ab-primary);
+    font-weight: 600;
+}
+
+html .el-dropdown-menu__item--divided {
+    border-top: 1px solid var(--ab-border);
+    margin-top: 4px;
+    padding-top: 7px;
+}
+
+html .el-select-dropdown__list {
+    padding: 0;
+}
+
+/* 二次确认气泡 */
+html .el-popconfirm__main {
+    padding: 6px 6px 10px;
+    font-size: 13px;
+    color: var(--ab-text);
+    align-items: flex-start;
+}
+
+html .el-popconfirm__icon {
+    color: var(--ab-warning) !important;
+    margin-right: 8px;
+}
+
+html .el-popconfirm__action {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 0 6px 4px;
+}
+
+html .el-popconfirm .action > div {
+    display: flex;
+    gap: 8px;
+}
+
+html .el-popconfirm .el-button {
+    height: 28px;
+    padding: 0 10px;
+    font-size: 13px;
+}
+
+/* ==================== 消息 / 消息框 ==================== */
+html .el-message {
+    padding: 10px 13px;
+    background: var(--ab-surface);
+    border: 1px solid var(--ab-border);
+    border-radius: var(--ab-r-md);
+    box-shadow: var(--ab-shadow-md);
+    color: var(--ab-text);
+    font-size: 13px;
+}
+
+html .el-message__content {
+    color: var(--ab-text);
+}
+
+html .el-message--success .el-message__icon {
+    color: var(--ab-success);
+}
+
+html .el-message--warning .el-message__icon {
+    color: var(--ab-warning);
+}
+
+html .el-message--error .el-message__icon {
+    color: var(--ab-danger);
+}
+
+html .el-message--info .el-message__icon {
+    color: var(--ab-primary);
+}
+
+html .el-message-box {
+    padding: 0;
+    background: var(--ab-surface);
+    border: none;
+    border-radius: var(--ab-r-md);
+    box-shadow: var(--ab-shadow-lg);
+    overflow: hidden;
+}
+
+html .el-message-box__header {
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--ab-border);
+}
+
+html .el-message-box__title {
+    font-size: 15px;
+    font-weight: 650;
+    color: var(--ab-text);
+}
+
+html .el-message-box__content {
+    padding: 16px 18px;
+    font-size: 14px;
+    color: var(--ab-text);
+}
+
+html .el-message-box__container {
+    align-items: flex-start;
+    gap: 10px;
+}
+
+html .el-message-box__status {
+    position: static;
+    transform: none;
+    font-size: 18px !important;
+}
+
+html .el-message-box__btns {
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 18px;
+    border-top: 1px solid var(--ab-border);
+}
+
+html .el-message-box__headerbtn {
+    top: 8px;
+    right: 10px;
+}
+
+html .el-message-box__headerbtn .el-message-box__close {
+    color: var(--ab-text-secondary);
+}
+
+html .el-message-box__headerbtn:hover .el-message-box__close {
+    color: var(--ab-text);
+}
+
+/* ==================== 提示条：上游 .ab-alert ==================== */
+html .el-alert {
+    padding: 10px 13px;
+    gap: 10px;
+    background-color: transparent !important;
+    border: 1px solid var(--ab-border);
+    border-radius: var(--ab-r-md);
+    color: var(--ab-text);
+    font-size: 13px;
+}
+
+html .el-alert__title {
+    font-size: 13px;
+    font-weight: 650;
+}
+
+html .el-alert--success .el-alert__title,
+html .el-alert--success .el-alert__icon {
+    color: var(--ab-success);
+}
+
+html .el-alert--warning .el-alert__title,
+html .el-alert--warning .el-alert__icon {
+    color: var(--ab-warning);
+}
+
+html .el-alert--error .el-alert__title,
+html .el-alert--error .el-alert__icon {
+    color: var(--ab-danger);
+}
+
+html .el-alert--info .el-alert__title,
+html .el-alert--info .el-alert__icon {
+    color: var(--ab-primary);
+}
+
+/* ==================== 角标 / 链接 / 文字 / 空态 ==================== */
+html .el-badge__content {
+    min-width: 17px;
+    height: 17px;
+    padding: 0 5px;
+    background-color: var(--ab-danger);
+    border: none;
+    border-radius: 9999px;
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 17px;
+    font-variant-numeric: tabular-nums;
+}
+
+html .el-badge__content--primary {
+    background-color: var(--ab-primary);
+}
+
+html .el-link {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ab-text-secondary);
+    transition: color var(--ab-t-fast);
+}
+
+html .el-link:hover,
+html .el-link--primary {
+    color: var(--ab-primary);
+}
+
+html .el-link.el-link--default::after,
+html .el-link::after {
+    border-bottom: none;
+}
+
+html .el-text {
+    color: var(--ab-text);
+}
+
+html .el-text--info {
+    color: var(--ab-text-secondary);
+}
+
+html .el-text--small {
+    font-size: 12px;
+}
+
+/* 空状态：上游 .empty-guide —— 垂直居中、20px/600 的主句 */
+html .el-empty {
+    align-items: center;
+    justify-content: center;
+    min-height: 50vh;
+    padding: 24px;
+}
+
+html .el-empty__description {
+    margin-top: 0;
+    color: var(--ab-text);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+html .el-empty__image {
+    opacity: .35;
+}
+
+/* 上传拖拽区：上游 .ab-empty 的虚线盒 */
+html .el-upload-dragger {
+    padding: 18px;
+    background-color: transparent;
+    border: 1px dashed var(--ab-border-hover);
+    border-radius: var(--ab-r-md);
+    transition: border-color var(--ab-t-fast), background-color var(--ab-t-fast);
+}
+
+html .el-upload-dragger:hover {
+    border-color: var(--ab-primary);
+    background-color: var(--ab-primary-light);
+}
+
+html .el-upload__tip {
+    color: var(--ab-text-muted);
+    font-size: 12px;
+}
+
+/* ==================== 表单 / 描述列表 / 评分 ==================== */
+html .el-form-item__label {
+    font-size: 14px;
+    color: var(--ab-text);
+    font-weight: 400;
+}
+
+html .el-descriptions__label {
+    color: var(--ab-text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+html .el-descriptions__content {
+    color: var(--ab-text);
+    font-size: 13px;
+}
+
+html .el-descriptions__cell {
+    border-color: var(--ab-border) !important;
+}
+
+html .el-rate__icon {
+    color: var(--ab-border-hover);
+}
+
+html .el-rate__text {
+    color: var(--ab-text-secondary);
+    font-size: 12px;
+    font-family: var(--ab-mono);
+}
+
+/* 取色器 / 日期选择：只对齐容器质感，内部保持 Element 原结构 */
+html .el-color-picker__trigger {
+    border: 1px solid var(--ab-border);
+    border-radius: var(--ab-r-sm);
+}
+
+html .el-date-picker__header-label,
+html .el-date-table-cell__text {
+    color: var(--ab-text);
+}
+
+html .el-date-table td.current:not(.disabled) .el-date-table-cell__text {
+    background-color: var(--ab-primary);
+    color: #FFFFFF;
+}
+
+/* ==================== 登录页：上游 .login-card ==================== */
+/* 深色底 + 一层 32px 点阵 + 两团缓慢漂移的模糊色晕，卡片是 80% 透明度的毛玻璃 */
+html #login-page {
+    position: relative;
+    isolation: isolate;
+}
+
+html #login-page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-image: radial-gradient(var(--ab-border) 1px, transparent 1px);
+    background-size: 32px 32px;
+    opacity: .5;
+    pointer-events: none;
+}
+
+/* 两团色晕：主色在右上（600px / .15），accent 在左下（500px / .1）。
+   上游是两个独立元素各自 filter:blur(100px) 漂移，这里只有 ::before / ::after 两个坑位，
+   ::before 已经给了点阵 —— 所以两团合并进 ::after 的两层背景，靠错开 background-position
+   让它们各漂各的，视觉上和两个元素分开动是一回事。
+   （不能挂到 #form 上：毛玻璃卡片有 backdrop-filter，自成层叠上下文，z-index:-1 会被它自己的底吃掉） */
+html #login-page::after {
+    content: "";
+    position: absolute;
+    inset: -200px;
+    z-index: -1;
+    background-image:
+        radial-gradient(circle 300px at calc(100% - 100px) 200px,
+        color-mix(in srgb, var(--ab-primary) 15%, transparent) 0%, transparent 70%),
+        radial-gradient(circle 250px at 200px calc(100% - 150px),
+        color-mix(in srgb, var(--ab-accent) 10%, transparent) 0%, transparent 70%);
+    background-repeat: no-repeat;
+    filter: blur(60px);
+    animation: ab-float 20s ease-in-out infinite;
+    will-change: background-position;
+    pointer-events: none;
+}
+
+@keyframes ab-float {
+    0%, 100% {
+        background-position: 0 0, 0 0;
+    }
+    33% {
+        background-position: 30px -30px, -20px 20px;
+    }
+    66% {
+        background-position: -20px 20px, 30px -30px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html #login-page::after {
+        animation: none;
+    }
+}
+
+html #login-page #form {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 400px;
+    padding: 40px 32px;
+    background: color-mix(in srgb, var(--ab-surface) 80%, transparent);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--ab-border);
+    border-radius: var(--ab-r-xl);
+    box-shadow: var(--ab-shadow-lg), 0 0 0 1px var(--ab-card-inset) inset;
+}
+
+@media (max-width: 480px) {
+    html #login-page #form {
+        width: calc(100% - 32px);
+        padding: 32px 24px;
+    }
+}
+
+/* 上游的标题是 24px/600 + -.02em，副标题 14px muted */
+html #login-page .title-h2 {
+    margin: 16px 0 32px;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -.02em;
+    color: var(--ab-text);
+}
+
+html #login-page #form svg {
+    color: var(--ab-primary);
+    width: 72px;
+    height: 72px;
+}
+
+/* 登录表单的输入框是 44px 高、有 1px 常驻描边 —— 和应用内的填充式控件不是一套 */
+html #login-page .el-input__wrapper {
+    height: 44px;
+    padding: 0 14px;
+    background: var(--ab-surface);
+    box-shadow: 0 0 0 1px var(--ab-border) inset;
+}
+
+html #login-page .el-input__wrapper:hover {
+    box-shadow: 0 0 0 1px var(--ab-border-hover) inset;
+}
+
+html #login-page .el-input__wrapper.is-focus {
+    box-shadow: 0 0 0 1px var(--ab-primary) inset,
+    0 0 0 3px color-mix(in srgb, var(--ab-primary) 15%, transparent);
+}
+
+html #login-page .el-input__inner {
+    font-size: 14px;
+}
+
+html #login-page .el-form-item {
+    margin-bottom: 20px;
+}
+
+/* 登录按钮：通栏 44px 实心主色 */
+html #login-page .action .el-button,
+html #login-page #form .el-button {
+    flex: 1;
+    min-width: 100%;
+    height: 44px;
+    justify-content: center;
+    background: var(--ab-primary);
+    border-color: transparent;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+html #login-page .action .el-button:hover,
+html #login-page #form .el-button:hover {
+    background: var(--ab-primary-hover);
+    color: #FFFFFF;
+}
+
+html #login-page .action {
+    gap: 12px;
+}
+
+html #login-page .action .el-checkbox {
+    order: -1;
+}
+
+html .footer .el-link {
+    font-size: 13px;
+    color: var(--ab-text-muted);
+}
+
+html .footer .el-link:hover {
+    color: var(--ab-primary);
+}
+
+/* ==================== 滚动条：6px，拇指是半透明主色 ==================== */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--ab-primary) 30%, transparent);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--ab-primary) 60%, transparent);
+}
+
+::-webkit-scrollbar-button,
+::-webkit-scrollbar-corner {
+    display: none;
+}
+
+html .el-scrollbar__thumb {
+    background-color: color-mix(in srgb, var(--ab-primary) 30%, transparent);
+    opacity: 1;
+    border-radius: 3px;
+}
+
+html .el-scrollbar__thumb:hover {
+    background-color: color-mix(in srgb, var(--ab-primary) 60%, transparent);
+}
+
+/* ==================== 减弱动效 ==================== */
+@media (prefers-reduced-motion: reduce) {
+    html *,
+    html *::before,
+    html *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* ==========================================================================
+ * 界面层：AutoBangumi 的界面本体
+ *
+ * 只在装了配套的 js/autobangumi.js 时生效（脚本给 <html> 加 ab-ui）。
+ * 下面这些类名不是 ani-rss 的，是脚本照上游 webui 的 .vue 建出来的那棵树：
+ * .layout-container / .topbar / .sidebar / .page-title / .bangumi-grid / .card…
+ * 尺寸、间距、圆角、阴影、缓动一律取自上游对应 .vue 的 scoped 样式。
+ *
+ * ani-rss 自己的顶栏和列表在这一层里整个收起来 —— 它继续跑、继续持有全部状态
+ * 和事件，只是不再负责显示。弹窗不接管，那些是 ani-rss 的真业务。
+ * ========================================================================== */
+
+/* ---------- 收起 ani-rss 自己的那一套 ---------- */
+html.ab-ui #app > .content > *:not(.layout-container) {
+    display: none !important;
+}
+
+html.ab-ui #app {
+    max-width: none !important;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+}
+
+html.ab-ui #app > .content {
+    display: block;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+/* 登录页不接管：上游的登录卡已经在前面 1:1 复刻过了 */
+html.ab-ui #app > .content:has(#login-page) > * {
+    display: revert !important;
+}
+
+html.ab-ui #app > .content:has(#login-page) > .layout-container {
+    display: none !important;
+}
+
+/* ---------- 布局壳：上游 pages/index.vue ---------- */
+html.ab-ui .layout-container {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    padding: 16px;
+    padding-left: calc(16px + env(safe-area-inset-left, 0px));
+    padding-right: calc(16px + env(safe-area-inset-right, 0px));
+    gap: 12px;
+    display: flex;
+    flex-direction: column;
+    background: var(--ab-bg);
+    transition: background-color var(--ab-t-normal);
+}
+
+@media (max-width: 639px) {
+    html.ab-ui .layout-container {
+        padding: 12px;
+        gap: 10px;
+    }
+}
+
+html.ab-ui .layout-main {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: hidden;
+    flex: 1;
+    min-height: 0;
+    padding-bottom: 68px;
+}
+
+@media (min-width: 640px) {
+    html.ab-ui .layout-main {
+        flex-direction: row;
+        padding-bottom: 0;
+    }
+}
+
+html.ab-ui .layout-content {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    gap: 12px;
+}
+
+/* ---------- 顶栏：上游 layout/ab-topbar.vue ---------- */
+html.ab-ui .topbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+    flex-shrink: 0;
+    padding: 0 8px;
+    box-sizing: border-box;
+    background: var(--ab-surface);
+    border: 1px solid var(--ab-border);
+    border-radius: var(--ab-r-md);
+    box-shadow: var(--ab-shadow-sm);
+    transition: background-color var(--ab-t-normal),
+    border-color var(--ab-t-normal), box-shadow var(--ab-t-normal);
+}
+
+@media (min-width: 640px) {
+    html.ab-ui .topbar {
+        gap: 12px;
+        padding: 0 12px;
+    }
+}
+
+@media (min-width: 1024px) {
+    html.ab-ui .topbar {
+        height: 56px;
+        gap: 16px;
+        padding: 0 20px;
+        border-radius: var(--ab-r-lg);
+    }
+}
+
+html.ab-ui .topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+    html.ab-ui .topbar-brand {
+        gap: 10px;
+    }
+}
+
+html.ab-ui .topbar-logo {
+    display: flex;
+    color: var(--ab-primary);
+}
+
+html.ab-ui .topbar-logo svg {
+    width: 20px;
+    height: 20px;
+}
+
+@media (min-width: 1024px) {
+    html.ab-ui .topbar-logo svg {
+        width: 24px;
+        height: 24px;
+    }
+}
+
+/* 上游的字标是一张 SVG 图；这里用同样字号字重的文字顶上 */
+html.ab-ui .topbar-wordmark {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -.02em;
+    color: var(--ab-text);
+    white-space: nowrap;
+}
+
+@media (min-width: 1024px) {
+    html.ab-ui .topbar-wordmark {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 639px) {
+    html.ab-ui .topbar-wordmark {
+        display: none;
+    }
+}
+
+html.ab-ui .topbar-search {
+    flex: 1;
+    min-width: 0;
+    max-width: 400px;
+}
+
+html.ab-ui .topbar-right {
+    flex-shrink: 0;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+/* ---------- 搜索：上游 basic/ab-search.vue 的 .search-trigger ---------- */
+html.ab-ui .search-trigger {
+    display: flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 6px 0 12px;
+    gap: 10px;
+    min-width: 0;
+    box-sizing: border-box;
+    border-radius: var(--ab-r-md);
+    background: var(--ab-surface-hover);
+    border: 1px solid var(--ab-border);
+    transition: border-color var(--ab-t-fast),
+    background-color var(--ab-t-normal), box-shadow var(--ab-t-fast);
+}
+
+html.ab-ui .search-trigger:hover {
+    border-color: var(--ab-primary);
+    background: var(--ab-surface);
+}
+
+html.ab-ui .search-trigger:focus-within {
+    border-color: var(--ab-primary);
+    background: var(--ab-surface);
+    box-shadow: 0 0 0 2px var(--ab-primary-alpha);
+}
+
+html.ab-ui .search-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--ab-text-muted);
+    transition: color var(--ab-t-fast);
+}
+
+html.ab-ui .search-trigger:hover .search-icon,
+html.ab-ui .search-trigger:focus-within .search-icon {
+    color: var(--ab-primary);
+}
+
+html.ab-ui input.search-placeholder {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--ab-text);
+    padding: 0;
+}
+
+html.ab-ui input.search-placeholder::placeholder {
+    color: var(--ab-text-muted);
+}
+
+html.ab-ui .search-provider {
+    flex-shrink: 0;
+    padding: 4px 10px;
+    border: none;
+    border-radius: var(--ab-r-sm);
+    background: var(--ab-primary);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color var(--ab-t-fast);
+}
+
+html.ab-ui .search-provider:hover {
+    background: var(--ab-primary-hover);
+}
+
+/* ---------- 图标钮：上游 basic/ab-icon-button.vue ---------- */
+html.ab-ui .ab-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: none;
+    border-radius: var(--ab-r-sm);
+    background: transparent;
+    color: var(--ab-text-secondary);
+    cursor: pointer;
+    transition: background-color var(--ab-t-fast), color var(--ab-t-fast);
+}
+
+html.ab-ui .ab-icon-btn--md {
+    width: 32px;
+    height: 32px;
+}
+
+html.ab-ui .ab-icon-btn:hover {
+    background: var(--ab-surface-2);
+    color: var(--ab-text);
+}
+
+html.ab-ui .ab-icon-btn:focus-visible {
+    outline: 2px solid var(--ab-primary);
+    outline-offset: 2px;
+}
+
+html.ab-ui .ab-icon-btn--solid {
+    background: var(--ab-primary);
+    color: #FFFFFF;
+}
+
+html.ab-ui .ab-icon-btn--solid:hover {
+    background: var(--ab-primary-hover);
+    color: #FFFFFF;
+}
+
+/* ---------- 侧栏：上游 layout/ab-sidebar.vue ---------- */
+html.ab-ui .sidebar {
+    background: var(--ab-surface);
+    border: 1px solid var(--ab-border);
+    border-radius: var(--ab-r-lg);
+    box-shadow: var(--ab-shadow-sm);
+    overflow: hidden;
+    flex-shrink: 0;
+    transition: width var(--ab-t-normal), background-color var(--ab-t-normal),
+    border-color var(--ab-t-normal);
+}
+
+html.ab-ui .sidebar--expanded {
+    width: 200px;
+}
+
+html.ab-ui .sidebar--collapsed {
+    width: 64px;
+}
+
+html.ab-ui .sidebar-inner {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+html.ab-ui .sidebar-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 52px;
+    padding: 0 20px;
+    box-sizing: border-box;
+    cursor: pointer;
+    border: none;
+    border-bottom: 1px solid var(--ab-border);
+    background: transparent;
+    transition: border-color var(--ab-t-normal), background-color var(--ab-t-fast);
+}
+
+html.ab-ui .sidebar-header:hover {
+    background: var(--ab-surface-hover);
+}
+
+html.ab-ui .sidebar-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ab-text);
+    white-space: nowrap;
+}
+
+html.ab-ui .sidebar--collapsed .sidebar-title {
+    display: none;
+}
+
+html.ab-ui .sidebar-toggle-icon {
+    position: absolute;
+    left: 20px;
+    display: flex;
+    color: var(--ab-text-secondary);
+    transition: transform var(--ab-t-normal);
+}
+
+html.ab-ui .sidebar--expanded .sidebar-toggle-icon {
+    transform: rotate(180deg);
+}
+
+html.ab-ui .sidebar--collapsed .sidebar-toggle-icon {
+    left: 50%;
+    margin-left: -10px;
+}
+
+html.ab-ui .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+    gap: 2px;
+    flex: 1;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+html.ab-ui .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: none;
+    border-radius: var(--ab-r-md);
+    background: transparent;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    user-select: none;
+    color: var(--ab-text-secondary);
+    text-align: left;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color var(--ab-t-fast), background-color var(--ab-t-fast);
+}
+
+html.ab-ui .sidebar-item:hover {
+    color: var(--ab-primary);
+    background: var(--ab-primary-light);
+}
+
+html.ab-ui .sidebar-item:focus-visible {
+    outline: 2px solid var(--ab-primary);
+    outline-offset: -2px;
+}
+
+html.ab-ui .sidebar-item--active {
+    color: var(--ab-primary);
+    background: var(--ab-primary-light);
+    font-weight: 500;
+}
+
+html.ab-ui .sidebar svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+html.ab-ui .sidebar-item-label {
+    font-size: 14px;
+}
+
+html.ab-ui .sidebar--collapsed .sidebar-item {
+    justify-content: center;
+    padding: 10px;
+}
+
+html.ab-ui .sidebar--collapsed .sidebar-item-label {
+    display: none;
+}
+
+/* 平板：上游锁成 56px 的迷你侧栏 */
+@media (min-width: 640px) and (max-width: 1023px) {
+    html.ab-ui .sidebar,
+    html.ab-ui .sidebar--expanded,
+    html.ab-ui .sidebar--collapsed {
+        width: 56px;
+    }
+
+    html.ab-ui .sidebar-header {
+        display: none;
+    }
+
+    html.ab-ui .sidebar-nav {
+        padding: 4px;
+    }
+
+    html.ab-ui .sidebar-item {
+        justify-content: center;
+        padding: 10px;
+    }
+
+    html.ab-ui .sidebar-item-label {
+        display: none;
+    }
+}
+
+/* 手机：上游 layout/ab-mobile-nav.vue —— 贴底的横向导航条 */
+@media (max-width: 639px) {
+    html.ab-ui .sidebar,
+    html.ab-ui .sidebar--expanded,
+    html.ab-ui .sidebar--collapsed {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        z-index: 30;
+        width: auto;
+        box-shadow: var(--ab-shadow-md);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html.ab-ui .sidebar-inner {
+        flex-direction: row;
+    }
+
+    html.ab-ui .sidebar-header {
+        display: none;
+    }
+
+    html.ab-ui .sidebar-nav {
+        flex-direction: row;
+        padding: 0;
+        gap: 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    html.ab-ui .sidebar-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    html.ab-ui .sidebar-item {
+        position: relative;
+        flex: 1;
+        flex-direction: column;
+        justify-content: center;
+        gap: 2px;
+        min-width: 0;
+        height: 56px;
+        min-height: 56px;
+        padding: 6px 4px;
+        color: var(--ab-text-muted);
+    }
+
+    html.ab-ui .sidebar-item:active {
+        transform: scale(.95);
+    }
+
+    html.ab-ui .sidebar-item--active {
+        background: transparent;
+    }
+
+    html.ab-ui .sidebar-item--active::after {
+        content: "";
+        position: absolute;
+        top: 4px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 20px;
+        height: 3px;
+        border-radius: 9999px;
+        background: var(--ab-primary);
+    }
+
+    html.ab-ui .sidebar-item-label {
+        display: block;
+        font-size: 11px;
+        line-height: 1.2;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+/* ---------- 页面标题：上游 basic/ab-page-title.vue ---------- */
+html.ab-ui .page-title {
+    display: none;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+    html.ab-ui .page-title {
+        display: flex;
+    }
+}
+
+html.ab-ui .page-title-text {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ab-text);
+    transition: color var(--ab-t-normal);
+}
+
+html.ab-ui .page-title-accent {
+    width: 120px;
+    height: 3px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, var(--ab-primary), var(--ab-primary-hover));
+    opacity: .6;
+    flex-shrink: 0;
+}
+
+/* ---------- 番剧网格：上游 pages/index/bangumi.vue ---------- */
+html.ab-ui .page-bangumi {
+    overflow: auto;
+    flex-grow: 1;
+    min-height: 0;
+}
+
+html.ab-ui .bangumi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 12px;
+    padding: 12px;
+    padding-top: 20px;
+    justify-items: center;
+    box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+    html.ab-ui .bangumi-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 16px;
+    }
+}
+
+@media (min-width: 1024px) {
+    html.ab-ui .bangumi-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 20px;
+    }
+}
+
+/* ---------- 海报卡：上游 components/ab-bangumi-card.vue ---------- */
+html.ab-ui .card {
+    position: relative;
+    width: 150px;
+    max-width: 100%;
+    cursor: pointer;
+    user-select: none;
+}
+
+html.ab-ui .card:focus-visible {
+    outline: 2px solid var(--ab-primary);
+    outline-offset: 4px;
+    border-radius: var(--ab-r-md);
+}
+
+html.ab-ui .card-poster {
+    position: relative;
+    aspect-ratio: 5 / 7;
+    border-radius: var(--ab-r-md);
+    overflow: hidden;
+    box-shadow: var(--ab-shadow-md);
+    background: var(--ab-surface-hover);
+    transition: box-shadow var(--ab-t-fast), transform var(--ab-t-fast);
+}
+
+html.ab-ui .card:hover .card-poster,
+html.ab-ui .card:focus-visible .card-poster {
+    box-shadow: var(--ab-shadow-lg);
+    transform: translateY(-2px);
+}
+
+@media (hover: none) and (pointer: coarse) {
+    html.ab-ui .card:hover .card-poster {
+        transform: none;
+    }
+}
+
+html.ab-ui .card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+html.ab-ui .card-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ab-text-muted);
+}
+
+html.ab-ui .card-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    background: var(--ab-overlay-light);
+    transition: opacity var(--ab-t-normal);
+}
+
+html.ab-ui .card:hover .card-overlay,
+html.ab-ui .card:focus-within .card-overlay {
+    opacity: 1;
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+}
+
+html.ab-ui .card:active .card-overlay {
+    background: var(--ab-overlay);
+}
+
+html.ab-ui .card-overlay-tags {
+    position: absolute;
+    bottom: 6px;
+    left: 6px;
+    right: 6px;
+    display: flex;
+    gap: 3px;
+    flex-wrap: wrap;
+    pointer-events: none;
+}
+
+html.ab-ui .card-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+html.ab-ui .card-edit-btn {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ab-primary);
+    color: #FFFFFF;
+    cursor: pointer;
+    box-shadow: var(--ab-shadow-md);
+    transition: transform var(--ab-t-fast), background-color var(--ab-t-fast);
+}
+
+html.ab-ui .card-edit-btn:hover {
+    background: var(--ab-primary-hover);
+}
+
+html.ab-ui .card-edit-btn:active {
+    transform: scale(.9);
+}
+
+html.ab-ui .card-edit-btn--danger {
+    background: var(--ab-danger);
+}
+
+html.ab-ui .card-edit-btn--danger:hover {
+    background: var(--ab-danger);
+    filter: brightness(1.1);
+}
+
+html.ab-ui .card-info {
+    padding: 8px 2px 4px;
+}
+
+html.ab-ui .card-title {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ab-text);
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    transition: color var(--ab-t-normal);
+}
+
+html.ab-ui .card:hover .card-title {
+    color: var(--ab-primary);
+}
+
+html.ab-ui .card-time {
+    margin-top: 2px;
+    font-family: var(--ab-mono);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ab-text-muted);
+}
+
+/* ani-rss 独有的评分：按上游 .group-badge 的样子蹲在海报角上。
+   挂在 .card 上而不是 .card-poster 上 —— 海报要裁掉溢出，挂里面会被切掉半个。 */
+html.ab-ui .group-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    background: var(--ab-primary);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    pointer-events: none;
+    box-shadow: 0 2px 6px rgba(124, 77, 255, .4);
+}
+
+/* ---------- 浮层上的信息 chip：上游 .card-overlay-tags 里的 ab-tag ---------- */
+html.ab-ui .ab-tag {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    padding: 1px 6px;
+    border: 1px solid rgba(255, 255, 255, .4);
+    border-radius: 4px;
+    background: var(--ab-overlay);
+    color: #FFFFFF;
+    font-size: 9px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+html.ab-ui .ab-tag-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ---------- 空状态：上游 .empty-guide ---------- */
+html.ab-ui .bangumi-empty {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 50vh;
+    padding: 24px;
+    text-align: center;
+}
+
+html.ab-ui .empty-guide-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ab-text);
+    margin-bottom: 6px;
+}
+
+html.ab-ui .empty-guide-subtitle {
+    font-size: 14px;
+    color: var(--ab-text-secondary);
+}
+
+/* ==================== 新版 WebUI 适配 ==================== */
+html {
+    --app-bg-color: transparent !important;
+    --app-surface: var(--el-bg-color) !important;
+    --app-surface-strong: var(--el-bg-color-overlay) !important;
+    --app-surface-hover: var(--el-fill-color-light) !important;
+    --app-nav-surface: var(--el-bg-color) !important;
+    --app-border: var(--el-border-color) !important;
+    --app-border-hover: var(--el-border-color-dark, var(--el-color-primary)) !important;
+    --app-shadow: var(--el-box-shadow-light, none) !important;
+}
+
+.app-shell,
+.app-main,
+.app-page-layout,
+.app-page-content {
+    background: transparent !important;
+}
+
+.app-nav {
+    background-color: var(--app-nav-surface) !important;
+    border-right-color: var(--app-border) !important;
+}
+
+.app-brand {
+    color: var(--el-text-color-primary) !important;
+    border-bottom-color: var(--app-border) !important;
+}
+
+.app-menu {
+    --el-menu-bg-color: transparent;
+    --el-menu-hover-bg-color: var(--el-fill-color-light);
+    --el-menu-text-color: var(--el-text-color-regular);
+    --el-menu-active-color: var(--el-color-primary);
+}
+
+.app-menu .el-menu-item {
+    border-radius: var(--el-border-radius-base) !important;
+    color: var(--el-text-color-regular) !important;
+}
+
+.app-menu .el-menu-item:not(.is-active):hover,
+.app-menu .el-menu-item:not(.is-active):focus {
+    background-color: var(--el-fill-color-light) !important;
+    color: var(--el-text-color-primary) !important;
+}
+
+.app-menu .el-menu-item.is-active {
+    background-color: var(--el-color-primary-light-9) !important;
+    color: var(--el-color-primary) !important;
+}
+
+.page-header {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.page-header-title {
+    color: var(--el-text-color-primary) !important;
+}
+
+.page-header-subtitle {
+    color: var(--el-text-color-secondary) !important;
+}
+
+.dashboard-section,
+.metric-item,
+.settings-glass-card,
+.settings-section,
+.segmented-tabs > .el-tabs__header .el-tabs__nav-wrap,
+.cover-below-meta {
+    background-color: var(--app-surface) !important;
+    border-color: var(--app-border) !important;
+    border-radius: var(--el-border-radius-base) !important;
+}
+
+.config-tabs .el-tabs__content {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.segmented-tabs > .el-tabs__header .el-tabs__item.is-active {
+    background-color: var(--el-color-primary-light-9) !important;
+    color: var(--el-color-primary) !important;
+}
+
+#login-page .login-logo-wrap {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+#login-page .login-title {
+    color: var(--el-text-color-primary);
+}
+
+.el-table .el-table-fixed-column--left,
+.el-table .el-table-fixed-column--right {
+    background-color: #ffffff !important;
+}
+
+.el-table--striped .el-table__body tr.el-table__row--striped td.el-table-fixed-column--left,
+.el-table--striped .el-table__body tr.el-table__row--striped td.el-table-fixed-column--right {
+    background-color: #f8f8fb !important;
+}
+
+.el-table thead th.el-table-fixed-column--left,
+.el-table thead th.el-table-fixed-column--right {
+    background-color: #f3f2f8 !important;
+}
+
+.el-table__body tr.hover-row > td.el-table-fixed-column--left,
+.el-table__body tr.hover-row > td.el-table-fixed-column--right,
+.el-table__body tr:hover > td.el-table-fixed-column--left,
+.el-table__body tr:hover > td.el-table-fixed-column--right {
+    background-color: #efedf7 !important;
+}
+
+html.dark .el-table .el-table-fixed-column--left,
+html.dark .el-table .el-table-fixed-column--right {
+    background-color: #1c1b22 !important;
+}
+
+html.dark .el-table--striped .el-table__body tr.el-table__row--striped td.el-table-fixed-column--left,
+html.dark .el-table--striped .el-table__body tr.el-table__row--striped td.el-table-fixed-column--right {
+    background-color: #23222b !important;
+}
+
+html.dark .el-table thead th.el-table-fixed-column--left,
+html.dark .el-table thead th.el-table-fixed-column--right {
+    background-color: #292833 !important;
+}
+
+html.dark .el-table__body tr.hover-row > td.el-table-fixed-column--left,
+html.dark .el-table__body tr.hover-row > td.el-table-fixed-column--right,
+html.dark .el-table__body tr:hover > td.el-table-fixed-column--left,
+html.dark .el-table__body tr:hover > td.el-table-fixed-column--right {
+    background-color: #302f3c !important;
+}
