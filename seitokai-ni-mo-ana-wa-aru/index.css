@@ -544,11 +544,21 @@ h3 {
     display: none !important;
 }
 
+#login-page .login-logo-wrap {
+    width: auto;
+    height: auto;
+    padding: 0;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
 #login-page #form {
     width: min(340px, 88vw);
     max-width: 340px;
 }
 
+#login-page .login-logo-wrap::before,
 #login-page #form > div:first-child::before {
     content: "";
     display: inline-block;

@@ -144,9 +144,18 @@ body:has(#login-page)::before {
     }
 }
 
+#login-page .login-logo-wrap {
+    width: auto;
+    height: auto;
+    padding: 0;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
 #login-page img {
     content: var(--mygo-logo);
-    width: min(220px, 72vw);
+    width: min(200px, 68vw);
     height: auto;
     object-fit: contain;
     filter: drop-shadow(0 8px 22px rgba(51, 136, 187, 0.42));

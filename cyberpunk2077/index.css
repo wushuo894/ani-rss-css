@@ -578,16 +578,26 @@ h3 {
     display: none !important;
 }
 
+#login-page .login-logo-wrap {
+    width: auto;
+    height: auto;
+    padding: 0;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
 #login-page #form {
     width: min(320px, 84vw);
     max-width: 320px;
 }
 
+#login-page .login-logo-wrap::before,
 #login-page #form > div:first-child::before {
     content: "";
     display: inline-block;
-    width: min(320px, 82vw);
-    height: 96px;
+    width: min(260px, 72vw);
+    height: 82px;
     background-image: var(--cp-logo-art);
     background-position: center;
     background-repeat: no-repeat;

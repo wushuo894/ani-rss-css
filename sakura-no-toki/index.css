@@ -696,16 +696,26 @@ html.dark .metric-icon.seeding {
     display: none !important;
 }
 
+#login-page .login-logo-wrap {
+    width: auto;
+    height: auto;
+    padding: 0;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
 #login-page #form {
     width: min(340px, 88vw);
     max-width: 340px;
 }
 
+#login-page .login-logo-wrap::before,
 #login-page #form > div:first-child::before {
     content: "";
     display: inline-block;
-    width: min(300px, 82vw);
-    height: 164px;
+    width: min(240px, 72vw);
+    height: 112px;
     background-image: var(--snt-logo);
     background-position: center;
     background-repeat: no-repeat;
