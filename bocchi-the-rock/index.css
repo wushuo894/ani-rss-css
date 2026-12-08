@@ -62,7 +62,14 @@ html.dark {
 
 html {
     --app-bg-color: transparent !important;
-    --el-color-primary: var(--btr-pink-strong);
+    --app-surface: var(--btr-surface) !important;
+    --app-surface-strong: var(--btr-surface-strong) !important;
+    --app-surface-hover: var(--btr-control-hover) !important;
+    --app-nav-surface: var(--btr-surface) !important;
+    --app-border: var(--btr-border) !important;
+    --app-border-hover: var(--btr-border-strong) !important;
+    --app-shadow: var(--btr-shadow) !important;
+    --el-color-primary: var(--btr-pink-strong) !important;
     --el-color-primary-light-3: var(--btr-pink);
     --el-color-primary-light-5: #f4a9c3;
     --el-color-primary-light-7: #f9cddd;
@@ -168,12 +175,28 @@ body:has(#login-page)::before {
 .el-card,
 .metric-item,
 .dashboard-section,
-.config-tabs .el-tabs__content,
+.settings-glass-card,
+.settings-section,
 .segmented-tabs > .el-tabs__header .el-tabs__nav-wrap {
     border: 1px solid var(--btr-border) !important;
     border-radius: 8px !important;
     background-color: var(--btr-surface) !important;
     box-shadow: var(--btr-shadow);
+}
+
+.config-tabs .el-tabs__content {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.cover-below-meta {
+    padding: 3px 8px !important;
+    border-radius: 8px;
+    border: 1px solid var(--btr-border);
+    background-color: var(--btr-surface);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
 }
 
 .app-nav {

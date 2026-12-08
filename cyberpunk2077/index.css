@@ -38,7 +38,14 @@
 
 html {
     --app-bg-color: transparent !important;
-    --el-color-primary: var(--cp-yellow);
+    --app-surface: var(--cp-panel) !important;
+    --app-surface-strong: var(--cp-panel-strong) !important;
+    --app-surface-hover: var(--cp-panel-strong) !important;
+    --app-nav-surface: var(--cp-panel) !important;
+    --app-border: var(--cp-border) !important;
+    --app-border-hover: var(--cp-yellow) !important;
+    --app-shadow: var(--cp-shadow) !important;
+    --el-color-primary: var(--cp-yellow) !important;
     --el-color-primary-light-3: #fff56a;
     --el-color-primary-light-5: #fff89b;
     --el-color-primary-light-7: #fffbc7;
@@ -124,12 +131,27 @@ body::after {
 .el-card,
 .metric-item,
 .dashboard-section,
-.config-tabs .el-tabs__content,
+.settings-glass-card,
+.settings-section,
 .segmented-tabs > .el-tabs__header .el-tabs__nav-wrap {
     border: 1px solid var(--cp-border) !important;
     border-radius: 0 !important;
     background-color: var(--cp-panel) !important;
     box-shadow: var(--cp-shadow);
+}
+
+.config-tabs .el-tabs__content {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.cover-below-meta {
+    padding: 3px 8px !important;
+    border: 1px solid var(--cp-border);
+    background-color: var(--cp-panel);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
 }
 
 .app-nav {

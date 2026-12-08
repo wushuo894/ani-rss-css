@@ -66,7 +66,13 @@ html.dark {
 
 html {
     --app-bg-color: transparent !important;
-    --el-color-primary: var(--mc-primary);
+    --app-surface: var(--mc-ui) !important;
+    --app-surface-strong: var(--mc-ui-strong) !important;
+    --app-surface-hover: var(--mc-ui-strong) !important;
+    --app-nav-surface: var(--mc-ui) !important;
+    --app-border: var(--mc-border) !important;
+    --app-border-hover: var(--mc-border-light) !important;
+    --el-color-primary: var(--mc-primary) !important;
     --el-color-primary-light-3: var(--mc-primary-hover);
     --el-color-primary-light-5: #8bd7f4;
     --el-color-primary-light-7: #b8e7f8;
@@ -141,7 +147,8 @@ body::after {
 .el-card,
 .metric-item,
 .dashboard-section,
-.config-tabs .el-tabs__content,
+.settings-glass-card,
+.settings-section,
 .segmented-tabs > .el-tabs__header .el-tabs__nav-wrap {
     border: 2px solid var(--mc-border) !important;
     border-radius: 0 !important;
@@ -151,6 +158,18 @@ body::after {
     background-size: 24px 24px;
     box-shadow: inset 2px 2px 0 var(--mc-border-light),
     inset -2px -2px 0 rgba(0, 0, 0, 0.22);
+}
+
+.config-tabs .el-tabs__content {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.cover-below-meta {
+    padding: 3px 8px !important;
+    border: 2px solid var(--mc-border);
+    background-color: var(--mc-ui);
 }
 
 .app-nav {

@@ -108,8 +108,15 @@ html.dark {
 html {
     font-family: var(--mx-font);
     --app-bg-color: var(--mx-bg) !important;
+    --app-surface: var(--mx-s2) !important;
+    --app-surface-strong: var(--mx-s2) !important;
+    --app-surface-hover: var(--mx-s3) !important;
+    --app-nav-surface: var(--mx-s2) !important;
+    --app-border: var(--mx-border) !important;
+    --app-border-hover: var(--mx-divider) !important;
+    --app-shadow: var(--mx-sh1) !important;
 
-    --el-color-primary: var(--mx-primary);
+    --el-color-primary: var(--mx-primary) !important;
     --el-color-primary-light-3: var(--mx-primary-hover);
     --el-color-primary-light-5: #7FB0FF;
     --el-color-primary-light-7: #AECDFF;

@@ -57,7 +57,14 @@ html.dark {
 
 html {
     --app-bg-color: transparent !important;
-    --el-color-primary: var(--snt2-sakura-strong);
+    --app-surface: var(--snt2-surface) !important;
+    --app-surface-strong: var(--snt2-surface-strong) !important;
+    --app-surface-hover: var(--snt2-control-hover) !important;
+    --app-nav-surface: var(--snt2-surface) !important;
+    --app-border: var(--snt2-border) !important;
+    --app-border-hover: var(--snt2-border-strong) !important;
+    --app-shadow: var(--snt2-shadow) !important;
+    --el-color-primary: var(--snt2-sakura-strong) !important;
     --el-color-primary-light-3: var(--snt2-sakura);
     --el-color-primary-light-5: #ecc0cd;
     --el-color-primary-light-7: #f4dbe3;
@@ -262,29 +269,39 @@ h3 {
     border-color: rgba(191, 109, 134, 0.32) !important;
 }
 
-html.dark .page-header-title,
-html.dark .list-week-title,
-html.dark .page-header h2,
-html.dark .page-header h3 {
-    color: #3b3138 !important;
-    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.78), 0 10px 28px rgba(123, 74, 90, 0.12) !important;
-}
-
-html.dark .page-header-subtitle {
-    color: rgba(59, 49, 56, 0.66) !important;
-    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.72) !important;
+html.dark body::before {
+    background-image: linear-gradient(90deg, rgba(24, 18, 25, 0.7) 0%, rgba(24, 18, 25, 0.45) 40%, rgba(24, 18, 25, 0.25) 75%, rgba(24, 18, 25, 0.4) 100%),
+    linear-gradient(180deg, rgba(24, 18, 25, 0.42) 0%, rgba(24, 18, 25, 0.16) 50%, rgba(24, 18, 25, 0.5) 100%),
+    var(--snt2-bg-image);
 }
 
 html.dark .page-header .el-button:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(.el-button--info) {
-    --el-button-text-color: #3b3138;
-    --el-button-hover-text-color: var(--snt2-sakura-strong);
-    color: #3b3138 !important;
-    background-color: rgba(255, 250, 247, 0.62) !important;
+    --el-button-text-color: var(--snt2-ink);
+    --el-button-hover-text-color: var(--snt2-sakura);
+    color: var(--snt2-ink) !important;
+    background-color: var(--snt2-control) !important;
+    border-color: var(--snt2-border) !important;
 }
 
 html.dark .page-header .el-button:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(.el-button--info):hover {
-    color: var(--snt2-sakura-strong) !important;
-    background-color: rgba(255, 250, 247, 0.84) !important;
+    color: var(--snt2-sakura) !important;
+    background-color: var(--snt2-control-hover) !important;
+    border-color: var(--snt2-border-strong) !important;
+}
+
+.config-tabs .el-tabs__content {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.cover-below-meta {
+    padding: 3px 8px !important;
+    border-radius: 8px;
+    border: 1px solid var(--snt2-border);
+    background-color: var(--snt2-surface);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
 }
 
 .el-card {

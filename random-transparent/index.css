@@ -10,6 +10,11 @@
 
 html {
     --app-bg-color: transparent !important;
+    --app-surface: var(--ani-rss-surface) !important;
+    --app-surface-strong: var(--ani-rss-surface-strong) !important;
+    --app-surface-hover: var(--ani-rss-control-hover) !important;
+    --app-nav-surface: var(--ani-rss-surface) !important;
+    --app-border: var(--ani-rss-border) !important;
     --ani-rss-bg-color: #eef3f8;
     --ani-rss-bg-fallback: linear-gradient(135deg, #eef3f8 0%, #f7f4f8 46%, #e7eef6 100%);
     --ani-rss-surface: rgba(255, 255, 255, 0.78);
@@ -114,6 +119,21 @@ body::after {
 
 .app-nav {
     border-radius: 0 !important;
+}
+
+.config-tabs .el-tabs__content {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.cover-below-meta {
+    padding: 3px 8px !important;
+    border-radius: 8px;
+    border: 1px solid var(--ani-rss-border);
+    background-color: var(--ani-rss-surface);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
 }
 
 .page-header {

@@ -20,6 +20,12 @@
 
 html {
     --app-bg-color: transparent !important;
+    --app-surface: var(--ani-rss-surface) !important;
+    --app-surface-strong: var(--ani-rss-surface-strong) !important;
+    --app-surface-hover: var(--ani-rss-control-hover) !important;
+    --app-nav-surface: var(--ani-rss-surface) !important;
+    --app-border: var(--ani-rss-border) !important;
+    --app-border-hover: var(--mygo-primary) !important;
     --ani-rss-bg-color: #edf5f9;
     --ani-rss-bg-fallback: linear-gradient(135deg, #edf5f9 0%, #f6fbfd 46%, #dcecf4 100%);
     --ani-rss-surface: rgba(247, 252, 255, 0.78);
@@ -39,7 +45,7 @@ html {
     --ani-rss-header-button-bg: rgba(247, 252, 255, 0.56);
     --ani-rss-header-button-hover: rgba(247, 252, 255, 0.82);
     --ani-rss-header-button-border: rgba(51, 136, 187, 0.14);
-    --el-color-primary: var(--mygo-primary);
+    --el-color-primary: var(--mygo-primary) !important;
     --el-color-primary-light-3: var(--mygo-primary-hover);
     --el-color-primary-light-5: #79b6d5;
     --el-color-primary-light-7: #a8d0e5;
@@ -171,6 +177,21 @@ h2 {
 
 .app-nav {
     border-radius: 0 !important;
+}
+
+.config-tabs .el-tabs__content {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.cover-below-meta {
+    padding: 3px 8px !important;
+    border-radius: 8px;
+    border: 1px solid var(--ani-rss-border);
+    background-color: var(--ani-rss-surface);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
 }
 
 .page-header {

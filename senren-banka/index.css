@@ -63,7 +63,14 @@ html.dark {
 
 html {
     --app-bg-color: transparent !important;
-    --el-color-primary: var(--senren-vermilion);
+    --app-surface: var(--senren-surface) !important;
+    --app-surface-strong: var(--senren-surface-strong) !important;
+    --app-surface-hover: var(--senren-control-hover) !important;
+    --app-nav-surface: var(--senren-surface) !important;
+    --app-border: var(--senren-border) !important;
+    --app-border-hover: var(--senren-border-strong) !important;
+    --app-shadow: var(--senren-shadow) !important;
+    --el-color-primary: var(--senren-vermilion) !important;
     --el-color-primary-light-3: var(--senren-sakura);
     --el-color-primary-light-5: #e9adb5;
     --el-color-primary-light-7: #f2ccd0;
@@ -132,6 +139,13 @@ body::before {
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
+}
+
+html.dark body::before {
+    background-image: linear-gradient(90deg, rgba(18, 30, 36, 0.72) 0%, rgba(18, 30, 36, 0.5) 38%, rgba(18, 30, 36, 0.24) 70%, rgba(18, 30, 36, 0.36) 100%),
+    linear-gradient(180deg, rgba(16, 27, 33, 0.42) 0%, rgba(16, 27, 33, 0.18) 48%, rgba(16, 27, 33, 0.5) 100%),
+    var(--senren-bg-image),
+    var(--senren-bg-fallback);
 }
 
 body::after {
@@ -281,29 +295,18 @@ h3 {
     border-color: rgba(181, 67, 77, 0.34) !important;
 }
 
-html.dark .page-header-title,
-html.dark .list-week-title,
-html.dark .page-header h2,
-html.dark .page-header h3 {
-    color: #382c2b !important;
-    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8), 0 8px 22px rgba(47, 69, 78, 0.14) !important;
-}
-
-html.dark .page-header-subtitle {
-    color: rgba(56, 44, 43, 0.68) !important;
-    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.72) !important;
-}
-
 html.dark .page-header .el-button:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(.el-button--info) {
-    --el-button-text-color: #382c2b;
-    --el-button-hover-text-color: var(--senren-vermilion);
-    color: #382c2b !important;
-    background-color: rgba(255, 251, 242, 0.66) !important;
+    --el-button-text-color: var(--senren-ink);
+    --el-button-hover-text-color: var(--senren-sakura);
+    color: var(--senren-ink) !important;
+    background-color: var(--senren-control) !important;
+    border-color: var(--senren-border) !important;
 }
 
 html.dark .page-header .el-button:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(.el-button--info):hover {
-    color: var(--senren-vermilion) !important;
-    background-color: rgba(255, 251, 242, 0.86) !important;
+    color: var(--senren-sakura) !important;
+    background-color: var(--senren-control-hover) !important;
+    border-color: var(--senren-border-strong) !important;
 }
 
 .el-card {
@@ -323,11 +326,27 @@ html.dark .page-header .el-button:not(.el-button--primary):not(.el-button--succe
 
 .dashboard-section,
 .metric-item,
-.config-tabs .el-tabs__content,
+.settings-glass-card,
+.settings-section,
 .segmented-tabs > .el-tabs__header .el-tabs__nav-wrap {
     border-color: var(--senren-border) !important;
     background-color: var(--senren-surface) !important;
     box-shadow: var(--senren-shadow);
+}
+
+.config-tabs .el-tabs__content {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.cover-below-meta {
+    padding: 3px 8px !important;
+    border-radius: 8px;
+    border: 1px solid var(--senren-border);
+    background-color: var(--senren-surface);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
 }
 
 .el-button {
@@ -645,6 +664,8 @@ html.dark .metric-icon.seeding {
     border-radius: 6px !important;
     background-color: var(--senren-surface-strong) !important;
     box-shadow: var(--senren-shadow) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
 }
 
 .el-dialog {
