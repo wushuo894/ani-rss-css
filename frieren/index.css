@@ -1,0 +1,579 @@
+/**
+ * 葬送的芙莉莲主题 (Sousou no Frieren)
+ * 暖金夕阳与苍月草蓝旅途配色，自适应浅色与深色模式
+ */
+:root {
+    --frieren-bg-image: image-set(
+            url("./assets/background.avif") type("image/avif"),
+            url("./assets/background.webp") type("image/webp")
+    );
+    --frieren-logo: image-set(
+            url("./assets/logo.webp") type("image/webp")
+    );
+    --frieren-blue: #4678b5;
+    --frieren-blue-hover: #36649e;
+    --frieren-blue-soft: #7aa7dc;
+    --frieren-gold: #c99642;
+    --frieren-moss: #61965c;
+    --frieren-ruby: #b8424d;
+    --frieren-ink: #362f2a;
+    --frieren-muted: rgba(54, 47, 42, 0.68);
+    --frieren-bg-color: #f6ebd6;
+    --frieren-bg-fallback: linear-gradient(135deg, #fbe8c2 0%, #f5efe3 52%, #dde8f5 100%);
+    --frieren-surface: rgba(255, 250, 240, 0.82);
+    --frieren-surface-strong: rgba(255, 251, 244, 0.96);
+    --frieren-surface-soft: rgba(255, 250, 240, 0.62);
+    --frieren-control: rgba(255, 251, 244, 0.82);
+    --frieren-control-hover: rgba(247, 243, 236, 0.96);
+    --frieren-table-fixed-bg: #fffaf0;
+    --frieren-table-fixed-stripe-bg: #f8f2e5;
+    --frieren-table-fixed-header-bg: #f1eadc;
+    --frieren-table-fixed-hover-bg: #edf2f8;
+    --frieren-border: rgba(70, 120, 181, 0.2);
+    --frieren-border-strong: rgba(70, 120, 181, 0.46);
+    --frieren-shadow: 0 14px 36px rgba(62, 54, 46, 0.14);
+    --frieren-title-shadow: 0 1px 2px rgba(255, 250, 240, 0.85), 0 8px 22px rgba(62, 54, 46, 0.12);
+    --frieren-logo-shadow: drop-shadow(0 2px 6px rgba(42, 78, 128, 0.45)) drop-shadow(0 0 2px rgba(42, 78, 128, 0.48));
+}
+
+html.dark {
+    --frieren-blue: #6ea4e2;
+    --frieren-blue-hover: #88b7ec;
+    --frieren-blue-soft: #9ac3f2;
+    --frieren-bg-color: #121926;
+    --frieren-bg-fallback: linear-gradient(135deg, #121926 0%, #1d2738 50%, #2a2420 100%);
+    --frieren-surface: rgba(18, 25, 38, 0.84);
+    --frieren-surface-strong: rgba(22, 31, 46, 0.96);
+    --frieren-surface-soft: rgba(24, 34, 50, 0.68);
+    --frieren-control: rgba(28, 39, 58, 0.84);
+    --frieren-control-hover: rgba(38, 52, 76, 0.95);
+    --frieren-table-fixed-bg: #151e2d;
+    --frieren-table-fixed-stripe-bg: #1a2536;
+    --frieren-table-fixed-header-bg: #202d42;
+    --frieren-table-fixed-hover-bg: #273750;
+    --frieren-border: rgba(154, 195, 242, 0.2);
+    --frieren-border-strong: rgba(154, 195, 242, 0.48);
+    --frieren-ink: #f4f7fc;
+    --frieren-muted: rgba(232, 240, 252, 0.72);
+    --frieren-shadow: 0 16px 42px rgba(0, 0, 0, 0.36);
+    --frieren-title-shadow: 0 1px 2px rgba(0, 0, 0, 0.68), 0 10px 26px rgba(0, 0, 0, 0.28);
+    --frieren-logo-shadow: drop-shadow(0 0 10px rgba(110, 164, 226, 0.48)) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.32));
+}
+
+html {
+    --app-bg-color: transparent !important;
+    --app-surface: var(--frieren-surface) !important;
+    --app-surface-strong: var(--frieren-surface-strong) !important;
+    --app-surface-hover: var(--frieren-control-hover) !important;
+    --app-nav-surface: var(--frieren-surface) !important;
+    --app-border: var(--frieren-border) !important;
+    --app-border-hover: var(--frieren-border-strong) !important;
+    --app-shadow: var(--frieren-shadow) !important;
+    --el-color-primary: var(--frieren-blue) !important;
+    --el-color-primary-light-3: var(--frieren-blue-soft);
+    --el-color-primary-light-5: #9ec0e6;
+    --el-color-primary-light-7: #c5dbf2;
+    --el-color-primary-light-8: #dbeaf8;
+    --el-color-primary-light-9: rgba(70, 120, 181, 0.14);
+    --el-color-primary-dark-2: var(--frieren-blue-hover);
+    --el-text-color-primary: var(--frieren-ink);
+    --el-text-color-regular: rgba(54, 47, 42, 0.86);
+    --el-text-color-secondary: var(--frieren-muted);
+    --el-text-color-placeholder: rgba(54, 47, 42, 0.48);
+    --el-bg-color: var(--frieren-surface) !important;
+    --el-bg-color-overlay: var(--frieren-surface-strong) !important;
+    --el-fill-color-blank: transparent !important;
+    --el-fill-color-light: rgba(255, 250, 240, 0.56) !important;
+    --el-fill-color-lighter: rgba(255, 250, 240, 0.38) !important;
+    --el-border-color: rgba(70, 120, 181, 0.2) !important;
+    --el-border-color-light: rgba(70, 120, 181, 0.14) !important;
+    --el-border-color-extra-light: rgba(70, 120, 181, 0.1) !important;
+    color: var(--frieren-ink);
+}
+
+html.dark {
+    --app-bg-color: transparent !important;
+    --el-text-color-primary: var(--frieren-ink);
+    --el-text-color-regular: rgba(244, 247, 252, 0.88);
+    --el-text-color-secondary: var(--frieren-muted);
+    --el-text-color-placeholder: rgba(232, 240, 252, 0.46);
+    --el-fill-color-light: rgba(28, 39, 58, 0.62) !important;
+    --el-fill-color-lighter: rgba(28, 39, 58, 0.44) !important;
+    --el-border-color: rgba(154, 195, 242, 0.2) !important;
+    --el-border-color-light: rgba(154, 195, 242, 0.14) !important;
+    --el-border-color-extra-light: rgba(154, 195, 242, 0.1) !important;
+}
+
+html,
+body,
+#app,
+.app-shell,
+.app-main,
+.app-page-layout,
+.app-page-content {
+    background: transparent !important;
+}
+
+body {
+    min-height: 100%;
+    isolation: isolate;
+    background-color: var(--frieren-bg-color) !important;
+    color: var(--frieren-ink);
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+body::before {
+    z-index: -2;
+    background-image: linear-gradient(90deg, rgba(251, 240, 217, 0.72) 0%, rgba(251, 240, 217, 0.36) 28%, rgba(251, 240, 217, 0.08) 56%, rgba(45, 65, 95, 0.12) 100%),
+    linear-gradient(180deg, rgba(255, 250, 240, 0.22) 0%, rgba(255, 250, 240, 0.04) 44%, rgba(56, 48, 38, 0.16) 100%),
+    var(--frieren-bg-image),
+    var(--frieren-bg-fallback);
+    background-position: 62% center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+html.dark body::before {
+    background-image: linear-gradient(90deg, rgba(14, 21, 34, 0.74) 0%, rgba(14, 21, 34, 0.52) 34%, rgba(14, 21, 34, 0.26) 66%, rgba(14, 21, 34, 0.42) 100%),
+    linear-gradient(180deg, rgba(14, 21, 34, 0.44) 0%, rgba(14, 21, 34, 0.18) 48%, rgba(14, 21, 34, 0.52) 100%),
+    var(--frieren-bg-image),
+    var(--frieren-bg-fallback);
+}
+
+body::after {
+    z-index: -1;
+    opacity: 0.22;
+    background-image: radial-gradient(620px circle at 14% 12%, rgba(70, 120, 181, 0.16), transparent 62%),
+    radial-gradient(540px circle at 84% 88%, rgba(201, 150, 66, 0.16), transparent 60%);
+}
+
+@media (max-width: 700px), (orientation: portrait) {
+    body::before {
+        background-position: 66% 36%;
+    }
+}
+
+* {
+    scrollbar-color: var(--frieren-blue-soft) rgba(255, 250, 240, 0.45);
+}
+
+::selection {
+    color: #fff;
+    background: rgba(70, 120, 181, 0.62);
+}
+
+.app-nav {
+    overflow: hidden;
+    border-radius: 0 !important;
+    border-right-color: var(--frieren-border) !important;
+    background-image: linear-gradient(180deg, rgba(70, 120, 181, 0.08), transparent 34%, rgba(201, 150, 66, 0.06)) !important;
+}
+
+.app-brand {
+    display: flex;
+    min-height: 82px;
+    align-items: center;
+    justify-content: center;
+    color: var(--frieren-ink) !important;
+    border-bottom: 1px solid var(--frieren-border) !important;
+    font-weight: 800 !important;
+    letter-spacing: 0;
+}
+
+.app-brand::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 132px;
+    height: 54px;
+    background-image: var(--frieren-logo);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    filter: var(--frieren-logo-shadow);
+}
+
+.app-logo,
+.app-brand span {
+    display: none !important;
+}
+
+.app-menu {
+    --el-menu-bg-color: transparent;
+    --el-menu-hover-bg-color: transparent;
+    --el-menu-text-color: var(--frieren-muted);
+    --el-menu-active-color: var(--frieren-ink);
+}
+
+.app-menu .el-menu-item,
+.el-menu-item {
+    border: 1px solid transparent !important;
+    border-radius: 8px !important;
+    color: var(--frieren-muted) !important;
+    background-color: transparent !important;
+    letter-spacing: 0;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.app-menu .el-menu-item:not(.is-active):hover,
+.app-menu .el-menu-item:not(.is-active):focus {
+    color: var(--frieren-ink) !important;
+    border-color: var(--frieren-border) !important;
+    background: linear-gradient(90deg, rgba(70, 120, 181, 0.14), rgba(201, 150, 66, 0.1)) !important;
+}
+
+.app-menu .el-menu-item:not(.is-active):hover .el-icon,
+.app-menu .el-menu-item:not(.is-active):focus .el-icon {
+    color: var(--frieren-blue) !important;
+}
+
+.app-menu .el-menu-item.is-active,
+.el-menu-item.is-active {
+    color: var(--frieren-ink) !important;
+    border-color: var(--frieren-border-strong) !important;
+    background: linear-gradient(90deg, rgba(70, 120, 181, 0.22), rgba(201, 150, 66, 0.14)) !important;
+}
+
+.app-menu .el-menu-item.is-active .el-icon,
+.app-menu .el-menu-item.is-active span {
+    color: var(--frieren-ink) !important;
+}
+
+.page-header {
+    position: relative;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.page-header-heading::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 3px;
+    margin-top: 7px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--frieren-blue) 0 34px, var(--frieren-gold) 34px 46px, var(--frieren-ruby) 46px 56px);
+}
+
+.page-header-title,
+.list-week-title,
+h2,
+h3 {
+    color: var(--frieren-ink) !important;
+    letter-spacing: 0;
+    text-shadow: var(--frieren-title-shadow) !important;
+}
+
+.page-header-subtitle,
+.text-secondary {
+    color: var(--frieren-muted) !important;
+}
+
+.page-header .el-button {
+    box-shadow: none !important;
+}
+
+.page-header .el-button:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(.el-button--info) {
+    background-color: var(--frieren-control) !important;
+    border-color: var(--frieren-border) !important;
+    color: var(--frieren-ink) !important;
+}
+
+.page-header .el-button:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(.el-button--info):hover {
+    background-color: var(--frieren-control-hover) !important;
+    border-color: var(--frieren-border-strong) !important;
+    color: var(--frieren-blue) !important;
+}
+
+.el-card {
+    --el-card-bg-color: var(--frieren-surface);
+    border: 1px solid var(--frieren-border) !important;
+    border-radius: 12px !important;
+    background-color: var(--frieren-surface) !important;
+    box-shadow: var(--frieren-shadow) !important;
+}
+
+.el-card__header,
+.el-card__footer {
+    border-color: var(--frieren-border) !important;
+    background: linear-gradient(90deg, rgba(70, 120, 181, 0.1), rgba(201, 150, 66, 0.05) 48%, transparent);
+}
+
+.dashboard-section,
+.metric-item,
+.settings-glass-card,
+.settings-section,
+.segmented-tabs > .el-tabs__header .el-tabs__nav-wrap {
+    border-color: var(--frieren-border) !important;
+    background-color: var(--frieren-surface) !important;
+    box-shadow: var(--frieren-shadow);
+}
+
+.config-tabs .el-tabs__content {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.cover-below-meta {
+    padding: 3px 8px !important;
+    border-radius: 8px;
+    border: 1px solid var(--frieren-border);
+    background-color: var(--frieren-surface);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.el-button {
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+.el-button:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(.el-button--info) {
+    --el-button-bg-color: var(--frieren-control);
+    --el-button-border-color: var(--frieren-border);
+    --el-button-text-color: var(--frieren-ink);
+    --el-button-hover-bg-color: var(--frieren-control-hover);
+    --el-button-hover-border-color: var(--frieren-border-strong);
+    --el-button-hover-text-color: var(--frieren-blue);
+    background-color: var(--frieren-control) !important;
+    border-color: var(--frieren-border) !important;
+    color: var(--frieren-ink) !important;
+}
+
+.el-button:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(.el-button--info):hover {
+    background-color: var(--frieren-control-hover) !important;
+    border-color: var(--frieren-border-strong) !important;
+    color: var(--frieren-blue) !important;
+}
+
+.el-button.el-button--primary:not(.is-disabled).is-has-bg {
+    background-color: var(--frieren-blue) !important;
+    border-color: var(--frieren-blue) !important;
+    color: #fff !important;
+}
+
+.el-button.el-button--primary:not(.is-disabled).is-has-bg:hover {
+    background-color: var(--frieren-blue-hover) !important;
+    border-color: var(--frieren-blue-hover) !important;
+    color: #fff !important;
+}
+
+.el-button.el-button--success:not(.is-disabled).is-has-bg {
+    background-color: var(--frieren-moss) !important;
+    border-color: var(--frieren-moss) !important;
+    color: #fff !important;
+}
+
+.el-button.el-button--warning:not(.is-disabled).is-has-bg {
+    background-color: var(--frieren-gold) !important;
+    border-color: var(--frieren-gold) !important;
+    color: #2f2518 !important;
+}
+
+.el-button.el-button--danger:not(.is-disabled).is-has-bg {
+    background-color: var(--frieren-ruby) !important;
+    border-color: var(--frieren-ruby) !important;
+    color: #fff !important;
+}
+
+.el-button.is-text:not(.is-disabled).is-has-bg,
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner,
+.el-input-number > span[role="button"] {
+    background-color: var(--frieren-control) !important;
+}
+
+.el-button.is-text:not(.is-disabled).is-has-bg,
+.el-button.is-text:not(.is-disabled):not(.is-has-bg) {
+    color: var(--frieren-ink) !important;
+}
+
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner {
+    border-radius: 8px !important;
+    box-shadow: 0 0 0 1px var(--frieren-border) inset !important;
+    color: var(--frieren-ink) !important;
+}
+
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused,
+.el-textarea__inner:focus {
+    box-shadow: 0 0 0 1px var(--frieren-blue) inset, 0 0 0 3px rgba(70, 120, 181, 0.16) !important;
+}
+
+.el-input__inner,
+.el-textarea__inner,
+.el-select__selected-item {
+    color: var(--frieren-ink) !important;
+}
+
+.el-tabs__item {
+    color: var(--frieren-muted) !important;
+    font-weight: 600;
+}
+
+.el-tabs__item:hover,
+.el-tabs__item.is-active {
+    color: var(--frieren-blue) !important;
+}
+
+.segmented-tabs > .el-tabs__header .el-tabs__item.is-active {
+    border-radius: 7px !important;
+    color: var(--frieren-ink) !important;
+    background: linear-gradient(90deg, rgba(70, 120, 181, 0.22), rgba(201, 150, 66, 0.16)) !important;
+    box-shadow: inset 0 0 0 1px var(--frieren-border-strong) !important;
+}
+
+.el-switch.is-checked .el-switch__core {
+    border-color: var(--frieren-blue) !important;
+    background-color: var(--frieren-blue) !important;
+}
+
+.el-checkbox__input.is-checked .el-checkbox__inner,
+.el-radio__input.is-checked .el-radio__inner {
+    border-color: var(--frieren-blue) !important;
+    background-color: var(--frieren-blue) !important;
+}
+
+.el-checkbox__input.is-checked + .el-checkbox__label,
+.el-radio__input.is-checked + .el-radio__label {
+    color: var(--frieren-blue) !important;
+}
+
+.el-tag {
+    border-radius: 6px !important;
+}
+
+.el-table {
+    --el-table-bg-color: transparent;
+    --el-table-tr-bg-color: transparent;
+    --el-table-header-bg-color: var(--frieren-surface-soft);
+    --el-table-row-hover-bg-color: rgba(70, 120, 181, 0.1);
+    --el-table-border-color: var(--frieren-border);
+    background-color: transparent !important;
+    color: var(--frieren-ink) !important;
+}
+
+.el-table th.el-table__cell {
+    background-color: var(--frieren-surface-soft) !important;
+    color: var(--frieren-ink) !important;
+}
+
+.el-table td.el-table__cell {
+    background-color: transparent !important;
+}
+
+.el-table .el-table-fixed-column--left,
+.el-table .el-table-fixed-column--right {
+    background-color: var(--frieren-table-fixed-bg) !important;
+}
+
+.el-table--striped .el-table__body tr.el-table__row--striped td.el-table-fixed-column--left,
+.el-table--striped .el-table__body tr.el-table__row--striped td.el-table-fixed-column--right {
+    background-color: var(--frieren-table-fixed-stripe-bg) !important;
+}
+
+.el-table thead th.el-table-fixed-column--left,
+.el-table thead th.el-table-fixed-column--right {
+    background-color: var(--frieren-table-fixed-header-bg) !important;
+}
+
+.el-table__body tr.hover-row > td.el-table-fixed-column--left,
+.el-table__body tr.hover-row > td.el-table-fixed-column--right,
+.el-table__body tr:hover > td.el-table-fixed-column--left,
+.el-table__body tr:hover > td.el-table-fixed-column--right {
+    background-color: var(--frieren-table-fixed-hover-bg) !important;
+}
+
+.el-dialog,
+.el-message-box,
+.el-popover.el-popper,
+.el-dropdown__popper,
+.el-select__popper,
+.el-picker__popper {
+    border: 1px solid var(--frieren-border) !important;
+    border-radius: 12px !important;
+    background-color: var(--frieren-surface-strong) !important;
+    box-shadow: var(--frieren-shadow) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.el-dialog {
+    --el-dialog-bg-color: var(--frieren-surface-strong);
+}
+
+.el-dialog__title,
+.el-message-box__title {
+    color: var(--frieren-ink) !important;
+    letter-spacing: 0;
+}
+
+.el-dropdown-menu,
+.el-select-dropdown {
+    background-color: transparent !important;
+}
+
+.el-dropdown-menu__item,
+.el-select-dropdown__item {
+    color: var(--frieren-muted) !important;
+}
+
+.el-dropdown-menu__item:hover,
+.el-select-dropdown__item.hover,
+.el-select-dropdown__item:hover {
+    color: var(--frieren-blue) !important;
+    background-color: rgba(70, 120, 181, 0.12) !important;
+}
+
+#login-page img,
+#login-page img[src*="icon.svg"],
+#login-page .app-logo {
+    display: none !important;
+}
+
+#login-page #form {
+    width: min(340px, 88vw);
+    max-width: 340px;
+}
+
+#login-page #form > div:first-child::before {
+    content: "";
+    display: inline-block;
+    width: 196px;
+    height: 82px;
+    background-image: var(--frieren-logo);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    filter: var(--frieren-logo-shadow);
+}
+
+@media (max-width: 800px) {
+    .app-nav {
+        border-right: 0 !important;
+        border-bottom: 1px solid var(--frieren-border) !important;
+    }
+
+    .app-brand {
+        min-height: 52px;
+        border-bottom: 0 !important;
+    }
+
+    .app-brand::before {
+        width: 108px;
+        height: 44px;
+    }
+}

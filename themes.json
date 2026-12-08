@@ -27,6 +27,38 @@
       ]
     },
     {
+      "name": "葬送的芙莉莲",
+      "description": "葬送的芙莉莲风格主题，勇者小队夕阳壁纸与发光标题 Logo，搭配苍月草蓝与暖金旅途配色。",
+      "url": "https://ani-rss-css.wushuo.top/frieren/index.css",
+      "tags": [
+        "动漫"
+      ]
+    },
+    {
+      "name": "学生会也有洞！",
+      "description": "学生会也有洞！校园波普风主题，搭配朱红、晴空蓝与青柠绿元气配色。",
+      "url": "https://ani-rss-css.wushuo.top/seitokai-ni-mo-ana-wa-aru/index.css",
+      "tags": [
+        "动漫"
+      ]
+    },
+    {
+      "name": "尼古喵喵",
+      "description": "尼古喵喵街头暗巷猫娘主题，涂鸦琥珀黄 Logo 搭配薄荷青与晴空蓝配色。",
+      "url": "https://ani-rss-css.wushuo.top/nigumiaomiao/index.css",
+      "tags": [
+        "动漫"
+      ]
+    },
+    {
+      "name": "轻音少女",
+      "description": "放学后茶会暖木部室主题，搭配吉太红、奶油金与校服蓝配色。",
+      "url": "https://ani-rss-css.wushuo.top/k-on/index.css",
+      "tags": [
+        "动漫"
+      ]
+    },
+    {
       "name": "随机透明背景",
       "description": "随机二次元背景图透明主题，横屏/竖屏自适应随机图片，保留柔和渐变兜底。",
       "url": "https://ani-rss-css.wushuo.top/random-transparent/index.css",

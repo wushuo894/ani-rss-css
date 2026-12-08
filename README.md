@@ -44,6 +44,22 @@ bocchi-the-rock/
   index.css
   assets/
 
+frieren/
+  index.css
+  assets/
+
+seitokai-ni-mo-ana-wa-aru/
+  index.css
+  assets/
+
+nigumiaomiao/
+  index.css
+  assets/
+
+k-on/
+  index.css
+  assets/
+
 sakura-no-toki/
   index.css
   assets/
@@ -77,6 +93,10 @@ miuix/
 | Minecraft          | `minecraft/index.css`          | 我的世界风格主题，背景图、苦力怕 SVG 已本地化到 `minecraft/assets/`，背景优先使用 AVIF/WebP。                                                              |
 | Cyberpunk 2077     | `cyberpunk2077/index.css`      | 赛博朋克 2077 风格主题，使用 Cyberpunk.net 背景图和 Logo，本地化后配合扫描线与高对比控件。                                                                 |
 | Bocchi the Rock!   | `bocchi-the-rock/index.css`    | 孤独摇滚风格主题，使用官方 PC 壁纸、移动端主视觉图和 Logo，本地化后配合粉/黄/蓝乐队配色。                                                                  |
+| Sousou no Frieren  | `frieren/index.css`            | 葬送的芙莉莲风格主题，勇者小队夕阳壁纸与标题 Logo，搭配苍月草蓝与暖金旅途配色，自适应浅色与深色模式。                                                      |
+| 学生会也有洞！     | `seitokai-ni-mo-ana-wa-aru/index.css` | 学生会也有洞！校园波普风主题，搭配朱红、晴空蓝与青柠绿元气配色，自适应浅色与深色模式。                                                                |
+| 尼古喵喵           | `nigumiaomiao/index.css`       | 尼古喵喵街头暗巷猫娘主题，涂鸦琥珀黄 Logo 搭配薄荷青与晴空蓝配色，自适应浅色与深色模式。                                                                  |
+| 轻音少女 (K-ON!)   | `k-on/index.css`               | 放学后茶会暖木部室主题，搭配吉太红、奶油金与校服蓝配色，自适应浅色与深色模式。                                                                              |
 | Sakura no Toki     | `sakura-no-toki/index.css`     | 樱之刻风格主题，使用官网樱花主视觉图和 Logo，两张背景图会定时柔和切换。                                                                                    |
 | Sakura no Toki 2   | `sakura-no-toki-2/README.md`   | 樱之刻多壁纸主题，7 个角色变体共用根目录样式，桌面与移动端壁纸均提供 AVIF 和 WebP。                                                                        |
 | Senren Banka       | `senren-banka/index.css`       | 千恋＊万花风格主题，使用官网芳乃壁纸和 Logo，桌面/竖屏自适应，搭配朱红、金与青蓝和风配色。                                                                 |
@@ -112,6 +132,30 @@ Bocchi the Rock!：
 
 ```css
 @import url("https://ani-rss-css.wushuo.top/bocchi-the-rock/index.css");
+```
+
+葬送的芙莉莲：
+
+```css
+@import url("https://ani-rss-css.wushuo.top/frieren/index.css");
+```
+
+学生会也有洞！：
+
+```css
+@import url("https://ani-rss-css.wushuo.top/seitokai-ni-mo-ana-wa-aru/index.css");
+```
+
+尼古喵喵：
+
+```css
+@import url("https://ani-rss-css.wushuo.top/nigumiaomiao/index.css");
+```
+
+轻音少女：
+
+```css
+@import url("https://ani-rss-css.wushuo.top/k-on/index.css");
 ```
 
 Sakura no Toki：
