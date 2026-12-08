@@ -572,6 +572,11 @@ h3 {
     filter: var(--ngmm-logo-shadow);
 }
 
+#login-page .login-title,
+#login-page h2 {
+    display: none !important;
+}
+
 @media (max-width: 800px) {
     .app-nav {
         border-right: 0 !important;

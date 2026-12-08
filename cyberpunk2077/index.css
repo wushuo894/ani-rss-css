@@ -605,6 +605,7 @@ h3 {
     filter: drop-shadow(0 0 16px rgba(252, 238, 10, 0.45)) drop-shadow(0 0 24px rgba(0, 240, 255, 0.26)) drop-shadow(0 0 20px rgba(255, 42, 109, 0.2));
 }
 
+#login-page .login-title,
 #login-page h2 {
     display: none !important;
 }

@@ -723,6 +723,7 @@ html.dark .metric-icon.seeding {
     filter: drop-shadow(0 8px 22px rgba(159, 98, 120, 0.22));
 }
 
+#login-page .login-title,
 #login-page h2 {
     display: none !important;
 }

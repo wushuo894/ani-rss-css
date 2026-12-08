@@ -161,8 +161,9 @@ body:has(#login-page)::before {
     filter: drop-shadow(0 8px 22px rgba(51, 136, 187, 0.42));
 }
 
+#login-page .login-title,
 #login-page h2 {
-    display: none;
+    display: none !important;
 }
 
 #login-page .el-form-item {
