@@ -1,5 +1,5 @@
 import path from 'path'
-import {readdirSync} from 'node:fs'
+import {existsSync, readdirSync} from 'node:fs'
 import {defineConfig} from 'vite'
 import compression from 'vite-plugin-compression'
 
@@ -31,9 +31,59 @@ function findThemeEntries(directory, entries = {}) {
 
 const themeEntries = findThemeEntries(srcDir);
 
+/**
+ * 开发模式下将 /<theme>/... 映射到 /src/<theme>/...，
+ * 并对 CSS 请求自动附加 ?direct 以返回原始 text/css，方便直接在 ANI-RSS 中 @import 本地预览。
+ */
+function devThemeRewritePlugin() {
+    return {
+        name: 'ani-rss-dev-theme-rewrite',
+        configureServer(server) {
+            server.middlewares.use((req, res, next) => {
+                if (!req.url) {
+                    return next();
+                }
+
+                const [pathname, query = ''] = req.url.split('?');
+                if (
+                    pathname.startsWith('/@')
+                    || pathname.startsWith('/node_modules/')
+                    || pathname.startsWith('/src/')
+                    || pathname === '/themes.json'
+                ) {
+                    return next();
+                }
+
+                const cleanPath = pathname.replace(/^\/+/, '');
+                if (!cleanPath) {
+                    return next();
+                }
+
+                const targetFile = path.join(srcDir, cleanPath);
+                if (!existsSync(targetFile)) {
+                    return next();
+                }
+
+                const params = new URLSearchParams(query);
+                if (cleanPath.endsWith('.css') && !params.has('direct') && !params.has('import')) {
+                    params.set('direct', '');
+                }
+                const nextQuery = params.toString();
+                req.url = `/src/${cleanPath}${nextQuery ? `?${nextQuery}` : ''}`;
+                next();
+            });
+        }
+    };
+}
+
 export default defineConfig({
     base: './',
+    server: {
+        cors: true,
+        host: true,
+    },
     plugins: [
+        devThemeRewritePlugin(),
         compression({
             filter: true,
             // 输出压缩日志

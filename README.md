@@ -2,7 +2,7 @@
 
 这里收集了可直接用于 ANI-RSS 的自定义 CSS 主题。所有主题按英文目录存放在 `src/` 下，每个主题入口统一为 `index.css`，静态资源放在各自主题的 `assets/` 目录中。
 
-> 完整主题清单、标签与在线地址请直接查看 [`themes.json`](./themes.json) 或在 ANI-RSS 内置主题市场中浏览。
+> 完整主题清单、标签与在线地址请直接查看 [`themes.json`](themes.json) 或在 ANI-RSS 内置主题市场中浏览。
 
 ## 构建
 
