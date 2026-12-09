@@ -73,11 +73,7 @@ function themesJsonPlugin(buildBaseUrl) {
                     return next();
                 }
 
-                const address = server.httpServer?.address();
-                const port = typeof address === 'object' && address?.port
-                    ? address.port
-                    : (server.config.server.port || 5173);
-                const baseUrl = process.env.THEME_BASE_URL || `http://127.0.0.1:${port}`;
+                const baseUrl = process.env.THEME_BASE_URL || `http://${req.headers.host}`;
 
                 res.setHeader('Content-Type', 'application/json; charset=utf-8');
                 res.setHeader('Access-Control-Allow-Origin', '*');
@@ -140,54 +136,54 @@ export default defineConfig(({mode}) => {
     const buildBaseUrl = process.env.THEME_BASE_URL || env.THEME_BASE_URL || DEFAULT_THEME_BASE_URL;
 
     return {
-    base: './',
-    server: {
-        cors: true,
-        host: true,
-    },
-    plugins: [
-        themesJsonPlugin(buildBaseUrl),
-        devThemeRewritePlugin(),
-        compression({
-            filter: true,
-            // 输出压缩日志
-            verbose: true,
-            // 是否禁用压缩
-            disable: false,
-            // 对超过10KB的文件进行压缩
-            threshold: 1024,
-            // 使用gzip压缩
-            algorithm: 'gzip',
-            // 压缩后文件的扩展名
-            ext: '.gz'
-        }),
-    ],
-    build: {
-        outDir: 'dist',
-        emptyOutDir: true,
-        assetsInlineLimit: 0,
-        cssCodeSplit: true,
-        cssMinify: 'lightningcss',
-        chunkSizeWarningLimit: 1024,
-        rollupOptions: {
-            input: themeEntries,
-            output: {
-                entryFileNames: '[name]',
-                assetFileNames: (assetInfo) => {
-                    let {originalFileName} = assetInfo;
-                    let normalized = originalFileName.replace(/^src[\\/]/, '');
+        base: './',
+        server: {
+            cors: true,
+            host: true,
+        },
+        plugins: [
+            themesJsonPlugin(buildBaseUrl),
+            devThemeRewritePlugin(),
+            compression({
+                filter: true,
+                // 输出压缩日志
+                verbose: true,
+                // 是否禁用压缩
+                disable: false,
+                // 对超过10KB的文件进行压缩
+                threshold: 1024,
+                // 使用gzip压缩
+                algorithm: 'gzip',
+                // 压缩后文件的扩展名
+                ext: '.gz'
+            }),
+        ],
+        build: {
+            outDir: 'dist',
+            emptyOutDir: true,
+            assetsInlineLimit: 0,
+            cssCodeSplit: true,
+            cssMinify: 'lightningcss',
+            chunkSizeWarningLimit: 1024,
+            rollupOptions: {
+                input: themeEntries,
+                output: {
+                    entryFileNames: '[name]',
+                    assetFileNames: (assetInfo) => {
+                        let {originalFileName} = assetInfo;
+                        let normalized = originalFileName.replace(/^src[\\/]/, '');
 
-                    let extname = path.extname(normalized);
+                        let extname = path.extname(normalized);
 
-                    if (['.css', '.js'].includes(extname)) {
-                        return normalized;
-                    }
+                        if (['.css', '.js'].includes(extname)) {
+                            return normalized;
+                        }
 
-                    let dir = path.dirname(normalized);
-                    return `${dir}/[name]-[hash].[ext]`
-                },
+                        let dir = path.dirname(normalized);
+                        return `${dir}/[name]-[hash].[ext]`
+                    },
+                }
             }
         }
-    }
     };
 })
