@@ -4,6 +4,7 @@ import {defineConfig} from 'vite'
 import compression from 'vite-plugin-compression'
 
 let dirname = import.meta.dirname;
+let srcDir = path.join(dirname, 'src');
 
 const ignoredDirectories = new Set(['.git', '.idea', '.vscode', 'dist', 'node_modules']);
 
@@ -19,7 +20,7 @@ function findThemeEntries(directory, entries = {}) {
         if (['index.css', 'index.js'].includes(item.name)) {
             const filename = path.join(directory, item.name);
 
-            const entryName = path.relative(dirname, filename)
+            const entryName = path.relative(srcDir, filename)
 
             entries[entryName] = filename;
         }
@@ -28,7 +29,7 @@ function findThemeEntries(directory, entries = {}) {
     return entries;
 }
 
-const themeEntries = findThemeEntries(dirname);
+const themeEntries = findThemeEntries(srcDir);
 
 export default defineConfig({
     base: './',
@@ -60,14 +61,15 @@ export default defineConfig({
                 entryFileNames: '[name]',
                 assetFileNames: (assetInfo) => {
                     let {originalFileName} = assetInfo;
+                    let normalized = originalFileName.replace(/^src[\\/]/, '');
 
-                    let extname = path.extname(originalFileName);
+                    let extname = path.extname(normalized);
 
                     if (['.css', '.js'].includes(extname)) {
-                        return originalFileName;
+                        return normalized;
                     }
 
-                    let dir = path.dirname(originalFileName);
+                    let dir = path.dirname(normalized);
                     return `${dir}/[name]-[hash].[ext]`
                 },
             }
