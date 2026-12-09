@@ -1,10 +1,11 @@
 import path from 'path'
-import {existsSync, readdirSync} from 'node:fs'
-import {defineConfig} from 'vite'
+import {existsSync, readdirSync, readFileSync, writeFileSync} from 'node:fs'
+import {defineConfig, loadEnv} from 'vite'
 import compression from 'vite-plugin-compression'
 
 let dirname = import.meta.dirname;
 let srcDir = path.join(dirname, 'src');
+const DEFAULT_THEME_BASE_URL = 'https://ani-rss-css.wushuo.top';
 
 const ignoredDirectories = new Set(['.git', '.idea', '.vscode', 'dist', 'node_modules']);
 
@@ -30,6 +31,64 @@ function findThemeEntries(directory, entries = {}) {
 }
 
 const themeEntries = findThemeEntries(srcDir);
+
+function renderThemesJson(baseUrl) {
+    const cleanBase = String(baseUrl || DEFAULT_THEME_BASE_URL).replace(/\/+$/, '');
+    const raw = readFileSync(path.join(dirname, 'themes.json'), 'utf-8');
+    const data = JSON.parse(raw);
+
+    if (Array.isArray(data.themes)) {
+        data.themes = data.themes.map((theme) => {
+            if (!theme?.url || /^https?:\/\//i.test(theme.url)) {
+                return theme;
+            }
+            const cleanPath = String(theme.url).replace(/^\/+/, '');
+            return {
+                ...theme,
+                url: `${cleanBase}/${cleanPath}`,
+            };
+        });
+    }
+
+    return `${JSON.stringify(data, null, 2)}\n`;
+}
+
+/**
+ * 动态生成 themes.json：
+ * - dev 模式：自动注入当前 http://127.0.0.1:<port>（可通过命令行 THEME_BASE_URL 覆盖）
+ * - build 模式：优先读取命令行 THEME_BASE_URL，其次读取 .env / .env.local 中的 THEME_BASE_URL
+ */
+function themesJsonPlugin(buildBaseUrl) {
+    let resolvedOutDir = path.join(dirname, 'dist');
+
+    return {
+        name: 'ani-rss-themes-json',
+        configResolved(config) {
+            resolvedOutDir = path.resolve(config.root, config.build.outDir);
+        },
+        configureServer(server) {
+            server.middlewares.use((req, res, next) => {
+                const pathname = req.url?.split('?')[0];
+                if (pathname !== '/themes.json') {
+                    return next();
+                }
+
+                const address = server.httpServer?.address();
+                const port = typeof address === 'object' && address?.port
+                    ? address.port
+                    : (server.config.server.port || 5173);
+                const baseUrl = process.env.THEME_BASE_URL || `http://127.0.0.1:${port}`;
+
+                res.setHeader('Content-Type', 'application/json; charset=utf-8');
+                res.setHeader('Access-Control-Allow-Origin', '*');
+                res.end(renderThemesJson(baseUrl));
+            });
+        },
+        closeBundle() {
+            writeFileSync(path.join(resolvedOutDir, 'themes.json'), renderThemesJson(buildBaseUrl), 'utf-8');
+        }
+    };
+}
 
 /**
  * 开发模式下将 /<theme>/... 映射到 /src/<theme>/...，
@@ -76,13 +135,18 @@ function devThemeRewritePlugin() {
     };
 }
 
-export default defineConfig({
+export default defineConfig(({mode}) => {
+    const env = loadEnv(mode, dirname, '');
+    const buildBaseUrl = process.env.THEME_BASE_URL || env.THEME_BASE_URL || DEFAULT_THEME_BASE_URL;
+
+    return {
     base: './',
     server: {
         cors: true,
         host: true,
     },
     plugins: [
+        themesJsonPlugin(buildBaseUrl),
         devThemeRewritePlugin(),
         compression({
             filter: true,
@@ -125,4 +189,5 @@ export default defineConfig({
             }
         }
     }
+    };
 })
