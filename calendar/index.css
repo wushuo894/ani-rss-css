@@ -787,3 +787,32 @@ html.dark .el-table__body tr:hover > td.el-table-fixed-column--left,
 html.dark .el-table__body tr:hover > td.el-table-fixed-column--right {
     background-color: #2d3034 !important;
 }
+
+/* ================= 按钮组 / 分裂按钮拼接修复 ================= */
+html .el-button-group > .el-button:first-child:not(:last-child) {
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+html .el-button-group > .el-button:last-child:not(:first-child) {
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+}
+
+html .el-button-group > .el-button:not(:first-child):not(:last-child) {
+    border-radius: 0 !important;
+}
+
+html .el-button-group > .el-button + .el-button {
+    margin-left: 0 !important;
+}
+
+html .el-button-group > .el-dropdown__caret-button {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+}
+
+html .el-button-group > .el-button:hover,
+html .el-button-group > .el-button:active {
+    transform: none !important;
+}
