@@ -62,7 +62,7 @@ html:root:not(.dark) {
     --ani-btn-active-bg: #E6EAEF;
     --ani-btn-shadow: 0 1px 0 rgba(31, 35, 40, .04), inset 0 1px 0 rgba(255, 255, 255, .25);
 
-    --ani-primary-bg: #1F883D;      /* 那只绿色按钮 */
+    --ani-primary-bg: #1F883D; /* 那只绿色按钮 */
     --ani-primary-hover: #1A7F37;
     --ani-primary-border: rgba(31, 35, 40, .15);
 
@@ -194,9 +194,8 @@ body::before {
     z-index: -50;
     pointer-events: none;
     background-color: var(--ani-sq);
-    background-image:
-        repeating-linear-gradient(90deg, var(--ani-gap) 0 3px, transparent 3px 13px),
-        repeating-linear-gradient(0deg, var(--ani-gap) 0 3px, transparent 3px 13px);
+    background-image: repeating-linear-gradient(90deg, var(--ani-gap) 0 3px, transparent 3px 13px),
+    repeating-linear-gradient(0deg, var(--ani-gap) 0 3px, transparent 3px 13px);
     -webkit-mask-image: linear-gradient(180deg, #000 0, #000 28%, transparent 76%);
     mask-image: linear-gradient(180deg, #000 0, #000 28%, transparent 76%);
 }

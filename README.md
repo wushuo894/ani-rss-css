@@ -1,6 +1,7 @@
 # ANI-RSS Custom CSS
 
-这里收集了可直接用于 ANI-RSS 的自定义 CSS 主题。所有主题按英文目录存放在 `src/` 下，每个主题入口统一为 `index.css`，静态资源放在各自主题的 `assets/` 目录中。
+这里收集了可直接用于 ANI-RSS 的自定义 CSS 主题。所有主题按英文目录存放在 `src/` 下，每个主题入口统一为 `index.css`
+，静态资源放在各自主题的 `assets/` 目录中。
 
 > 完整主题清单、标签与在线地址请直接查看 [`themes.json`](themes.json) 或在 ANI-RSS 内置主题市场中浏览。
 
@@ -11,7 +12,8 @@ pnpm install
 pnpm build
 ```
 
-构建会递归扫描 `src/` 下所有主题的 `index.css` / `index.js`，将本地 `@import` 模块合并、压缩后平铺输出到 `dist/`（保持 `<theme>/index.css` 与 `assets/` 的目录结构），并复制 `themes.json` 至 `dist/`。部署时将 `dist/` 作为站点根目录即可。
+构建会递归扫描 `src/` 下所有主题的 `index.css` / `index.js`，将本地 `@import` 模块合并、压缩后平铺输出到 `dist/`（保持
+`<theme>/index.css` 与 `assets/` 的目录结构），并复制 `themes.json` 至 `dist/`。部署时将 `dist/` 作为站点根目录即可。
 
 ## 使用方法
 

@@ -25,20 +25,20 @@
 
 /* ==================== 可调 ==================== */
 #login-page {
-    --gs-gold: #DEBC60;          /* 金色点缀：焦点边框、勾选框、按钮文字 */
-    --gs-btn: #393B40;           /* 登录按钮底色 */
+    --gs-gold: #DEBC60; /* 金色点缀：焦点边框、勾选框、按钮文字 */
+    --gs-btn: #393B40; /* 登录按钮底色 */
     --gs-btn-hover: #4D4F53;
-    --gs-card-w: 670px;          /* 卡片宽度，窄屏自动缩 */
-    --gs-field-w: 548px;         /* 输入框与按钮的宽度 */
+    --gs-card-w: 670px; /* 卡片宽度，窄屏自动缩 */
+    --gs-field-w: 548px; /* 输入框与按钮的宽度 */
     --gs-radius: 16px;
     --gs-font: "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei",
-               "Source Han Sans SC", "Noto Sans CJK SC", sans-serif;
+    "Source Han Sans SC", "Noto Sans CJK SC", sans-serif;
 
     /* 顶上的字标。默认拿文字排出来，见下面「换 logo」 */
     --gs-logo-text: "miHoYo";
     --gs-logo-img: none;
     --gs-logo-font: "Century Gothic", "Futura", "Poppins", "Avenir Next",
-                    "Segoe UI", "Trebuchet MS", sans-serif;
+    "Segoe UI", "Trebuchet MS", sans-serif;
 }
 
 /* ==================== 兜底天空 ====================
@@ -56,8 +56,8 @@
     inset: 0;
     z-index: -60;
     background: linear-gradient(180deg,
-        #06356F 0%, #2D6BB4 12%, #3A7CC4 22%, #318FD9 34%,
-        #4AAAE7 44%, #69C4FD 54%, #9CD2F6 74%, #BFDDF3 100%);
+    #06356F 0%, #2D6BB4 12%, #3A7CC4 22%, #318FD9 34%,
+    #4AAAE7 44%, #69C4FD 54%, #9CD2F6 74%, #BFDDF3 100%);
 }
 
 /* ==================== 卡片 ==================== */
@@ -111,8 +111,8 @@
 #login-page #form > div:first-child,
 #login-page .login-logo-wrap {
     height: 48px;
-    margin-bottom: 38px;   /* 原来标题占的那段间距，归它 */
-    font-size: 0;                    /* 吃掉原图标周围的空白节点 */
+    margin-bottom: 38px; /* 原来标题占的那段间距，归它 */
+    font-size: 0; /* 吃掉原图标周围的空白节点 */
     text-align: center;
     background: var(--gs-logo-img) center / auto 44px no-repeat;
 }
@@ -178,7 +178,7 @@
 #login-page .el-input__wrapper.is-focus,
 #login-page .el-input__wrapper:focus-within {
     box-shadow: 0 0 0 1px var(--gs-gold) inset,
-                0 0 0 4px rgba(222, 188, 96, .16);
+    0 0 0 4px rgba(222, 188, 96, .16);
 }
 
 #login-page .el-input__inner {
@@ -341,7 +341,7 @@
     font-size: 22px;
     font-weight: 600;
     letter-spacing: .28em;
-    text-indent: .28em;   /* 补掉字距在末尾多出来的那一格 */
+    text-indent: .28em; /* 补掉字距在末尾多出来的那一格 */
 }
 
 /* ==================== 其他方式登录 ====================
@@ -364,9 +364,8 @@
     color: #A6A9AE;
     pointer-events: none;
     /* 文字两侧各一条到头的细线 */
-    background:
-        linear-gradient(#E6E8EB, #E6E8EB) left center / calc(50% - 52px) 1px no-repeat,
-        linear-gradient(#E6E8EB, #E6E8EB) right center / calc(50% - 52px) 1px no-repeat;
+    background: linear-gradient(#E6E8EB, #E6E8EB) left center / calc(50% - 52px) 1px no-repeat,
+    linear-gradient(#E6E8EB, #E6E8EB) right center / calc(50% - 52px) 1px no-repeat;
 }
 
 /* 扫码 / 消息 / 账号三个圈。内联 SVG，不请求外部图 */
@@ -393,10 +392,9 @@
     font-weight: 500;
     font-family: var(--gs-font);
     /* 一圈实描边 + 一层外扩阴影：白字压在深路面和亮云上都还剥得开 */
-    text-shadow:
-        0 1px 0 rgba(4, 22, 48, .85), 0 -1px 0 rgba(4, 22, 48, .85),
-        1px 0 0 rgba(4, 22, 48, .85), -1px 0 0 rgba(4, 22, 48, .85),
-        0 2px 10px rgba(4, 22, 48, .6);
+    text-shadow: 0 1px 0 rgba(4, 22, 48, .85), 0 -1px 0 rgba(4, 22, 48, .85),
+    1px 0 0 rgba(4, 22, 48, .85), -1px 0 0 rgba(4, 22, 48, .85),
+    0 2px 10px rgba(4, 22, 48, .6);
 }
 
 #login-view .footer .el-link:hover,

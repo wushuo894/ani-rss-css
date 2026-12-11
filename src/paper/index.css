@@ -52,8 +52,8 @@ html:root:not(.dark) {
     --el-fill-color-extra-light: #FCFBF9;
     --el-fill-color-blank: #FFFFFF;
 
-    --ani-rule: rgba(35, 33, 30, .045);   /* 稿纸横纹 */
-    --ani-grain: rgba(35, 33, 30, .035);  /* 颗粒 */
+    --ani-rule: rgba(35, 33, 30, .045); /* 稿纸横纹 */
+    --ani-grain: rgba(35, 33, 30, .035); /* 颗粒 */
 }
 
 /* ---------- 深色 ---------- */
@@ -166,11 +166,8 @@ body::before {
     inset: 0;
     z-index: -50;
     pointer-events: none;
-    background-image:
-        /* 颗粒 */
-        radial-gradient(var(--ani-grain) .5px, transparent .5px),
-        /* 横纹 */
-        repeating-linear-gradient(to bottom,
+    background-image: /* 颗粒 */ radial-gradient(var(--ani-grain) .5px, transparent .5px),
+        /* 横纹 */ repeating-linear-gradient(to bottom,
             transparent 0 27px, var(--ani-rule) 27px 28px);
     background-size: 3px 3px, 100% 28px;
 }

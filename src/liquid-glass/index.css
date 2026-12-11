@@ -21,7 +21,7 @@
 
 /* ---------- 浅色 ---------- */
 html:root:not(.dark) {
-    --el-color-primary: #5E5CE6 !important;   /* SF 紫蓝 */
+    --el-color-primary: #5E5CE6 !important; /* SF 紫蓝 */
     --el-color-primary-light-3: #8785EE;
     --el-color-primary-light-5: #A5A4F3;
     --el-color-primary-light-7: #C7C6F8;
@@ -165,7 +165,7 @@ html.dark:root {
 }
 
 html:root, html.dark:root {
-    --lg-blur: 22px;      /* ⚙️ 面板模糊 */
+    --lg-blur: 22px; /* ⚙️ 面板模糊 */
     --lg-sat: 190%;
 
     /* ⚙️ 折射带 —— 整套效果的身份证，想退回普通毛玻璃就把这两行设成 none。
@@ -174,27 +174,25 @@ html:root, html.dark:root {
        伪元素 + mask 挖出来的带子是硬边，放大看就是一圈白描边，不是透镜。
        上下亮、左右暗 —— 光从上方进入玻璃，侧面法线朝外接不到光。
        上缘偏冷、下缘偏暖 —— 蓝光折射角大，先于红光离开玻璃。 */
-    --lg-rim:
-        inset 0 1px 0 var(--lg-spec-top),
-        inset 0 -1px 0 var(--lg-spec-bottom),
-        inset 0 8px 16px -9px var(--lg-fringe-cool),
-        inset 0 -8px 16px -9px var(--lg-fringe-warm),
-        inset 10px 0 20px -15px var(--lg-spec-side),
-        inset -10px 0 20px -15px var(--lg-spec-side);
+    --lg-rim: inset 0 1px 0 var(--lg-spec-top),
+    inset 0 -1px 0 var(--lg-spec-bottom),
+    inset 0 8px 16px -9px var(--lg-fringe-cool),
+    inset 0 -8px 16px -9px var(--lg-fringe-warm),
+    inset 10px 0 20px -15px var(--lg-spec-side),
+    inset -10px 0 20px -15px var(--lg-spec-side);
     /* 胶囊控件只有 32px 高，大带子会把整颗按钮吃满 */
-    --lg-rim-sm:
-        inset 0 1px 0 var(--lg-spec-top),
-        inset 0 -1px 0 var(--lg-spec-bottom),
-        inset 0 4px 7px -5px var(--lg-fringe-cool),
-        inset 0 -4px 7px -5px var(--lg-fringe-warm),
-        inset 5px 0 9px -8px var(--lg-spec-side),
-        inset -5px 0 9px -8px var(--lg-spec-side);
+    --lg-rim-sm: inset 0 1px 0 var(--lg-spec-top),
+    inset 0 -1px 0 var(--lg-spec-bottom),
+    inset 0 4px 7px -5px var(--lg-fringe-cool),
+    inset 0 -4px 7px -5px var(--lg-fringe-warm),
+    inset 5px 0 9px -8px var(--lg-spec-side),
+    inset -5px 0 9px -8px var(--lg-spec-side);
 
     /* 同心圆角：内 = 外 − 内边距（Apple HIG 的 concentric 规则） */
     --lg-r: 22px;
     --lg-pad: 14px;
     --lg-r-in: calc(var(--lg-r) - var(--lg-pad));
-    --lg-r-pill: 999px;   /* 胶囊 = 高度 ÷ 2，交给 999px 自动取 */
+    --lg-r-pill: 999px; /* 胶囊 = 高度 ÷ 2，交给 999px 自动取 */
 
     --el-border-radius-small: 10px;
     --el-border-radius-base: var(--lg-r);
@@ -217,7 +215,7 @@ html .title-h2,
 html .list-week-title,
 html .cover-title {
     font-weight: 600;
-    letter-spacing: -.018em;   /* Apple 的 display 字距是负的 */
+    letter-spacing: -.018em; /* Apple 的 display 字距是负的 */
 }
 
 html .el-button,
@@ -253,12 +251,11 @@ body::before {
     /* 五团，铺满整块画布。四角各一团、正中补一团 ——
        内容区正好落在画面中央，只在四角放色块等于给白墙镶了个花边，
        卡片底下还是白的，玻璃就永远浮不起来。 */
-    background-image:
-        radial-gradient(46% 52% at 10% 12%, var(--lg-mesh-1), transparent 70%),
-        radial-gradient(44% 50% at 92% 8%, var(--lg-mesh-2), transparent 68%),
-        radial-gradient(52% 56% at 82% 88%, var(--lg-mesh-3), transparent 70%),
-        radial-gradient(46% 50% at 14% 92%, var(--lg-mesh-4), transparent 66%),
-        radial-gradient(50% 44% at 50% 48%, var(--lg-mesh-5), transparent 72%);
+    background-image: radial-gradient(46% 52% at 10% 12%, var(--lg-mesh-1), transparent 70%),
+    radial-gradient(44% 50% at 92% 8%, var(--lg-mesh-2), transparent 68%),
+    radial-gradient(52% 56% at 82% 88%, var(--lg-mesh-3), transparent 70%),
+    radial-gradient(46% 50% at 14% 92%, var(--lg-mesh-4), transparent 66%),
+    radial-gradient(50% 44% at 50% 48%, var(--lg-mesh-5), transparent 72%);
     filter: blur(26px);
     animation: lg-drift-a 47s ease-in-out infinite alternate;
 }
@@ -268,22 +265,29 @@ body::before {
    背后只有平滑渐变的话，模糊前后一个样，再多 backdrop-filter 也读不出玻璃。
    一张 22px 的细网压在下面，面板内是一片柔光、面板外线条清晰，边界立刻成立。 */
 body::after {
-    background-image:
-        repeating-linear-gradient(0deg, var(--lg-grid) 0 1px, transparent 1px 22px),
-        repeating-linear-gradient(90deg, var(--lg-grid) 0 1px, transparent 1px 22px);
+    background-image: repeating-linear-gradient(0deg, var(--lg-grid) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(90deg, var(--lg-grid) 0 1px, transparent 1px 22px);
     /* 和色块层错开周期，两层永远不会同时回到起点，看不出循环 */
     animation: lg-drift-b 71s ease-in-out infinite alternate;
 }
 
 @keyframes lg-drift-a {
-    0%   { transform: translate3d(0, 0, 0) scale(1); }
-    100% { transform: translate3d(6%, 4%, 0) scale(1.18) rotate(6deg); }
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+        transform: translate3d(6%, 4%, 0) scale(1.18) rotate(6deg);
+    }
 }
 
 /* 网格只平移不缩放不旋转 —— 转起来会看出摩尔纹，缩放会让线宽跳变 */
 @keyframes lg-drift-b {
-    0%   { transform: translate3d(0, 0, 0); }
-    100% { transform: translate3d(22px, 22px, 0); }
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(22px, 22px, 0);
+    }
 }
 
 /* =========================================================================
@@ -324,7 +328,7 @@ html #login-page #form::before {
     /* 纵向半径写死 px 不写百分比：百分比会让弧光高度跟着卡片宽度长，
        460px 宽的卡上半截会整个发白。厚度得和宽度脱钩。 */
     background: radial-gradient(150% 42px at 50% -8px,
-        var(--lg-sheen) 0%, transparent 72%);
+    var(--lg-sheen) 0%, transparent 72%);
 }
 
 /* 弹窗要比卡片实一点：里面是表单，底下再花就没法填了 */
@@ -389,7 +393,7 @@ html .el-popconfirm .el-button {
 html .el-popconfirm .el-button::before {
     /* 28px 高的小按钮，弧光太大会铺满整颗，改小一些 */
     background: radial-gradient(100% 10px at 50% -2px,
-        var(--lg-sheen) 0%, transparent 68%) !important;
+    var(--lg-sheen) 0%, transparent 68%) !important;
 }
 
 html .el-popconfirm .el-button:hover {
@@ -473,9 +477,8 @@ html .el-card__body {
 
 html .el-card:hover {
     transform: translateY(-2px);
-    box-shadow:
-        var(--lg-rim),
-        var(--lg-shadow-lift);
+    box-shadow: var(--lg-rim),
+    var(--lg-shadow-lift);
 }
 
 /* 同心圆角：海报的圆角 = 卡片圆角 − 卡片内边距 */
@@ -500,14 +503,13 @@ html .el-button.is-text:not(.is-disabled).is-has-bg {
     color: var(--el-text-color-primary);
     backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
     -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
-    box-shadow:
-        var(--lg-rim-sm),
-        var(--lg-shadow);
+    box-shadow: var(--lg-rim-sm),
+    var(--lg-shadow);
     /* transform 走弹簧，颜色走普通缓动 —— 弹簧作用在颜色上会看起来发抖 */
     transition: transform .34s var(--lg-spring),
-                background-color .2s var(--lg-ease),
-                box-shadow .28s var(--lg-ease),
-                color .2s var(--lg-ease);
+    background-color .2s var(--lg-ease),
+    box-shadow .28s var(--lg-ease),
+    color .2s var(--lg-ease);
 }
 
 /* 胶囊顶缘那道弧光。按钮是玻璃里最小的一块，也最需要这道光把「厚度」交代出来 */
@@ -519,7 +521,7 @@ html .el-button::before {
     border-radius: inherit;
     pointer-events: none;
     background: radial-gradient(140% 15px at 50% -3px,
-        var(--lg-sheen) 0%, transparent 72%);
+    var(--lg-sheen) 0%, transparent 72%);
 }
 
 html .el-button > span,
@@ -533,9 +535,8 @@ html .el-button.is-text:not(.is-disabled).is-has-bg:hover {
     background-color: var(--el-fill-color-dark);
     color: var(--el-color-primary);
     transform: translateY(-1px);
-    box-shadow:
-        var(--lg-rim-sm),
-        var(--lg-shadow-lift);
+    box-shadow: var(--lg-rim-sm),
+    var(--lg-shadow-lift);
 }
 
 /* 按下：Apple 的规格就是 scale(.95)，松手靠弹簧弹回 */
@@ -548,10 +549,9 @@ html .el-button--primary,
 html .el-button--primary.is-text:not(.is-disabled).is-has-bg {
     background-color: var(--el-color-primary);
     color: #FFFFFF;
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, .45),
-        inset 0 -1px 0 rgba(255, 255, 255, .15),
-        0 10px 28px -10px var(--el-color-primary);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45),
+    inset 0 -1px 0 rgba(255, 255, 255, .15),
+    0 10px 28px -10px var(--el-color-primary);
 }
 
 html .el-button--primary:hover,
@@ -588,9 +588,8 @@ html .el-input-number {
     background-color: var(--el-fill-color-light);
     backdrop-filter: blur(14px) saturate(160%);
     -webkit-backdrop-filter: blur(14px) saturate(160%);
-    box-shadow:
-        var(--lg-rim-sm),
-        0 2px 10px -6px rgba(31, 38, 135, .3);
+    box-shadow: var(--lg-rim-sm),
+    0 2px 10px -6px rgba(31, 38, 135, .3);
     transition: box-shadow .24s var(--lg-ease), background-color .24s var(--lg-ease);
 }
 
@@ -604,10 +603,9 @@ html .el-select__wrapper.is-focused,
 html .el-select__wrapper:hover,
 html .el-textarea__inner:focus {
     background-color: var(--el-fill-color);
-    box-shadow:
-        var(--lg-rim-sm),
-        0 0 0 2px color-mix(in srgb, var(--el-color-primary) 45%, transparent),
-        0 4px 16px -8px var(--el-color-primary);
+    box-shadow: var(--lg-rim-sm),
+    0 0 0 2px color-mix(in srgb, var(--el-color-primary) 45%, transparent),
+    0 4px 16px -8px var(--el-color-primary);
 }
 
 /* ================= 标签：着色玻璃小胶囊 ================= */
@@ -617,8 +615,7 @@ html .el-tag {
     background-color: color-mix(in srgb, currentColor 14%, transparent);
     backdrop-filter: blur(8px) saturate(170%);
     -webkit-backdrop-filter: blur(8px) saturate(170%);
-    box-shadow:
-        var(--lg-rim-sm);
+    box-shadow: var(--lg-rim-sm);
 }
 
 /* ================= 顶栏 / 周分组 ================= */
@@ -627,9 +624,8 @@ html .el-tag {
     background-color: var(--el-fill-color-lighter);
     backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
     -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
-    box-shadow:
-        var(--lg-rim),
-        var(--lg-shadow);
+    box-shadow: var(--lg-rim),
+    var(--lg-shadow);
 }
 
 html .list-week-title {
@@ -676,9 +672,8 @@ html .cover-score {
     background-color: var(--el-dialog-bg-color);
     backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
     -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
-    box-shadow:
-        var(--lg-rim),
-        var(--lg-shadow-lift);
+    box-shadow: var(--lg-rim),
+    var(--lg-shadow-lift);
 }
 
 #login-page .title-h2 {

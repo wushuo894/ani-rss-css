@@ -5,7 +5,7 @@
  * 强制深色：不跟随明暗切换
  */
 html:root, html.dark:root {
-    --ani-bg-blur: 3px;      /* 夜幕款默认给一点模糊，前景更干净 */
+    --ani-bg-blur: 3px; /* 夜幕款默认给一点模糊，前景更干净 */
     --ani-bg-scale: 1.06;
     --ani-bg-bright: .8;
     --ani-panel-blur: 20px;
@@ -48,10 +48,9 @@ body::after {
     inset: 0;
     z-index: -49;
     pointer-events: none;
-    background:
-        radial-gradient(120% 90% at 50% 0%, rgba(70, 45, 140, .35), transparent 70%),
-        radial-gradient(140% 100% at 50% 100%, rgba(10, 7, 20, .9), transparent 65%),
-        linear-gradient(180deg, rgba(12, 9, 24, .62), rgba(8, 6, 16, .84));
+    background: radial-gradient(120% 90% at 50% 0%, rgba(70, 45, 140, .35), transparent 70%),
+    radial-gradient(140% 100% at 50% 100%, rgba(10, 7, 20, .9), transparent 65%),
+    linear-gradient(180deg, rgba(12, 9, 24, .62), rgba(8, 6, 16, .84));
 }
 
 html:root, html.dark:root {

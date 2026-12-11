@@ -138,11 +138,21 @@ body::after {
 }
 
 @keyframes ani-crt-flicker {
-    0%, 92%, 100% { opacity: .35; }
-    93% { opacity: .22; }
-    94% { opacity: .4; }
-    95% { opacity: .26; }
-    96% { opacity: .37; }
+    0%, 92%, 100% {
+        opacity: .35;
+    }
+    93% {
+        opacity: .22;
+    }
+    94% {
+        opacity: .4;
+    }
+    95% {
+        opacity: .26;
+    }
+    96% {
+        opacity: .37;
+    }
 }
 
 /* ================= 按钮：[ 方括号 ] + 反色 ================= */
@@ -282,8 +292,12 @@ html .logs-page {
 }
 
 @keyframes ani-caret {
-    0%, 50% { opacity: 1; }
-    51%, 100% { opacity: 0; }
+    0%, 50% {
+        opacity: 1;
+    }
+    51%, 100% {
+        opacity: 0;
+    }
 }
 
 ::-webkit-scrollbar {

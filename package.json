@@ -4,11 +4,11 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build"
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs"
   },
   "devDependencies": {
-    "vite": "^8.4.1",
-    "vite-plugin-compression": "^0.5.1"
+    "esbuild": "^0.28.2",
+    "lightningcss": "^1.33.0"
   }
 }

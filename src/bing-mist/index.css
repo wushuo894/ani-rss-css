@@ -9,7 +9,7 @@
  * 网速慢或流量敏感：把 size=UHD 改成 size=1920x1080，一张从 3~5MB 降到 300KB 左右
  */
 html:root, html.dark:root {
-    --ani-bg-blur: 0px;      /* 4K 图默认不糊，想要雾面感调 4~8px */
+    --ani-bg-blur: 0px; /* 4K 图默认不糊，想要雾面感调 4~8px */
     --ani-bg-scale: 1.03;
     --ani-bg-bright: 1;
     --ani-panel-blur: 20px;
@@ -52,9 +52,9 @@ body::after {
     z-index: -49;
     pointer-events: none;
     background: linear-gradient(180deg,
-        rgba(255, 255, 255, .42) 0%,
-        rgba(250, 252, 255, .66) 45%,
-        rgba(245, 248, 253, .82) 100%);
+    rgba(255, 255, 255, .42) 0%,
+    rgba(250, 252, 255, .66) 45%,
+    rgba(245, 248, 253, .82) 100%);
 }
 
 html:root, html.dark:root {
@@ -200,115 +200,115 @@ html .el-table .el-table-fixed-column--right.el-table__cell {
  * EP 的 160px 宽度保持，按钮规则单独缩小。white-mist 的按钮有 letter-spacing，
  * 在气泡里收掉字距。 */
 html .el-popover.el-popper:has(.el-popconfirm) {
-  padding: 12px;
-  background: rgba(255, 255, 255, .74) !important;
-  backdrop-filter: blur(var(--ani-panel-blur)) saturate(140%);
-  -webkit-backdrop-filter: blur(var(--ani-panel-blur)) saturate(140%);
-  border: 1px solid var(--el-border-color);
-  border-radius: 12px;
-  box-shadow: 0 10px 30px -20px rgba(20, 40, 70, .45);
+    padding: 12px;
+    background: rgba(255, 255, 255, .74) !important;
+    backdrop-filter: blur(var(--ani-panel-blur)) saturate(140%);
+    -webkit-backdrop-filter: blur(var(--ani-panel-blur)) saturate(140%);
+    border: 1px solid var(--el-border-color);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px -20px rgba(20, 40, 70, .45);
 }
 
 /* 气泡里的按钮收小：高度 28px，padding 左右 8px，字号 12px，关闭字距。
    两颗按钮 + 8px 间距 ≈ 120px。 */
 html .el-popconfirm .el-button {
-  height: 28px !important;
-  padding: 0 8px !important;
-  font-size: 12px !important;
-  letter-spacing: 0 !important;
-  min-width: auto !important;
+    height: 28px !important;
+    padding: 0 8px !important;
+    font-size: 12px !important;
+    letter-spacing: 0 !important;
+    min-width: auto !important;
 }
 
 html .el-popconfirm__main {
-  color: var(--el-text-color-primary);
-  line-height: 20px;
-  align-items: flex-start;
-  font-family: Georgia, "Songti SC", "Noto Serif SC", "Source Han Serif SC", SimSun, serif;
+    color: var(--el-text-color-primary);
+    line-height: 20px;
+    align-items: flex-start;
+    font-family: Georgia, "Songti SC", "Noto Serif SC", "Source Han Serif SC", SimSun, serif;
 }
 
 html .el-popconfirm__icon {
-  margin-right: 8px;
-  flex: none;
+    margin-right: 8px;
+    flex: none;
 }
 
 html .el-popconfirm .action,
 html .el-popconfirm__action {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 8px;
-  margin-top: 12px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
 }
 
 html .el-popconfirm .action > div {
-  display: contents;
+    display: contents;
 }
 
 /* 菱形沿浮层白雾底色变化。mist 浮层有亮边框，菱形保留同色边框。 */
 html .el-popper {
-  --ani-mist-popper-bg: rgba(255, 255, 255, .72);
+    --ani-mist-popper-bg: rgba(255, 255, 255, .72);
 }
 
 html .el-popover.el-popper:has(.el-popconfirm) {
-  --ani-mist-popper-bg: rgba(255, 255, 255, .74);
+    --ani-mist-popper-bg: rgba(255, 255, 255, .74);
 }
 
 html .el-popper__arrow::before {
-  background-color: var(--ani-mist-popper-bg) !important;
-  border: 1px solid var(--el-border-color) !important;
+    background-color: var(--ani-mist-popper-bg) !important;
+    border: 1px solid var(--el-border-color) !important;
 }
 
 /* ================= 二次确认框（el-message-box） =================
  * 在白雾玻璃风格下，确认框用毛玻璃 + 极细线框。底色和边框沿用主题现有的
  * 白雾配色，标题用衬线字体保持一致性。 */
 html .el-message-box {
-  background: rgba(255, 255, 255, .9) !important;
-  backdrop-filter: blur(var(--ani-panel-blur)) saturate(140%);
-  -webkit-backdrop-filter: blur(var(--ani-panel-blur)) saturate(140%);
-  border: 1px solid var(--el-border-color) !important;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 10px 30px -20px rgba(20, 40, 70, .45);
-  max-width: min(420px, calc(100vw - 24px));
+    background: rgba(255, 255, 255, .9) !important;
+    backdrop-filter: blur(var(--ani-panel-blur)) saturate(140%);
+    -webkit-backdrop-filter: blur(var(--ani-panel-blur)) saturate(140%);
+    border: 1px solid var(--el-border-color) !important;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 10px 30px -20px rgba(20, 40, 70, .45);
+    max-width: min(420px, calc(100vw - 24px));
 }
 
 html .el-message-box__header {
-  padding: 0 0 12px;
-  border: none;
+    padding: 0 0 12px;
+    border: none;
 }
 
 html .el-message-box__title {
-  color: var(--el-text-color-primary);
-  font-family: Georgia, "Songti SC", "Noto Serif SC", "Source Han Serif SC", SimSun, serif;
-  font-weight: 600;
-  letter-spacing: .03em;
-  font-size: 16px;
+    color: var(--el-text-color-primary);
+    font-family: Georgia, "Songti SC", "Noto Serif SC", "Source Han Serif SC", SimSun, serif;
+    font-weight: 600;
+    letter-spacing: .03em;
+    font-size: 16px;
 }
 
 html .el-message-box__content {
-  color: var(--el-text-color-regular);
-  padding: 0;
+    color: var(--el-text-color-regular);
+    padding: 0;
 }
 
 html .el-message-box__container {
-  align-items: flex-start;
+    align-items: flex-start;
 }
 
 html .el-message-box__btns {
-  padding-top: 20px;
-  gap: 8px;
+    padding-top: 20px;
+    gap: 8px;
 }
 
 html .el-message-box__headerbtn {
-  top: 14px;
-  right: 14px;
-  border-radius: 50%;
-  color: var(--el-text-color-secondary);
-  transition: color .18s ease;
+    top: 14px;
+    right: 14px;
+    border-radius: 50%;
+    color: var(--el-text-color-secondary);
+    transition: color .18s ease;
 }
 
 html .el-message-box__headerbtn:hover {
-  color: var(--el-color-primary);
+    color: var(--el-color-primary);
 }
 
 ::-webkit-scrollbar {

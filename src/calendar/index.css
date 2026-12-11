@@ -13,7 +13,7 @@
 
 /* ---------- 浅色：纸 ---------- */
 html:root:not(.dark) {
-    --el-color-primary: #C4342C !important;   /* 日历红 */
+    --el-color-primary: #C4342C !important; /* 日历红 */
     --el-color-primary-light-3: #D46A63;
     --el-color-primary-light-5: #E0918B;
     --el-color-primary-light-7: #EDBDB9;
@@ -21,8 +21,8 @@ html:root:not(.dark) {
     --el-color-primary-light-9: #FAEBEA;
     --el-color-primary-dark-2: #A32A23;
 
-    --el-color-success: #4B7B52;   /* 节气绿 */
-    --el-color-warning: #C08A2E;   /* 宜忌黄 */
+    --el-color-success: #4B7B52; /* 节气绿 */
+    --el-color-warning: #C08A2E; /* 宜忌黄 */
     --el-color-danger: #C4342C;
     --el-color-error: #C4342C;
     --el-color-info: #6E6A62;
@@ -54,9 +54,9 @@ html:root:not(.dark) {
     --el-fill-color-extra-light: #FCFBF8;
     --el-fill-color-blank: #FFFFFF;
 
-    --ani-line: rgba(38, 36, 31, .09);    /* 月历格线 */
-    --ani-grain: rgba(38, 36, 31, .04);   /* 纸面颗粒 */
-    --ani-rule: #B5AC9B;                  /* 表头双横线 */
+    --ani-line: rgba(38, 36, 31, .09); /* 月历格线 */
+    --ani-grain: rgba(38, 36, 31, .04); /* 纸面颗粒 */
+    --ani-rule: #B5AC9B; /* 表头双横线 */
     --ani-btn-top: rgba(196, 52, 44, .45);
     --ani-shadow: 0 8px 20px rgba(60, 50, 36, .12);
 }
@@ -180,13 +180,9 @@ body::before {
     inset: 0;
     z-index: -50;
     pointer-events: none;
-    background-image:
-        /* 纸面颗粒 */
-        radial-gradient(var(--ani-grain) .5px, transparent .5px),
-        /* 竖格线 */
-        repeating-linear-gradient(90deg, var(--ani-line) 0 1px, transparent 1px 96px),
-        /* 横格线 */
-        repeating-linear-gradient(0deg, var(--ani-line) 0 1px, transparent 1px 96px);
+    background-image: /* 纸面颗粒 */ radial-gradient(var(--ani-grain) .5px, transparent .5px),
+        /* 竖格线 */ repeating-linear-gradient(90deg, var(--ani-line) 0 1px, transparent 1px 96px),
+        /* 横格线 */ repeating-linear-gradient(0deg, var(--ani-line) 0 1px, transparent 1px 96px);
     background-size: 3px 3px, auto, auto;
 }
 

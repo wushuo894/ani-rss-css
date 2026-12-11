@@ -145,12 +145,11 @@ body::before {
     inset: -6% 0 0;
     z-index: -50;
     pointer-events: none;
-    background-image:
-        radial-gradient(ellipse 7px 4px at 12% 0, var(--ani-petal-a), transparent 72%),
-        radial-gradient(ellipse 5px 3px at 31% 0, var(--ani-petal-b), transparent 72%),
-        radial-gradient(ellipse 8px 5px at 54% 0, var(--ani-petal-a), transparent 72%),
-        radial-gradient(ellipse 5px 3px at 73% 0, var(--ani-petal-b), transparent 72%),
-        radial-gradient(ellipse 7px 4px at 90% 0, var(--ani-petal-a), transparent 72%);
+    background-image: radial-gradient(ellipse 7px 4px at 12% 0, var(--ani-petal-a), transparent 72%),
+    radial-gradient(ellipse 5px 3px at 31% 0, var(--ani-petal-b), transparent 72%),
+    radial-gradient(ellipse 8px 5px at 54% 0, var(--ani-petal-a), transparent 72%),
+    radial-gradient(ellipse 5px 3px at 73% 0, var(--ani-petal-b), transparent 72%),
+    radial-gradient(ellipse 7px 4px at 90% 0, var(--ani-petal-a), transparent 72%);
     background-size: 100% 360px, 100% 290px, 100% 450px, 100% 330px, 100% 410px;
     background-repeat: repeat-y;
     animation: ani-sakura-fall 24s linear infinite;

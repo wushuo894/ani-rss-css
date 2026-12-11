@@ -22,151 +22,151 @@
  */
 
 :root {
-  /* ====== 透明度调节（最常用）====== */
-  /* 卡片/输入框等“玻璃面板”透明度：越小越透明（建议 0.30 ~ 0.70） */
-  --ani-rss-surface-alpha: 0.45;
-  /* 弹窗/浮层更“实”的透明度（建议 0.55 ~ 0.85） */
-  --ani-rss-surface-strong-alpha: 0.65;
-  /* 表格表头/弱背景透明度（建议 0.25 ~ 0.55） */
-  --ani-rss-surface-weak-alpha: 0.35;
-  /* 背景遮罩透明度：越大越压背景（建议 0.04 ~ 0.20） */
-  --ani-rss-bg-overlay-alpha: 0.08;
+    /* ====== 透明度调节（最常用）====== */
+    /* 卡片/输入框等“玻璃面板”透明度：越小越透明（建议 0.30 ~ 0.70） */
+    --ani-rss-surface-alpha: 0.45;
+    /* 弹窗/浮层更“实”的透明度（建议 0.55 ~ 0.85） */
+    --ani-rss-surface-strong-alpha: 0.65;
+    /* 表格表头/弱背景透明度（建议 0.25 ~ 0.55） */
+    --ani-rss-surface-weak-alpha: 0.35;
+    /* 背景遮罩透明度：越大越压背景（建议 0.04 ~ 0.20） */
+    --ani-rss-bg-overlay-alpha: 0.08;
 
-  /* ============ 背景图接口（可自行替换） ============ */
-  /* 修复1：LoliAPI 分横竖屏两个端点，原来两行都用 /acg/ 等于竖屏也吃横图 */
-  --ani-rss-bg-image-landscape: url("https://www.loliapi.com/acg/pc/");
-  --ani-rss-bg-image-portrait: url("https://www.loliapi.com/acg/pe/");
-  /* 备用图源（LoliAPI 挂了就换这两行）：
-     横屏 url("https://t.alcy.cc/pc")   竖屏 url("https://t.alcy.cc/mp") */
+    /* ============ 背景图接口（可自行替换） ============ */
+    /* 修复1：LoliAPI 分横竖屏两个端点，原来两行都用 /acg/ 等于竖屏也吃横图 */
+    --ani-rss-bg-image-landscape: url("https://www.loliapi.com/acg/pc/");
+    --ani-rss-bg-image-portrait: url("https://www.loliapi.com/acg/pe/");
+    /* 备用图源（LoliAPI 挂了就换这两行）：
+       横屏 url("https://t.alcy.cc/pc")   竖屏 url("https://t.alcy.cc/mp") */
 
-  /* 背景模糊与缩放（默认不模糊；需要模糊可把 0px 改大，例如 2px） */
-  --ani-rss-bg-blur: 0px;
-  --ani-rss-bg-scale: 1.02;
+    /* 背景模糊与缩放（默认不模糊；需要模糊可把 0px 改大，例如 2px） */
+    --ani-rss-bg-blur: 0px;
+    --ani-rss-bg-scale: 1.02;
 
-  /* 背景遮罩：提高文字可读性 */
-  --ani-rss-bg-overlay: rgba(255, 255, 255, var(--ani-rss-bg-overlay-alpha));
+    /* 背景遮罩：提高文字可读性 */
+    --ani-rss-bg-overlay: rgba(255, 255, 255, var(--ani-rss-bg-overlay-alpha));
 
-  /* ============ 玻璃表面（浅色模式） ============ */
-  --ani-rss-surface: rgba(255, 255, 255, var(--ani-rss-surface-alpha));
-  --ani-rss-surface-strong: rgba(255, 255, 255, var(--ani-rss-surface-strong-alpha));
-  --ani-rss-surface-weak: rgba(255, 255, 255, var(--ani-rss-surface-weak-alpha));
-  --ani-rss-surface-popover: rgba(255, 255, 255, var(--ani-rss-surface-strong-alpha));
-  /* 玻璃“磨砂”强度：不想模糊就设为 0px */
-  --ani-rss-backdrop-blur: 10px;
+    /* ============ 玻璃表面（浅色模式） ============ */
+    --ani-rss-surface: rgba(255, 255, 255, var(--ani-rss-surface-alpha));
+    --ani-rss-surface-strong: rgba(255, 255, 255, var(--ani-rss-surface-strong-alpha));
+    --ani-rss-surface-weak: rgba(255, 255, 255, var(--ani-rss-surface-weak-alpha));
+    --ani-rss-surface-popover: rgba(255, 255, 255, var(--ani-rss-surface-strong-alpha));
+    /* 玻璃“磨砂”强度：不想模糊就设为 0px */
+    --ani-rss-backdrop-blur: 10px;
 
-  /* 修复4：玻璃需要一条亮边才有边界，另给控件留一个“看得见的灰” */
-  --ani-rss-edge: rgba(255, 255, 255, 0.6);
-  --ani-rss-control: rgba(120, 130, 145, 0.55);
+    /* 修复4：玻璃需要一条亮边才有边界，另给控件留一个“看得见的灰” */
+    --ani-rss-edge: rgba(255, 255, 255, 0.6);
+    --ani-rss-control: rgba(120, 130, 145, 0.55);
 
-  /* ============ Element Plus 变量覆盖（浅色模式） ============ */
-  --el-bg-color: var(--ani-rss-surface);
-  --el-bg-color-overlay: var(--ani-rss-surface-strong);
-  --el-fill-color-blank: var(--ani-rss-surface);
+    /* ============ Element Plus 变量覆盖（浅色模式） ============ */
+    --el-bg-color: var(--ani-rss-surface);
+    --el-bg-color-overlay: var(--ani-rss-surface-strong);
+    --el-fill-color-blank: var(--ani-rss-surface);
 
-  /* hover / 浅填充也更“玻璃” */
-  --el-fill-color-light: rgba(255, 255, 255, 0.35);
-  --el-fill-color-lighter: rgba(255, 255, 255, 0.25);
-  --el-fill-color-extra-light: rgba(255, 255, 255, 0.18);
+    /* hover / 浅填充也更“玻璃” */
+    --el-fill-color-light: rgba(255, 255, 255, 0.35);
+    --el-fill-color-lighter: rgba(255, 255, 255, 0.25);
+    --el-fill-color-extra-light: rgba(255, 255, 255, 0.18);
 
-  /* 修复3：v-loading / 全屏 loading 的遮罩，默认是 90% 白，会盖成白板 */
-  --el-mask-color: rgba(255, 255, 255, 0.35);
-  --el-mask-color-extra-light: rgba(255, 255, 255, 0.2);
+    /* 修复3：v-loading / 全屏 loading 的遮罩，默认是 90% 白，会盖成白板 */
+    --el-mask-color: rgba(255, 255, 255, 0.35);
+    --el-mask-color-extra-light: rgba(255, 255, 255, 0.2);
 
-  /* 修复4：边框亮边 */
-  --el-border-color: var(--ani-rss-edge);
-  --el-border-color-light: rgba(255, 255, 255, 0.48);
-  --el-border-color-lighter: rgba(255, 255, 255, 0.38);
-  --el-border-color-extra-light: rgba(255, 255, 255, 0.28);
+    /* 修复4：边框亮边 */
+    --el-border-color: var(--ani-rss-edge);
+    --el-border-color-light: rgba(255, 255, 255, 0.48);
+    --el-border-color-lighter: rgba(255, 255, 255, 0.38);
+    --el-border-color-extra-light: rgba(255, 255, 255, 0.28);
 
-  /* 修复9：面板半透明时默认灰不够看 */
-  --el-text-color-primary: #16181C;
-  --el-text-color-regular: #3A3E45;
+    /* 修复9：面板半透明时默认灰不够看 */
+    --el-text-color-primary: #16181C;
+    --el-text-color-regular: #3A3E45;
 }
 
 html.dark {
-  /* 深色模式：遮罩更暗一些 */
-  --ani-rss-bg-overlay: rgba(0, 0, 0, calc(var(--ani-rss-bg-overlay-alpha) + 0.16));
+    /* 深色模式：遮罩更暗一些 */
+    --ani-rss-bg-overlay: rgba(0, 0, 0, calc(var(--ani-rss-bg-overlay-alpha) + 0.16));
 
-  /* 深色模式面板透明度（可单独调） */
-  --ani-rss-surface: rgba(29, 30, 31, calc(var(--ani-rss-surface-alpha) + 0.10));
-  --ani-rss-surface-strong: rgba(29, 30, 31, calc(var(--ani-rss-surface-strong-alpha) + 0.10));
-  --ani-rss-surface-weak: rgba(29, 30, 31, calc(var(--ani-rss-surface-weak-alpha) + 0.10));
-  --ani-rss-surface-popover: rgba(29, 30, 31, calc(var(--ani-rss-surface-strong-alpha) + 0.10));
+    /* 深色模式面板透明度（可单独调） */
+    --ani-rss-surface: rgba(29, 30, 31, calc(var(--ani-rss-surface-alpha) + 0.10));
+    --ani-rss-surface-strong: rgba(29, 30, 31, calc(var(--ani-rss-surface-strong-alpha) + 0.10));
+    --ani-rss-surface-weak: rgba(29, 30, 31, calc(var(--ani-rss-surface-weak-alpha) + 0.10));
+    --ani-rss-surface-popover: rgba(29, 30, 31, calc(var(--ani-rss-surface-strong-alpha) + 0.10));
 
-  --ani-rss-edge: rgba(255, 255, 255, 0.18);
-  --ani-rss-control: rgba(150, 158, 172, 0.5);
+    --ani-rss-edge: rgba(255, 255, 255, 0.18);
+    --ani-rss-control: rgba(150, 158, 172, 0.5);
 
-  --el-bg-color: var(--ani-rss-surface);
-  --el-bg-color-overlay: var(--ani-rss-surface-strong);
-  --el-fill-color-blank: var(--ani-rss-surface);
+    --el-bg-color: var(--ani-rss-surface);
+    --el-bg-color-overlay: var(--ani-rss-surface-strong);
+    --el-fill-color-blank: var(--ani-rss-surface);
 
-  --el-fill-color-light: rgba(29, 30, 31, 0.35);
-  --el-fill-color-lighter: rgba(29, 30, 31, 0.25);
-  --el-fill-color-extra-light: rgba(29, 30, 31, 0.18);
+    --el-fill-color-light: rgba(29, 30, 31, 0.35);
+    --el-fill-color-lighter: rgba(29, 30, 31, 0.25);
+    --el-fill-color-extra-light: rgba(29, 30, 31, 0.18);
 
-  --el-mask-color: rgba(0, 0, 0, 0.45);
-  --el-mask-color-extra-light: rgba(0, 0, 0, 0.25);
+    --el-mask-color: rgba(0, 0, 0, 0.45);
+    --el-mask-color-extra-light: rgba(0, 0, 0, 0.25);
 
-  --el-border-color: var(--ani-rss-edge);
-  --el-border-color-light: rgba(255, 255, 255, 0.14);
-  --el-border-color-lighter: rgba(255, 255, 255, 0.1);
-  --el-border-color-extra-light: rgba(255, 255, 255, 0.07);
+    --el-border-color: var(--ani-rss-edge);
+    --el-border-color-light: rgba(255, 255, 255, 0.14);
+    --el-border-color-lighter: rgba(255, 255, 255, 0.1);
+    --el-border-color-extra-light: rgba(255, 255, 255, 0.07);
 
-  --el-text-color-primary: #F2F4F8;
-  --el-text-color-regular: #C8CDD6;
+    --el-text-color-primary: #F2F4F8;
+    --el-text-color-regular: #C8CDD6;
 }
 
 /* ================= 背景层 ================= */
 body {
-  background: transparent !important;
+    background: transparent !important;
 }
 
 body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background: center / cover no-repeat;
-  background-image: var(--ani-rss-bg-image-landscape);
-  /* 背景模糊开关：默认 0px（不模糊），要模糊就在 :root 里调大 */
-  filter: blur(var(--ani-rss-bg-blur));
-  transform: scale(var(--ani-rss-bg-scale));
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background: center / cover no-repeat;
+    background-image: var(--ani-rss-bg-image-landscape);
+    /* 背景模糊开关：默认 0px（不模糊），要模糊就在 :root 里调大 */
+    filter: blur(var(--ani-rss-bg-blur));
+    transform: scale(var(--ani-rss-bg-scale));
 }
 
 @media (orientation: portrait) {
-  body::before {
-    background-image: var(--ani-rss-bg-image-portrait);
-  }
+    body::before {
+        background-image: var(--ani-rss-bg-image-portrait);
+    }
 }
 
 body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: var(--ani-rss-bg-overlay);
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--ani-rss-bg-overlay);
 }
 
 /* ================= 玻璃组件（常用控件） ================= */
 /* 修复2：只有 .el-card 本体刷底色，内层一律透明，避免 0.45 叠 0.45 */
 .el-card {
-  --el-card-bg-color: var(--ani-rss-surface) !important;
-  background: var(--el-card-bg-color) !important;
-  background-color: var(--el-card-bg-color) !important;
-  border-color: var(--ani-rss-edge) !important;
+    --el-card-bg-color: var(--ani-rss-surface) !important;
+    background: var(--el-card-bg-color) !important;
+    background-color: var(--el-card-bg-color) !important;
+    border-color: var(--ani-rss-edge) !important;
 }
 
 .el-card__body,
 .el-card__header,
 .el-card__footer {
-  background: transparent !important;
-  background-color: transparent !important;
+    background: transparent !important;
+    background-color: transparent !important;
 }
 
 .el-button.is-text:not(.is-disabled).is-has-bg {
-  background: var(--ani-rss-surface) !important;
-  background-color: var(--ani-rss-surface) !important;
+    background: var(--ani-rss-surface) !important;
+    background-color: var(--ani-rss-surface) !important;
 }
 
 /* 修复8：el-input-tag 有自己的外壳，不吃 .el-input__wrapper */
@@ -174,23 +174,23 @@ body::after {
 .el-select__wrapper,
 .el-textarea__inner,
 .el-input-tag {
-  background: var(--ani-rss-surface) !important;
-  background-color: var(--ani-rss-surface) !important;
+    background: var(--ani-rss-surface) !important;
+    background-color: var(--ani-rss-surface) !important;
 }
 
 .el-dialog {
-  --el-dialog-bg-color: var(--ani-rss-surface-strong);
-  background: var(--ani-rss-surface-strong) !important;
-  background-color: var(--ani-rss-surface-strong) !important;
+    --el-dialog-bg-color: var(--ani-rss-surface-strong);
+    background: var(--ani-rss-surface-strong) !important;
+    background-color: var(--ani-rss-surface-strong) !important;
 }
 
 .el-table {
-  --el-table-header-bg-color: var(--ani-rss-surface-weak);
-  --el-table-tr-bg-color: transparent;
-  --el-table-bg-color: transparent;
-  /* 修复8：hover 行原本是实心浅灰，会在玻璃上闪一条白杠 */
-  --el-table-row-hover-bg-color: var(--ani-rss-surface-weak);
-  --el-table-border-color: var(--ani-rss-edge);
+    --el-table-header-bg-color: var(--ani-rss-surface-weak);
+    --el-table-tr-bg-color: transparent;
+    --el-table-bg-color: transparent;
+    /* 修复8：hover 行原本是实心浅灰，会在玻璃上闪一条白杠 */
+    --el-table-row-hover-bg-color: var(--ani-rss-surface-weak);
+    --el-table-border-color: var(--ani-rss-edge);
 }
 
 /* fixed 列（管理表钉住的「选择框」+「标题」，备用订阅、下载预览各钉一列）是
@@ -219,64 +219,64 @@ html .el-table .el-table-fixed-column--right.el-table__cell {
  * EP 的 160px 宽度保持，按钮规则单独缩小。玻璃主题按钮完全是 EP 默认样式，
  * 在气泡里需要压小尺寸。 */
 html .el-popover.el-popper:has(.el-popconfirm) {
-  padding: 12px;
-  background: var(--ani-rss-surface-strong) !important;
-  backdrop-filter: blur(var(--ani-rss-backdrop-blur));
-  -webkit-backdrop-filter: blur(var(--ani-rss-backdrop-blur));
+    padding: 12px;
+    background: var(--ani-rss-surface-strong) !important;
+    backdrop-filter: blur(var(--ani-rss-backdrop-blur));
+    -webkit-backdrop-filter: blur(var(--ani-rss-backdrop-blur));
 }
 
 /* 气泡里的按钮收小：高度 28px，padding 左右 8px，字号 12px。
    两颗按钮 + 8px 间距 ≈ 120px。 */
 html .el-popconfirm .el-button {
-  height: 28px !important;
-  padding: 0 8px !important;
-  font-size: 12px !important;
-  min-width: auto !important;
+    height: 28px !important;
+    padding: 0 8px !important;
+    font-size: 12px !important;
+    min-width: auto !important;
 }
 
 html .el-popconfirm__main {
-  color: var(--el-text-color-primary);
-  line-height: 20px;
-  align-items: flex-start;
+    color: var(--el-text-color-primary);
+    line-height: 20px;
+    align-items: flex-start;
 }
 
 html .el-popconfirm__icon {
-  margin-right: 8px;
-  flex: none;
+    margin-right: 8px;
+    flex: none;
 }
 
 /* 按钮行 flex + gap，display: contents 摘掉各按钮外层的 <div> 壳 */
 html .el-popconfirm .action,
 html .el-popconfirm__action {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 8px;
-  margin-top: 12px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
 }
 
 html .el-popconfirm .action > div {
-  display: contents;
+    display: contents;
 }
 
 /* 菱形沿浮层半透明底色变化。玻璃主题浮层无边框，菱形也无边框。 */
 html .el-popper {
-  --ani-glass-popper-bg: var(--ani-rss-surface-strong);
+    --ani-glass-popper-bg: var(--ani-rss-surface-strong);
 }
 
 html .el-popover.el-popper:has(.el-popconfirm) {
-  --ani-glass-popper-bg: var(--ani-rss-surface-strong);
+    --ani-glass-popper-bg: var(--ani-rss-surface-strong);
 }
 
 html .el-popper__arrow::before {
-  background-color: var(--ani-glass-popper-bg) !important;
-  border: none !important;
+    background-color: var(--ani-glass-popper-bg) !important;
+    border: none !important;
 }
 
 .el-popover {
-  --el-bg-color-overlay: var(--ani-rss-surface-popover);
-  background: var(--ani-rss-surface-popover) !important;
-  background-color: var(--ani-rss-surface-popover) !important;
+    --el-bg-color-overlay: var(--ani-rss-surface-popover);
+    background: var(--ani-rss-surface-popover) !important;
+    background-color: var(--ani-rss-surface-popover) !important;
 }
 
 /* 下拉/气泡等 popper 统一玻璃化 */
@@ -285,12 +285,12 @@ html .el-popper__arrow::before {
 .el-dropdown__popper,
 .el-select__popper,
 .el-tooltip__popper {
-  backdrop-filter: blur(var(--ani-rss-backdrop-blur));
-  -webkit-backdrop-filter: blur(var(--ani-rss-backdrop-blur));
+    backdrop-filter: blur(var(--ani-rss-backdrop-blur));
+    -webkit-backdrop-filter: blur(var(--ani-rss-backdrop-blur));
 }
 
 .el-popper.is-light {
-  background: var(--ani-rss-surface-strong) !important;
+    background: var(--ani-rss-surface-strong) !important;
 }
 
 /* ================= 二次确认框（el-message-box） =================
@@ -298,49 +298,49 @@ html .el-popper__arrow::before {
  * 类名，dialog 那边的毛玻璃规则对它不生效。这里按玻璃主题的风格补齐：
  * surface-strong 透明度、毛玻璃、亮边框、阴影。 */
 html .el-message-box {
-  background: var(--ani-rss-surface-strong) !important;
-  backdrop-filter: blur(calc(var(--ani-rss-backdrop-blur) + 2px));
-  -webkit-backdrop-filter: blur(calc(var(--ani-rss-backdrop-blur) + 2px));
-  border: 1px solid var(--ani-rss-edge) !important;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 10px 30px -20px rgba(0, 0, 0, .3);
-  max-width: min(420px, calc(100vw - 24px));
+    background: var(--ani-rss-surface-strong) !important;
+    backdrop-filter: blur(calc(var(--ani-rss-backdrop-blur) + 2px));
+    -webkit-backdrop-filter: blur(calc(var(--ani-rss-backdrop-blur) + 2px));
+    border: 1px solid var(--ani-rss-edge) !important;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 10px 30px -20px rgba(0, 0, 0, .3);
+    max-width: min(420px, calc(100vw - 24px));
 }
 
 html .el-message-box__header {
-  padding: 0 0 12px;
-  border: none;
+    padding: 0 0 12px;
+    border: none;
 }
 
 html .el-message-box__title {
-  color: var(--el-text-color-primary);
-  font-weight: 500;
+    color: var(--el-text-color-primary);
+    font-weight: 500;
 }
 
 html .el-message-box__content {
-  color: var(--el-text-color-regular);
-  padding: 0;
+    color: var(--el-text-color-regular);
+    padding: 0;
 }
 
 html .el-message-box__container {
-  align-items: flex-start;
+    align-items: flex-start;
 }
 
 html .el-message-box__btns {
-  padding-top: 20px;
-  gap: 8px;
+    padding-top: 20px;
+    gap: 8px;
 }
 
 html .el-message-box__headerbtn {
-  top: 14px;
-  right: 14px;
-  border-radius: 50%;
-  transition: background-color .2s ease;
+    top: 14px;
+    right: 14px;
+    border-radius: 50%;
+    transition: background-color .2s ease;
 }
 
 html .el-message-box__headerbtn:hover {
-  background-color: var(--ani-rss-control);
+    background-color: var(--ani-rss-control);
 }
 
 /* ================= 顶部提示条（el-message） ================= */
@@ -348,106 +348,106 @@ html .el-message-box__headerbtn:hover {
 /* 修复6：不再强刷同一个底色，改成保留类型色（成功绿/失败红）的半透明，
    见下方 color-mix 块；这里只留毛玻璃和边框 */
 .el-message {
-  backdrop-filter: blur(var(--ani-rss-backdrop-blur));
-  -webkit-backdrop-filter: blur(var(--ani-rss-backdrop-blur));
-  border-color: var(--ani-rss-edge) !important;
+    backdrop-filter: blur(var(--ani-rss-backdrop-blur));
+    -webkit-backdrop-filter: blur(var(--ani-rss-backdrop-blur));
+    border-color: var(--ani-rss-edge) !important;
 }
 
 /* ================= 修复3：loading 遮罩 ================= */
 .el-loading-mask {
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
 }
 
 /* ================= 修复4：壁纸上看得见的控件 ================= */
 /* 开关关闭态：项目把 --el-border-color 调得极淡，叠壁纸就没了 */
 .el-switch {
-  --el-switch-off-color: var(--ani-rss-control);
+    --el-switch-off-color: var(--ani-rss-control);
 }
 
 /* 未勾选的复选框 / 单选框 */
 .el-checkbox__inner,
 .el-radio__inner {
-  background-color: var(--ani-rss-surface) !important;
-  border-color: var(--ani-rss-control) !important;
+    background-color: var(--ani-rss-surface) !important;
+    border-color: var(--ani-rss-control) !important;
 }
 
 .el-checkbox__input.is-checked .el-checkbox__inner,
 .el-radio__input.is-checked .el-radio__inner {
-  background-color: var(--el-color-primary) !important;
-  border-color: var(--el-color-primary) !important;
+    background-color: var(--el-color-primary) !important;
+    border-color: var(--el-color-primary) !important;
 }
 
 /* 数字输入框左右两个按钮（项目自己刷了 --el-bg-color，这里补边框） */
 .el-input-number > span[role="button"] {
-  border-color: var(--ani-rss-edge) !important;
+    border-color: var(--ani-rss-edge) !important;
 }
 
 /* ================= 修复5：标签 / 提示条不再是实心色块 ================= */
 /* color-mix 不支持的老浏览器自动跳过，退回 Element Plus 原样，不会坏 */
 @supports (background: color-mix(in srgb, red 10%, transparent)) {
-  /* 卡片上那一排标签：保留类型色相，透出壁纸 */
-  .el-tag {
-    background-color: color-mix(in srgb, currentColor 18%, var(--ani-rss-surface-weak)) !important;
-    border-color: color-mix(in srgb, currentColor 35%, transparent) !important;
-  }
+    /* 卡片上那一排标签：保留类型色相，透出壁纸 */
+    .el-tag {
+        background-color: color-mix(in srgb, currentColor 18%, var(--ani-rss-surface-weak)) !important;
+        border-color: color-mix(in srgb, currentColor 35%, transparent) !important;
+    }
 
-  /* 设置页里的提示条 */
-  .el-alert.is-light {
-    background-color: color-mix(in srgb, currentColor 14%, var(--ani-rss-surface)) !important;
-  }
+    /* 设置页里的提示条 */
+    .el-alert.is-light {
+        background-color: color-mix(in srgb, currentColor 14%, var(--ani-rss-surface)) !important;
+    }
 
-  /* 修复6：ElMessage 按类型着色 —— 成功/警告/错误各是各的颜色 */
-  .el-message {
-    background-color: color-mix(in srgb, var(--el-message-text-color) 16%, var(--ani-rss-surface-strong)) !important;
-  }
+    /* 修复6：ElMessage 按类型着色 —— 成功/警告/错误各是各的颜色 */
+    .el-message {
+        background-color: color-mix(in srgb, var(--el-message-text-color) 16%, var(--ani-rss-surface-strong)) !important;
+    }
 }
 
 /* ================= 修复7：登录页 ================= */
 #login-page #form {
-  padding: 28px 24px;
-  border-radius: 16px;
-  background: var(--ani-rss-surface-strong);
-  border: 1px solid var(--ani-rss-edge);
-  box-shadow: 0 18px 42px -26px rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(calc(var(--ani-rss-backdrop-blur) + 4px));
-  -webkit-backdrop-filter: blur(calc(var(--ani-rss-backdrop-blur) + 4px));
+    padding: 28px 24px;
+    border-radius: 16px;
+    background: var(--ani-rss-surface-strong);
+    border: 1px solid var(--ani-rss-edge);
+    box-shadow: 0 18px 42px -26px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(calc(var(--ani-rss-backdrop-blur) + 4px));
+    -webkit-backdrop-filter: blur(calc(var(--ani-rss-backdrop-blur) + 4px));
 }
 
 #login-page .title-h2 {
-  letter-spacing: 0.14em;
+    letter-spacing: 0.14em;
 }
 
 /* ================= 修复8：滚动条 ================= */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+    width: 8px;
+    height: 8px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--ani-rss-control);
-  border-radius: 999px;
+    background: var(--ani-rss-control);
+    border-radius: 999px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+    background: transparent;
 }
 
 /* 有 backdrop-filter 的浏览器更“玻璃”；不支持也能正常显示（只是少了模糊） */
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .el-card,
-  .el-button.is-text:not(.is-disabled).is-has-bg,
-  .el-input__wrapper,
-  .el-select__wrapper,
-  .el-textarea__inner,
-  .el-input-tag,
-  .el-dialog,
-  .el-popover,
-  /* 修复8：设置页主体是折叠面板，之前没做毛玻璃 */
-  .el-collapse-item__content {
-    backdrop-filter: blur(var(--ani-rss-backdrop-blur));
-    -webkit-backdrop-filter: blur(var(--ani-rss-backdrop-blur));
-  }
+    .el-card,
+    .el-button.is-text:not(.is-disabled).is-has-bg,
+    .el-input__wrapper,
+    .el-select__wrapper,
+    .el-textarea__inner,
+    .el-input-tag,
+    .el-dialog,
+    .el-popover,
+        /* 修复8：设置页主体是折叠面板，之前没做毛玻璃 */
+    .el-collapse-item__content {
+        backdrop-filter: blur(var(--ani-rss-backdrop-blur));
+        -webkit-backdrop-filter: blur(var(--ani-rss-backdrop-blur));
+    }
 }
 
 /* ==================== 新版 WebUI 适配 ==================== */

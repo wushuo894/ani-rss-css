@@ -97,10 +97,9 @@ html .el-textarea__inner {
 
 /* ================= 背景：雾 + 透视网格地平线 ================= */
 body {
-    background:
-        radial-gradient(1200px 600px at 15% -10%, rgba(0, 229, 255, .10), transparent 60%),
-        radial-gradient(900px 500px at 95% 0%, rgba(255, 61, 113, .08), transparent 55%),
-        var(--el-bg-color-page);
+    background: radial-gradient(1200px 600px at 15% -10%, rgba(0, 229, 255, .10), transparent 60%),
+    radial-gradient(900px 500px at 95% 0%, rgba(255, 61, 113, .08), transparent 55%),
+    var(--el-bg-color-page);
     background-attachment: fixed;
     color: var(--el-text-color-primary);
 }
@@ -114,9 +113,8 @@ body::after {
     height: 62vh;
     z-index: -45;
     pointer-events: none;
-    background-image:
-        linear-gradient(rgba(0, 229, 255, .22) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 229, 255, .22) 1px, transparent 1px);
+    background-image: linear-gradient(rgba(0, 229, 255, .22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, .22) 1px, transparent 1px);
     background-size: 90px 60px;
     transform: perspective(320px) rotateX(72deg);
     transform-origin: 50% 100%;
@@ -164,8 +162,8 @@ html .el-button.is-text.is-has-bg {
     border-radius: 0;
     font-weight: 600;
     clip-path: polygon(var(--ani-cut) 0, 100% 0,
-        100% calc(100% - var(--ani-cut)), calc(100% - var(--ani-cut)) 100%,
-        0 100%, 0 var(--ani-cut));
+    100% calc(100% - var(--ani-cut)), calc(100% - var(--ani-cut)) 100%,
+    0 100%, 0 var(--ani-cut));
     transition: background-color .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
 }
 

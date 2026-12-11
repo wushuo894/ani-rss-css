@@ -51,13 +51,12 @@ body::after {
     inset: 0;
     z-index: -49;
     pointer-events: none;
-    background:
-        repeating-linear-gradient(to bottom,
-            rgba(0, 229, 255, .05) 0, rgba(0, 229, 255, .05) 1px,
-            transparent 1px, transparent 4px),
-        radial-gradient(110% 80% at 15% 0%, rgba(255, 61, 216, .22), transparent 65%),
-        radial-gradient(110% 80% at 85% 10%, rgba(0, 229, 255, .2), transparent 60%),
-        linear-gradient(180deg, rgba(6, 6, 14, .68), rgba(4, 4, 10, .88));
+    background: repeating-linear-gradient(to bottom,
+    rgba(0, 229, 255, .05) 0, rgba(0, 229, 255, .05) 1px,
+    transparent 1px, transparent 4px),
+    radial-gradient(110% 80% at 15% 0%, rgba(255, 61, 216, .22), transparent 65%),
+    radial-gradient(110% 80% at 85% 10%, rgba(0, 229, 255, .2), transparent 60%),
+    linear-gradient(180deg, rgba(6, 6, 14, .68), rgba(4, 4, 10, .88));
 }
 
 html:root, html.dark:root {
@@ -270,10 +269,18 @@ html .el-textarea__inner {
 }
 
 @keyframes ani-glitch {
-    0%, 94%, 100% { transform: translateX(0); }
-    95% { transform: translateX(-2px); }
-    96% { transform: translateX(2px); }
-    97% { transform: translateX(-1px); }
+    0%, 94%, 100% {
+        transform: translateX(0);
+    }
+    95% {
+        transform: translateX(-2px);
+    }
+    96% {
+        transform: translateX(2px);
+    }
+    97% {
+        transform: translateX(-1px);
+    }
 }
 
 /* ================= 风格强化：按钮（双层描边 + 抖动）================= */

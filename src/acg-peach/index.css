@@ -48,10 +48,9 @@ body::after {
     inset: 0;
     z-index: -49;
     pointer-events: none;
-    background:
-        radial-gradient(100% 80% at 20% 0%, rgba(255, 214, 226, .55), transparent 70%),
-        radial-gradient(90% 70% at 90% 10%, rgba(255, 226, 200, .45), transparent 65%),
-        linear-gradient(180deg, rgba(255, 250, 251, .68), rgba(255, 244, 246, .84));
+    background: radial-gradient(100% 80% at 20% 0%, rgba(255, 214, 226, .55), transparent 70%),
+    radial-gradient(90% 70% at 90% 10%, rgba(255, 226, 200, .45), transparent 65%),
+    linear-gradient(180deg, rgba(255, 250, 251, .68), rgba(255, 244, 246, .84));
 }
 
 html:root, html.dark:root {

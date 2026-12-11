@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>ANI-RSS Custom CSS · 主题列表</title>
+    <link rel="icon"
+          href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍟</text></svg>"/>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #f6f7fb;
+            --bg-glow-1: rgba(242, 122, 77, 0.14);
+            --bg-glow-2: rgba(99, 102, 241, 0.10);
+            --surface: rgba(255, 255, 255, 0.82);
+            --surface-solid: #ffffff;
+            --surface-hover: rgba(255, 255, 255, 0.96);
+            --surface-subtle: rgba(15, 23, 42, 0.04);
+            --border: rgba(15, 23, 42, 0.09);
+            --border-strong: rgba(242, 122, 77, 0.42);
+            --text: #181c25;
+            --text-secondary: #535c6e;
+            --text-muted: #7c8598;
+            --accent: #ea6c3c;
+            --accent-hover: #d85a2a;
+            --accent-soft: rgba(234, 108, 60, 0.11);
+            --accent-text: #c94e1f;
+            --success: #16a34a;
+            --success-soft: rgba(22, 163, 74, 0.12);
+            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.04);
+            --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.09);
+            --radius-lg: 16px;
+            --radius-md: 11px;
+            --radius-sm: 8px;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        }
+
+        html.dark {
+            color-scheme: dark;
+            --bg: #0c0e14;
+            --bg-glow-1: rgba(242, 122, 77, 0.15);
+            --bg-glow-2: rgba(99, 102, 241, 0.14);
+            --surface: rgba(22, 25, 35, 0.72);
+            --surface-solid: #161923;
+            --surface-hover: rgba(30, 34, 48, 0.88);
+            --surface-subtle: rgba(255, 255, 255, 0.055);
+            --border: rgba(255, 255, 255, 0.09);
+            --border-strong: rgba(242, 122, 77, 0.45);
+            --text: #f1f4fa;
+            --text-secondary: #a7b0c2;
+            --text-muted: #727c92;
+            --accent: #f27a4d;
+            --accent-hover: #ff8a5e;
+            --accent-soft: rgba(242, 122, 77, 0.16);
+            --accent-text: #ff9c75;
+            --success: #4ade80;
+            --success-soft: rgba(74, 222, 128, 0.15);
+            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+            --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.42);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: var(--font-sans);
+            color: var(--text);
+            background-color: var(--bg);
+            background-image: radial-gradient(60rem 36rem at 12% -8%, var(--bg-glow-1), transparent 60%),
+            radial-gradient(54rem 34rem at 88% -6%, var(--bg-glow-2), transparent 60%);
+            background-attachment: fixed;
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 28px 20px 64px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            display: grid;
+            place-items: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .count-badge {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent-text);
+        }
+
+        .brand p {
+            margin: 4px 0 0;
+            font-size: 13.5px;
+            color: var(--text-secondary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .icon-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 36px;
+            padding: 0 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+        }
+
+        .icon-btn:hover {
+            border-color: var(--border-strong);
+            color: var(--text);
+            background: var(--surface-hover);
+        }
+
+        .icon-btn svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+
+        /* Toolbar */
+        .toolbar {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 22px;
+            padding: 14px;
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .search-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .search-box svg {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            height: 38px;
+            padding: 0 34px 0 36px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: var(--surface-subtle);
+            color: var(--text);
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.16s ease, background 0.16s ease;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-input:focus {
+            border-color: var(--accent);
+            background: var(--surface-solid);
+        }
+
+        .search-clear {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 22px;
+            height: 22px;
+            border: none;
+            border-radius: 50%;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: none;
+            place-items: center;
+            font-size: 14px;
+            line-height: 1;
+        }
+
+        .search-clear.visible {
+            display: grid;
+        }
+
+        .search-clear:hover {
+            background: var(--surface-subtle);
+            color: var(--text);
+        }
+
+        .result-meta {
+            font-size: 13px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            padding: 0 4px;
+        }
+
+        .tags-bar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .tag-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            height: 30px;
+            padding: 0 11px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 12.5px;
+            font-weight: 500;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .tag-pill:hover {
+            border-color: var(--border-strong);
+            color: var(--text);
+        }
+
+        .tag-pill.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
+        }
+
+        .tag-pill .tag-count {
+            font-size: 11px;
+            opacity: 0.72;
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 14px;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 16px;
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: var(--border-strong);
+            background: var(--surface-hover);
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .card-title {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 650;
+            line-height: 1.35;
+            color: var(--text);
+        }
+
+        .card-author {
+            font-size: 12px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--surface-subtle);
+            border: 1px solid transparent;
+            text-decoration: none;
+            flex-shrink: 0;
+            transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+        }
+
+        .card-author:hover {
+            border-color: var(--border-strong);
+            color: var(--accent-text);
+            background: var(--accent-soft);
+        }
+
+        .card-desc {
+            margin: 0;
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            flex: 1;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .mini-tag {
+            font-size: 11.5px;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: var(--surface-subtle);
+            color: var(--text-secondary);
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: border-color 0.14s ease, color 0.14s ease;
+        }
+
+        .mini-tag:hover {
+            border-color: var(--border-strong);
+            color: var(--accent-text);
+        }
+
+        .url-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 10px;
+            border-radius: var(--radius-sm);
+            background: var(--surface-subtle);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: border-color 0.15s ease;
+        }
+
+        .url-box:hover {
+            border-color: var(--border-strong);
+        }
+
+        .url-text {
+            flex: 1;
+            min-width: 0;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding-top: 2px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            height: 34px;
+            padding: 0 12px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 550;
+            font-family: inherit;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .btn svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+        }
+
+        .btn-primary {
+            flex: 1;
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-primary.copied {
+            background: var(--success);
+        }
+
+        .btn-secondary {
+            background: var(--surface-subtle);
+            border-color: var(--border);
+            color: var(--text-secondary);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--border-strong);
+            color: var(--text);
+        }
+
+        .btn-secondary.copied {
+            border-color: var(--success);
+            color: var(--success);
+            background: var(--success-soft);
+        }
+
+        /* Empty / Error / Loading */
+        .state-box {
+            grid-column: 1 / -1;
+            padding: 56px 20px;
+            text-align: center;
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            border: 1px dashed var(--border);
+            color: var(--text-secondary);
+        }
+
+        .state-box h2 {
+            margin: 0 0 6px;
+            font-size: 16px;
+            color: var(--text);
+        }
+
+        .state-box p {
+            margin: 0;
+            font-size: 13.5px;
+            color: var(--text-muted);
+        }
+
+        /* JSON Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 10, 16, 0.56);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.18s ease;
+            z-index: 90;
+        }
+
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal {
+            width: min(820px, 100%);
+            max-height: min(82vh, 760px);
+            display: flex;
+            flex-direction: column;
+            border-radius: var(--radius-lg);
+            background: var(--surface-solid);
+            border: 1px solid var(--border);
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.36);
+            overflow: hidden;
+            transform: translateY(10px) scale(0.985);
+            transition: transform 0.18s ease;
+        }
+
+        .modal-backdrop.open .modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .modal-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0;
+            font-size: 15px;
+            font-weight: 650;
+            font-family: var(--font-mono);
+        }
+
+        .modal-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--surface-subtle);
+            color: var(--text);
+            border-color: var(--border-strong);
+        }
+
+        .modal-body {
+            flex: 1;
+            overflow: auto;
+            background: var(--surface-subtle);
+        }
+
+        .json-code {
+            margin: 0;
+            padding: 16px 18px;
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+            line-height: 1.6;
+            color: var(--text);
+            white-space: pre;
+            tab-size: 2;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 28px;
+            transform: translateX(-50%) translateY(16px);
+            opacity: 0;
+            pointer-events: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            max-width: calc(100vw - 32px);
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: #181c25;
+            color: #f8fafc;
+            font-size: 13px;
+            font-weight: 500;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: opacity 0.18s ease, transform 0.18s ease;
+            z-index: 100;
+        }
+
+        html.dark .toast {
+            background: #232838;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+            flex-shrink: 0;
+        }
+
+        .toast-text {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 18px 14px 48px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <div class="brand">
+            <div class="brand-icon" aria-hidden="true">🍟</div>
+            <div>
+                <h1>
+                    ANI-RSS Custom CSS
+                    <span class="count-badge" id="totalBadge">加载中...</span>
+                </h1>
+                <p>点击复制主题 CSS 链接或 <code>@import</code>，粘贴至 ANI-RSS「页面设置 → 自定义 CSS」即可生效</p>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <button class="icon-btn" id="copyManifestBtn" type="button" title="复制 themes.json 地址">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span>复制 themes.json</span>
+            </button>
+            <button class="icon-btn" id="viewJsonBtn" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                </svg>
+                <span>查看 JSON</span>
+            </button>
+            <button class="icon-btn" id="themeToggleBtn" type="button" title="切换浅色/深色主题"
+                    aria-label="切换浅色/深色主题">
+                <span id="themeToggleIcon"></span>
+            </button>
+        </div>
+    </header>
+
+    <section class="toolbar" aria-label="筛选与搜索">
+        <div class="search-row">
+            <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input
+                        id="searchInput"
+                        class="search-input"
+                        type="search"
+                        placeholder="搜索主题名称、描述、作者或链接..."
+                        autocomplete="off"
+                />
+                <button id="searchClear" class="search-clear" type="button" aria-label="清空搜索">×</button>
+            </div>
+            <span class="result-meta" id="resultMeta"></span>
+        </div>
+        <div class="tags-bar" id="tagsBar"></div>
+    </section>
+
+    <main class="grid" id="themeGrid" aria-live="polite">
+        <div class="state-box">
+            <h2>正在加载主题列表...</h2>
+            <p>正在读取 themes.json</p>
+        </div>
+    </main>
+</div>
+
+<div class="modal-backdrop" id="jsonModal" role="dialog" aria-modal="true" aria-labelledby="jsonModalTitle"
+     aria-hidden="true">
+    <div class="modal">
+        <div class="modal-header">
+            <h2 class="modal-title" id="jsonModalTitle">themes.json</h2>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-primary" id="copyJsonContentBtn" style="flex: none; height: 32px;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2"/>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                    </svg>
+                    <span>复制 JSON</span>
+                </button>
+                <a class="btn btn-secondary" href="./themes.json" target="_blank" rel="noopener"
+                   style="height: 32px; text-decoration: none;" title="在新标签页打开原始文件">
+                    <span>新标签打开</span>
+                </a>
+                <button type="button" class="modal-close" id="closeJsonModalBtn" aria-label="关闭弹窗">×</button>
+            </div>
+        </div>
+        <div class="modal-body">
+            <pre class="json-code" id="jsonCode"></pre>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span class="toast-text" id="toastText"></span>
+</div>
+
+<script>
+    const ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+    const ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+    const ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+    const ICON_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+    const state = {
+        tags: [],
+        themes: [],
+        rawJson: '',
+        activeTag: '全部',
+        keyword: '',
+    };
+
+    const $grid = document.getElementById('themeGrid');
+    const $tagsBar = document.getElementById('tagsBar');
+    const $searchInput = document.getElementById('searchInput');
+    const $searchClear = document.getElementById('searchClear');
+    const $totalBadge = document.getElementById('totalBadge');
+    const $resultMeta = document.getElementById('resultMeta');
+    const $toast = document.getElementById('toast');
+    const $toastText = document.getElementById('toastText');
+    const $themeToggleBtn = document.getElementById('themeToggleBtn');
+    const $themeToggleIcon = document.getElementById('themeToggleIcon');
+    const $copyManifestBtn = document.getElementById('copyManifestBtn');
+    const $viewJsonBtn = document.getElementById('viewJsonBtn');
+    const $jsonModal = document.getElementById('jsonModal');
+    const $jsonCode = document.getElementById('jsonCode');
+    const $copyJsonContentBtn = document.getElementById('copyJsonContentBtn');
+    const $closeJsonModalBtn = document.getElementById('closeJsonModalBtn');
+
+    // Theme mode
+    function applyDarkMode(isDark) {
+        document.documentElement.classList.toggle('dark', isDark);
+        $themeToggleIcon.innerHTML = isDark ? ICON_SUN : ICON_MOON;
+    }
+
+    (function initThemeMode() {
+        const saved = localStorage.getItem('ani-rss-css-theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        applyDarkMode(saved ? saved === 'dark' : prefersDark);
+
+        $themeToggleBtn.addEventListener('click', () => {
+            const next = !document.documentElement.classList.contains('dark');
+            applyDarkMode(next);
+            localStorage.setItem('ani-rss-css-theme', next ? 'dark' : 'light');
+        });
+    })();
+
+    // Toast
+    let toastTimer = null;
+
+    function showToast(message) {
+        $toastText.textContent = message;
+        $toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => $toast.classList.remove('show'), 2200);
+    }
+
+    // Clipboard helper
+    async function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            return;
+        }
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+    }
+
+    function flashButton(btn, label) {
+        if (!btn) return;
+        if (!btn.dataset.origHtml) {
+            btn.dataset.origHtml = btn.innerHTML;
+        }
+        btn.classList.add('copied');
+        btn.innerHTML = `${ICON_CHECK}<span>${label}</span>`;
+        clearTimeout(btn._timer);
+        btn._timer = setTimeout(() => {
+            btn.classList.remove('copied');
+            btn.innerHTML = btn.dataset.origHtml;
+        }, 1500);
+    }
+
+    function resolveUrl(rawUrl) {
+        if (!rawUrl) return '';
+        if (/^https?:\/\//i.test(rawUrl)) return rawUrl;
+        const clean = rawUrl.replace(/^\/+/, '');
+        return new URL(clean, window.location.href).href;
+    }
+
+    function escapeHtml(str) {
+        return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function renderTags() {
+        const counts = new Map();
+        for (const theme of state.themes) {
+            for (const tag of theme.tags || []) {
+                counts.set(tag, (counts.get(tag) || 0) + 1);
+            }
+        }
+
+        const tagList = ['全部', ...state.tags];
+        $tagsBar.innerHTML = tagList
+            .map((tag) => {
+                const count = tag === '全部' ? state.themes.length : (counts.get(tag) || 0);
+                const active = state.activeTag === tag ? ' active' : '';
+                return `<button type="button" class="tag-pill${active}" data-tag="${escapeHtml(tag)}">${escapeHtml(tag)}<span class="tag-count">${count}</span></button>`;
+            })
+            .join('');
+    }
+
+    function getFilteredThemes() {
+        const q = state.keyword.trim().toLowerCase();
+        return state.themes.filter((theme) => {
+            if (state.activeTag !== '全部' && !(theme.tags || []).includes(state.activeTag)) {
+                return false;
+            }
+            if (!q) return true;
+            const haystack = [
+                theme.name,
+                theme.author,
+                theme.description,
+                theme.fullUrl,
+                ...(theme.tags || []),
+            ]
+                .join(' ')
+                .toLowerCase();
+            return haystack.includes(q);
+        });
+    }
+
+    function renderGrid() {
+        const list = getFilteredThemes();
+        $resultMeta.textContent =
+            list.length === state.themes.length
+                ? `共 ${state.themes.length} 个主题`
+                : `显示 ${list.length} / ${state.themes.length}`;
+
+        if (!list.length) {
+            $grid.innerHTML = `
+          <div class="state-box">
+            <h2>没有匹配的主题</h2>
+            <p>试试更换关键词或切换其他标签</p>
+          </div>`;
+            return;
+        }
+
+        $grid.innerHTML = list
+            .map((theme, idx) => {
+                const tagsHtml = (theme.tags || [])
+                    .map((t) => `<span class="mini-tag" data-filter-tag="${escapeHtml(t)}">${escapeHtml(t)}</span>`)
+                    .join('');
+
+                return `
+            <article class="card" data-idx="${idx}">
+              <div class="card-head">
+                <h2 class="card-title">${escapeHtml(theme.name)}</h2>
+                ${theme.author ? `<a class="card-author" href="https://github.com/${encodeURIComponent(theme.author)}" target="_blank" rel="noopener noreferrer" title="在 GitHub 查看 @${escapeHtml(theme.author)}">@${escapeHtml(theme.author)}</a>` : ''}
+              </div>
+              <p class="card-desc">${escapeHtml(theme.description || '暂无描述')}</p>
+              ${tagsHtml ? `<div class="card-tags">${tagsHtml}</div>` : ''}
+              <div class="url-box" data-copy-url="${escapeHtml(theme.fullUrl)}" title="点击复制链接：${escapeHtml(theme.fullUrl)}">
+                <span class="url-text">${escapeHtml(theme.fullUrl)}</span>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn btn-primary" data-copy-url="${escapeHtml(theme.fullUrl)}">
+                  ${ICON_COPY}<span>复制 CSS 链接</span>
+                </button>
+                <button type="button" class="btn btn-secondary" data-copy-import="${escapeHtml(theme.fullUrl)}" title="复制 @import 语句">
+                  <span>@import</span>
+                </button>
+              </div>
+            </article>`;
+            })
+            .join('');
+    }
+
+    // Events
+    $tagsBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-tag]');
+        if (!btn) return;
+        state.activeTag = btn.dataset.tag;
+        renderTags();
+        renderGrid();
+    });
+
+    $grid.addEventListener('click', async (e) => {
+        const filterTag = e.target.closest('[data-filter-tag]');
+        if (filterTag) {
+            state.activeTag = filterTag.dataset.filterTag;
+            renderTags();
+            renderGrid();
+            return;
+        }
+
+        const importBtn = e.target.closest('[data-copy-import]');
+        if (importBtn) {
+            const url = importBtn.dataset.copyImport;
+            const snippet = `@import url("${url}");`;
+            try {
+                await copyText(snippet);
+                flashButton(importBtn, '已复制');
+                showToast(`已复制 @import 语句`);
+            } catch {
+                showToast('复制失败，请手动复制');
+            }
+            return;
+        }
+
+        const copyEl = e.target.closest('[data-copy-url]');
+        if (copyEl) {
+            const url = copyEl.dataset.copyUrl;
+            try {
+                await copyText(url);
+                if (copyEl.matches('button')) {
+                    flashButton(copyEl, '已复制');
+                } else {
+                    const primaryBtn = copyEl.closest('.card')?.querySelector('.btn-primary');
+                    flashButton(primaryBtn, '已复制');
+                }
+                showToast(`已复制：${url}`);
+            } catch {
+                showToast('复制失败，请手动复制');
+            }
+        }
+    });
+
+    $searchInput.addEventListener('input', () => {
+        state.keyword = $searchInput.value;
+        $searchClear.classList.toggle('visible', Boolean(state.keyword));
+        renderGrid();
+    });
+
+    $searchClear.addEventListener('click', () => {
+        $searchInput.value = '';
+        state.keyword = '';
+        $searchClear.classList.remove('visible');
+        $searchInput.focus();
+        renderGrid();
+    });
+
+    $copyManifestBtn.addEventListener('click', async () => {
+        const manifestUrl = new URL('./themes.json', window.location.href).href;
+        try {
+            await copyText(manifestUrl);
+            showToast(`已复制：${manifestUrl}`);
+        } catch {
+            showToast('复制失败，请手动复制');
+        }
+    });
+
+    // JSON Modal
+    function openJsonModal() {
+        $jsonCode.textContent = state.rawJson || '暂无内容';
+        $jsonModal.classList.add('open');
+        $jsonModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeJsonModal() {
+        $jsonModal.classList.remove('open');
+        $jsonModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    $viewJsonBtn.addEventListener('click', openJsonModal);
+    $closeJsonModalBtn.addEventListener('click', closeJsonModal);
+    $jsonModal.addEventListener('click', (e) => {
+        if (e.target === $jsonModal) closeJsonModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && $jsonModal.classList.contains('open')) {
+            closeJsonModal();
+        }
+    });
+
+    $copyJsonContentBtn.addEventListener('click', async () => {
+        if (!state.rawJson) return;
+        try {
+            await copyText(state.rawJson);
+            flashButton($copyJsonContentBtn, '已复制');
+            showToast('已复制 themes.json 内容');
+        } catch {
+            showToast('复制失败，请手动复制');
+        }
+    });
+
+    // Load themes.json
+    async function loadThemes() {
+        try {
+            const res = await fetch('./themes.json', {cache: 'no-cache'});
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const text = await res.text();
+            const data = JSON.parse(text);
+            state.rawJson = JSON.stringify(data, null, 2);
+
+            const rawThemes = Array.isArray(data.themes) ? data.themes : [];
+            state.themes = rawThemes.map((t) => ({
+                ...t,
+                fullUrl: resolveUrl(t.url),
+            }));
+
+            const declaredTags = Array.isArray(data.tags) ? data.tags : [];
+            const extraTags = new Set(declaredTags);
+            for (const t of state.themes) {
+                for (const tag of t.tags || []) extraTags.add(tag);
+            }
+            state.tags = [...extraTags];
+
+            $totalBadge.textContent = `${state.themes.length} 款主题`;
+            renderTags();
+            renderGrid();
+        } catch (err) {
+            $totalBadge.textContent = '加载失败';
+            $grid.innerHTML = `
+          <div class="state-box">
+            <h2>无法加载 themes.json</h2>
+            <p>${escapeHtml(err.message || String(err))}</p>
+          </div>`;
+        }
+    }
+
+    loadThemes();
+</script>
+</body>
+</html>

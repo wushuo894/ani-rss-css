@@ -143,9 +143,9 @@ html:root, html.dark:root {
        是因为这份主题只用得上三档，写成 --md-dur-short4 反而要人去查第几档。 */
     --md-ease-standard: cubic-bezier(.2, 0, 0, 1);
     --md-ease-decel: cubic-bezier(.05, .7, .1, 1);
-    --md-dur-short: 200ms;   /* M3 short4 */
-    --md-dur-med: 300ms;     /* M3 medium2 */
-    --md-dur-long: 500ms;    /* M3 long2 */
+    --md-dur-short: 200ms; /* M3 short4 */
+    --md-dur-med: 300ms; /* M3 medium2 */
+    --md-dur-long: 500ms; /* M3 long2 */
 
     /* M3 state layer：hover 8%、focus/press 12%，全站统一。
        写成百分号是因为它既要喂给 color-mix()（那里只收 <percentage>），
@@ -277,10 +277,9 @@ body::before {
     inset: -20%;
     z-index: -50;
     pointer-events: none;
-    background:
-        radial-gradient(42% 38% at 18% 12%,
-            color-mix(in srgb, var(--md-primary) 22%, transparent) 0, transparent 70%),
-        radial-gradient(48% 44% at 88% 82%,
+    background: radial-gradient(42% 38% at 18% 12%,
+    color-mix(in srgb, var(--md-primary) 22%, transparent) 0, transparent 70%),
+    radial-gradient(48% 44% at 88% 82%,
             color-mix(in srgb, var(--md-tertiary) 18%, transparent) 0, transparent 72%);
     animation: md-wash 48s var(--md-ease-standard) infinite alternate;
     will-change: transform;
@@ -306,7 +305,7 @@ body::before {
 html .el-button {
     --btn-bg: var(--md-secondary-container);
     --btn-fg: var(--md-on-secondary-container);
-    --btn-h: 40px;          /* M3 common button 的标准高度 */
+    --btn-h: 40px; /* M3 common button 的标准高度 */
     --btn-px: 24px;
 }
 
@@ -505,8 +504,8 @@ html #form .el-button {
    折叠面板内边距 16px —— 上游整套只有 4 / 8 / 16 三档。12px 不在这个尺上，
    放进来就显得比周围都松。所以横排取 8px，竖排取 4px（上下各一圈，相邻两个正好 8px）。 */
 html {
-    --md-gap-x: 8px;   /* 同一行里两个控件之间 */
-    --md-gap-y: 4px;   /* 控件自己的上下外边距，上下相邻两个就是 2 倍 */
+    --md-gap-x: 8px; /* 同一行里两个控件之间 */
+    --md-gap-y: 4px; /* 控件自己的上下外边距，上下相邻两个就是 2 倍 */
 }
 
 /* 窄屏再收一档。断点用 450px，跟上游 style.css 里那条一致（它在这个宽度把弹窗
@@ -645,7 +644,7 @@ html .el-input__wrapper:hover,
 html .el-select__wrapper:hover,
 html .el-textarea__inner:hover {
     background-color: color-mix(in srgb,
-        var(--md-on-surface) var(--md-state-hover), var(--md-surface-container-highest));
+    var(--md-on-surface) var(--md-state-hover), var(--md-surface-container-highest));
     box-shadow: inset 0 -1px 0 0 var(--md-on-surface);
 }
 
@@ -653,7 +652,7 @@ html .el-input__wrapper.is-focus,
 html .el-select__wrapper.is-focused,
 html .el-textarea__inner:focus {
     background-color: color-mix(in srgb,
-        var(--md-on-surface) var(--md-state-focus), var(--md-surface-container-highest));
+    var(--md-on-surface) var(--md-state-focus), var(--md-surface-container-highest));
     box-shadow: inset 0 -2px 0 0 var(--md-primary);
 }
 
@@ -696,7 +695,7 @@ html .el-input-number > span[role="button"].el-input-number__increase {
 html .el-input-number > span[role="button"].el-input-number__increase:hover,
 html .el-input-number > span[role="button"].el-input-number__decrease:hover {
     background-color: color-mix(in srgb,
-        var(--md-on-surface) var(--md-state-hover), transparent);
+    var(--md-on-surface) var(--md-state-hover), transparent);
     color: var(--md-primary);
 }
 
@@ -739,7 +738,7 @@ html.dark .el-card {
 html .el-card:hover,
 html .el-card.is-never-shadow:hover {
     background-color: color-mix(in srgb,
-        var(--md-on-surface) var(--md-state-hover), var(--md-surface-container-low));
+    var(--md-on-surface) var(--md-state-hover), var(--md-surface-container-low));
     box-shadow: var(--md-elev-1);
 }
 
@@ -783,7 +782,7 @@ html .el-dialog__headerbtn {
 
 html .el-dialog__headerbtn:hover {
     background-color: color-mix(in srgb,
-        var(--md-on-surface) var(--md-state-hover), transparent);
+    var(--md-on-surface) var(--md-state-hover), transparent);
 }
 
 html .el-overlay {
@@ -950,7 +949,7 @@ html .el-message-box__headerbtn {
 
 html .el-message-box__headerbtn:hover {
     background-color: color-mix(in srgb,
-        var(--md-on-surface) var(--md-state-hover), transparent);
+    var(--md-on-surface) var(--md-state-hover), transparent);
 }
 
 /* 下拉项也得带上 .el-select__popper 这一层：ani-rss 的 style.css 是嵌套写的，
@@ -968,13 +967,13 @@ html .el-select__popper .el-select-dropdown__item.selected {
 html .el-select-dropdown__item:hover,
 html .el-select__popper .el-select-dropdown__item:hover {
     background-color: color-mix(in srgb,
-        var(--md-on-surface) var(--md-state-hover), transparent);
+    var(--md-on-surface) var(--md-state-hover), transparent);
 }
 
 /* 下拉菜单同理：`.el-dropdown__popper .el-dropdown-menu__item:hover` 也是 0-3-0 */
 html .el-dropdown__popper .el-dropdown-menu__item:hover {
     background-color: color-mix(in srgb,
-        var(--md-on-surface) var(--md-state-hover), transparent);
+    var(--md-on-surface) var(--md-state-hover), transparent);
     color: var(--md-on-surface);
 }
 
@@ -1091,7 +1090,7 @@ html .el-upload-dragger {
 html .el-upload-dragger:hover,
 html .el-upload-dragger.is-dragover {
     background-color: color-mix(in srgb,
-        var(--md-primary) var(--md-state-hover), var(--md-surface-container-high));
+    var(--md-primary) var(--md-state-hover), var(--md-surface-container-high));
     border-color: var(--md-primary);
 }
 
@@ -1192,7 +1191,7 @@ html .el-checkbox__inner {
 html .el-checkbox__inner::after {
     content: "";
     position: absolute;
-    inset: -2px;                 /* 抵掉 2px 边框，铺满完整的 18×18 */
+    inset: -2px; /* 抵掉 2px 边框，铺满完整的 18×18 */
     width: auto;
     height: auto;
     border: 0;
@@ -1318,7 +1317,7 @@ html .el-collapse-item__header {
 
 html .el-collapse-item__header:hover {
     background-color: color-mix(in srgb,
-        var(--md-on-surface) var(--md-state-hover), transparent);
+    var(--md-on-surface) var(--md-state-hover), transparent);
 }
 
 /* ================= 表格 / 进度条 / 提示条 / 链接 ================= */
@@ -1341,7 +1340,7 @@ html .el-table {
     --el-table-tr-bg-color: var(--md-table-bg);
     --el-table-header-bg-color: var(--md-table-bg);
     --el-table-row-hover-bg-color: color-mix(in srgb,
-        var(--md-on-surface) var(--md-state-hover), var(--md-table-bg));
+    var(--md-on-surface) var(--md-state-hover), var(--md-table-bg));
 }
 
 /* EP 的斑马纹填的是 --el-fill-color-lighter（半透明），同样会让钉住的那格透底 */
@@ -1468,7 +1467,7 @@ html .cover-actions {
 html .cover-actions .el-button {
     --btn-bg: transparent;
     --btn-fg: var(--md-on-surface-variant);
-    --btn-h: 36px;      /* 卡片里挤，比通用的 40 收一档 */
+    --btn-h: 36px; /* 卡片里挤，比通用的 40 收一档 */
     --btn-w: 36px;
     --btn-px: 0px;
 }
@@ -1604,7 +1603,7 @@ html.md-motion .md-enter.is-in {
     }
 
     html .el-button::after,
-html.md-motion .md-ripple {
+    html.md-motion .md-ripple {
         display: none;
     }
 
@@ -1614,11 +1613,11 @@ html.md-motion .md-ripple {
     }
 
     html .el-button,
-html .el-card,
-html .el-input__wrapper,
-html .el-switch__core,
-html .el-switch__core .el-switch__action,
-html .app-nav {
+    html .el-card,
+    html .el-input__wrapper,
+    html .el-switch__core,
+    html .el-switch__core .el-switch__action,
+    html .app-nav {
         transition-timing-function: linear;
         transition-duration: .1s;
     }

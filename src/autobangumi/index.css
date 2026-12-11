@@ -1418,11 +1418,10 @@ html #login-page::after {
     position: absolute;
     inset: -200px;
     z-index: -1;
-    background-image:
-        radial-gradient(circle 300px at calc(100% - 100px) 200px,
-        color-mix(in srgb, var(--ab-primary) 15%, transparent) 0%, transparent 70%),
-        radial-gradient(circle 250px at 200px calc(100% - 150px),
-        color-mix(in srgb, var(--ab-accent) 10%, transparent) 0%, transparent 70%);
+    background-image: radial-gradient(circle 300px at calc(100% - 100px) 200px,
+    color-mix(in srgb, var(--ab-primary) 15%, transparent) 0%, transparent 70%),
+    radial-gradient(circle 250px at 200px calc(100% - 150px),
+            color-mix(in srgb, var(--ab-accent) 10%, transparent) 0%, transparent 70%);
     background-repeat: no-repeat;
     filter: blur(60px);
     animation: ab-float 20s ease-in-out infinite;

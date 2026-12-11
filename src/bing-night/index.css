@@ -9,9 +9,9 @@
  * 网速慢或流量敏感：把 size=UHD 改成 size=1920x1080
  */
 html:root, html.dark:root {
-    --ani-bg-blur: 0px;      /* 4K 图默认不糊 */
+    --ani-bg-blur: 0px; /* 4K 图默认不糊 */
     --ani-bg-scale: 1.03;
-    --ani-bg-bright: .62;    /* 压暗，这是夜航款的核心旋钮 */
+    --ani-bg-bright: .62; /* 压暗，这是夜航款的核心旋钮 */
     --ani-panel-blur: 20px;
 }
 
@@ -51,9 +51,8 @@ body::after {
     inset: 0;
     z-index: -49;
     pointer-events: none;
-    background:
-        radial-gradient(120% 100% at 50% 40%, transparent 25%, rgba(4, 6, 12, .55) 75%),
-        linear-gradient(180deg, rgba(6, 9, 16, .55), rgba(4, 6, 12, .78));
+    background: radial-gradient(120% 100% at 50% 40%, transparent 25%, rgba(4, 6, 12, .55) 75%),
+    linear-gradient(180deg, rgba(6, 9, 16, .55), rgba(4, 6, 12, .78));
 }
 
 html:root, html.dark:root {
@@ -348,120 +347,120 @@ html .cover-actions .el-button::after {
  * EP 的 160px 宽度保持，按钮规则单独缩小。night 的按钮左边有色条装饰，
  * 在气泡里保留色条但缩小两侧 padding 和字距。 */
 html .el-popover.el-popper:has(.el-popconfirm) {
-  padding: 12px;
-  background: rgba(17, 23, 35, .85) !important;
-  backdrop-filter: blur(var(--ani-panel-blur)) saturate(130%);
-  -webkit-backdrop-filter: blur(var(--ani-panel-blur)) saturate(130%);
-  border: 1px solid var(--el-border-color);
-  border-radius: 12px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 14px 36px -22px rgba(0, 0, 0, .9);
+    padding: 12px;
+    background: rgba(17, 23, 35, .85) !important;
+    backdrop-filter: blur(var(--ani-panel-blur)) saturate(130%);
+    -webkit-backdrop-filter: blur(var(--ani-panel-blur)) saturate(130%);
+    border: 1px solid var(--el-border-color);
+    border-radius: 12px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 14px 36px -22px rgba(0, 0, 0, .9);
 }
 
 /* 气泡里的按钮收小：高度 28px，padding 左右 8px（覆盖原来的 padding-left: 18px）
    左边留 10px 给色条，字号 12px，关闭字距。两颗按钮 + 8px 间距 ≈ 120px。 */
 html .el-popconfirm .el-button {
-  height: 28px !important;
-  padding: 0 8px !important;
-  padding-left: 10px !important;
-  font-size: 12px !important;
-  letter-spacing: 0 !important;
-  min-width: auto !important;
+    height: 28px !important;
+    padding: 0 8px !important;
+    padding-left: 10px !important;
+    font-size: 12px !important;
+    letter-spacing: 0 !important;
+    min-width: auto !important;
 }
 
 html .el-popconfirm__main {
-  color: var(--el-text-color-primary);
-  line-height: 20px;
-  align-items: flex-start;
-  font-family: Bahnschrift, "DIN Alternate", "HarmonyOS Sans SC", "Noto Sans SC",
-              "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--el-text-color-primary);
+    line-height: 20px;
+    align-items: flex-start;
+    font-family: Bahnschrift, "DIN Alternate", "HarmonyOS Sans SC", "Noto Sans SC",
+    "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
 html .el-popconfirm__icon {
-  margin-right: 8px;
-  flex: none;
-  color: var(--el-color-primary);
+    margin-right: 8px;
+    flex: none;
+    color: var(--el-color-primary);
 }
 
 html .el-popconfirm .action,
 html .el-popconfirm__action {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 8px;
-  margin-top: 12px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
 }
 
 html .el-popconfirm .action > div {
-  display: contents;
+    display: contents;
 }
 
 /* 菱形沿浮层冰蓝底色变化。night 浮层有细亮边框，菱形保留同色边框。 */
 html .el-popper {
-  --ani-night-popper-bg: rgba(13, 18, 28, .72);
+    --ani-night-popper-bg: rgba(13, 18, 28, .72);
 }
 
 html .el-popover.el-popper:has(.el-popconfirm) {
-  --ani-night-popper-bg: rgba(17, 23, 35, .85);
+    --ani-night-popper-bg: rgba(17, 23, 35, .85);
 }
 
 html .el-popper__arrow::before {
-  background-color: var(--ani-night-popper-bg) !important;
-  border: 1px solid var(--el-border-color) !important;
+    background-color: var(--ani-night-popper-bg) !important;
+    border: 1px solid var(--el-border-color) !important;
 }
 
 /* ================= 二次确认框（el-message-box） =================
  * 在夜航深色风格下，确认框用毛玻璃 + 实心暗块 + 冰蓝强调。
  * surface-container-high 的深底色，边框微亮。 */
 html .el-message-box {
-  background: rgba(17, 23, 35, .9) !important;
-  backdrop-filter: blur(var(--ani-panel-blur)) saturate(130%);
-  -webkit-backdrop-filter: blur(var(--ani-panel-blur)) saturate(130%);
-  border: 1px solid var(--el-border-color) !important;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 14px 36px -22px rgba(0, 0, 0, .9);
-  max-width: min(420px, calc(100vw - 24px));
+    background: rgba(17, 23, 35, .9) !important;
+    backdrop-filter: blur(var(--ani-panel-blur)) saturate(130%);
+    -webkit-backdrop-filter: blur(var(--ani-panel-blur)) saturate(130%);
+    border: 1px solid var(--el-border-color) !important;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 14px 36px -22px rgba(0, 0, 0, .9);
+    max-width: min(420px, calc(100vw - 24px));
 }
 
 html .el-message-box__header {
-  padding: 0 0 12px;
-  border: none;
+    padding: 0 0 12px;
+    border: none;
 }
 
 html .el-message-box__title {
-  color: var(--el-text-color-primary);
-  font-family: Bahnschrift, "DIN Alternate", "HarmonyOS Sans SC", "Noto Sans SC",
-              "PingFang SC", "Microsoft YaHei", sans-serif;
-  font-weight: 600;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  font-size: 16px;
+    color: var(--el-text-color-primary);
+    font-family: Bahnschrift, "DIN Alternate", "HarmonyOS Sans SC", "Noto Sans SC",
+    "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    font-size: 16px;
 }
 
 html .el-message-box__content {
-  color: var(--el-text-color-regular);
-  padding: 0;
+    color: var(--el-text-color-regular);
+    padding: 0;
 }
 
 html .el-message-box__container {
-  align-items: flex-start;
+    align-items: flex-start;
 }
 
 html .el-message-box__btns {
-  padding-top: 20px;
-  gap: 8px;
+    padding-top: 20px;
+    gap: 8px;
 }
 
 html .el-message-box__headerbtn {
-  top: 14px;
-  right: 14px;
-  border-radius: 50%;
-  color: var(--el-text-color-secondary);
-  transition: color .2s ease;
+    top: 14px;
+    right: 14px;
+    border-radius: 50%;
+    color: var(--el-text-color-secondary);
+    transition: color .2s ease;
 }
 
 html .el-message-box__headerbtn:hover {
-  color: var(--el-color-primary);
+    color: var(--el-color-primary);
 }
 
 /* ==================== 新版 WebUI 适配 ==================== */

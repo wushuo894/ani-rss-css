@@ -137,7 +137,9 @@
         // 同一批（同一次回调里进视口的）才错峰，隔一帧就重新从 0 数，
         // 否则往下滚久了延迟会累积到几秒
         clearTimeout(batchTimer)
-        batchTimer = setTimeout(() => { batch = 0 }, 100)
+        batchTimer = setTimeout(() => {
+            batch = 0
+        }, 100)
     }, {rootMargin: '0px 0px -5% 0px'}) : null
 
     function collect() {
@@ -300,6 +302,7 @@
     // <html> 的 class（明暗）和 style（取色器）变了要重算配色；
     // 列表里新插的卡片要接着做入场。两件事都攒到下一帧，一次做完。
     let pending = false
+
     function sync() {
         if (pending) return
         pending = true
