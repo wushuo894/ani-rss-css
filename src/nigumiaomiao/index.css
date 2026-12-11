@@ -460,7 +460,7 @@ h3 {
 .el-table {
     --el-table-bg-color: transparent;
     --el-table-tr-bg-color: transparent;
-    --el-table-header-bg-color: var(--ngmm-surface-soft);
+    --el-table-header-bg-color: transparent;
     --el-table-row-hover-bg-color: rgba(245, 178, 25, 0.09);
     --el-table-border-color: var(--ngmm-border);
     background-color: transparent !important;
@@ -468,7 +468,7 @@ h3 {
 }
 
 .el-table th.el-table__cell {
-    background-color: var(--ngmm-surface-soft) !important;
+    background-color: transparent !important;
     color: var(--ngmm-ink) !important;
 }
 

@@ -459,7 +459,7 @@ h3 {
 .el-table {
     --el-table-bg-color: transparent;
     --el-table-tr-bg-color: transparent;
-    --el-table-header-bg-color: var(--frieren-surface-soft);
+    --el-table-header-bg-color: transparent;
     --el-table-row-hover-bg-color: rgba(70, 120, 181, 0.1);
     --el-table-border-color: var(--frieren-border);
     background-color: transparent !important;
@@ -467,7 +467,7 @@ h3 {
 }
 
 .el-table th.el-table__cell {
-    background-color: var(--frieren-surface-soft) !important;
+    background-color: transparent !important;
     color: var(--frieren-ink) !important;
 }
 
